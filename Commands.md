@@ -1,5 +1,3 @@
-This is the commands page explaining the commands in the Amelix InfoDisplay. Here, all commands are listed and their functions are described.
-
 # Commands
 
 **Table Of Contents:**
