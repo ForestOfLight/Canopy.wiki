@@ -1,5 +1,3 @@
-# Commands
-
 **Table Of Contents:**
 - [Help](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/_new?wiki%5Bname%5D=_Sidebar#help)
 - [InfoDisplay Feature Setting](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/_new?wiki%5Bname%5D=_Sidebar#infodisplay-feature-setting)
