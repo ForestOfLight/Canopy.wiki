@@ -16,9 +16,8 @@ All features are disabled by default.
 Enables/disables the Hopper Counters commands and the counting of items.
 
 ## jump
-Enables/disables the jump command. Cannot be used while in Survival mode.
-
-## jumpInSurvival
+Enables/disables the jump command. Cannot be used while in Survival mode.  
+**jumpInSurvival**  
 Enables/disables the use of the jump command while in Survival mode. Depends on the jump feature.
 
 ## noExplosionBlockDamage
@@ -37,7 +36,6 @@ Enables/disables the summontnt command.
 Enables/disables minecarts simulating a 5x5 chunk area around them for ten seconds after they are spawned. If the minecart is removed before the ten seconds are up, the simulation area will be removed with it.
 
 ## warp
-Enables/disables the warp and warps commands. Cannot be used while in Survival mode.
-
-##warpInSurvival
+Enables/disables the warp and warps commands. Cannot be used while in Survival mode.  
+**warpInSurvival**  
 Enables/disables the use of the warp command while in Survival mode. Depends on the warp feature.
