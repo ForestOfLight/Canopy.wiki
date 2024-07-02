@@ -23,4 +23,5 @@ No.
 ## How can I learn to use the Amelix InfoDisplay?
 Read this wiki & play with it in-game, watch the showcase video whenever it comes out, or join the [Amelix Discord Server](https://discord.gg/FabqwVzgyD) and ask us about it.
 
-Go to [Commands](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands) to get started!
+> [!TIP]
+> Go to [Commands](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands) to get started!
