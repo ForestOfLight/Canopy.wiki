@@ -4,7 +4,7 @@ Welcome to the Amelix Foundation InfoDisplay wiki!
 <img src="https://github.com/ForestOfLight/AmelixInfoDisplay/assets/77603428/1e88a6d3-827d-47dd-b3b6-165c16c31799" alt="pack_icon" width="300"/>
 </p>
 
-# What is the Amelix Info Display?
+# What is the Amelix InfoDisplay?
 
 The Amelix Info Display is an addon for vanilla Minecraft Bedrock Edition that allows more control over what matters from a technical perspective of the game.
 
