@@ -4,6 +4,8 @@ After downloading the .mcaddon from the [Releases](https://github.com/ForestOfLi
 
 To add the pack to a world, simply add the behavior and resource packs to it and enable the "Beta APIs" experiment toggle.
 
+Once your world is all set, all commands can be accessed with a preceding `./`. Try `./help` to make sure it works! Then, head over to the [Commands](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands) page to get started.
+
 # Updating
 
 To update the pack, download the .mcaddon from the [Releases](https://github.com/ForestOfLight/AmelixInfoDisplay/releases) page. Then, either open the file to have it automatically installed or replace the pack folders manually in your `com.mojang` folder.
