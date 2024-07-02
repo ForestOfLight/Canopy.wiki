@@ -1,0 +1,57 @@
+**Table of Contents:**
+- [shouldDisplay](#shouldDisplay)
+- [coords](#coords)
+- [facing](#facing)
+- [tps](#tps)
+- [entities](#entities)
+- [light](#light)
+- [slimeChunk](#slimeChunk)
+- [worldDay](#worldDay)
+- [timeOfDay](#timeOfDay)
+- [moonPhase](#moonPhase)
+- [lookingAt](#lookingAt)
+- [peekInventory](#peekInventory)
+- [all](#all)
+
+---
+
+Only features that are enabled will be calculated. All features are disabled by default.
+
+## shouldDisplay
+Enables/disables the whole InfoDisplay.
+
+## coords 
+Shows the coordinates of the player truncated at 2 decimal places.
+
+## facing 
+Shows which direction the player is facing using N, S, E, W & the coordinate direction (ex. N (-z)).
+
+## tps
+Shows the server's current ticks per second (TPS) and milliseconds per tick (MSPT). MSPT is not exact if less than 50.0 milliseconds.
+
+## entities
+Shows the number of entities in front of your player. This is roughly your screen size, but not exactly.
+
+## light
+Shows the light level of the block where your foot is.
+
+## slimeChunk 
+Shows whether the chunk you are standing in is a slime chunk (only displays when true).
+
+## worldDay
+Shows the count of Minecraft days since the world began.
+
+## timeOfDay
+Shows the Minecraft day-cycle time as a 12-hour digital clock time.
+
+## moonPhase 
+Shows the current phase of the moon.
+
+## lookingAt 
+Shows the name of the block or entity you're currently looking at. When looking at redstone dust, it will also show the signal strength.
+
+## peekInventory
+Shows the inventory of the block or entity you're looking at. Can be particularly useful for debugging containers in spectator mode.
+
+## all
+Toggle all of the above true or false.
