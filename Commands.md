@@ -1,14 +1,14 @@
 **Table Of Contents:**
-- [Help](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/_new?wiki%5Bname%5D=_Sidebar#help)
-- [InfoDisplay Feature Setting](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/_new?wiki%5Bname%5D=_Sidebar#infodisplay-feature-setting)
-- [Global Feature Setting](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/_new?wiki%5Bname%5D=_Sidebar#global-feature-setting)
-- [Camera](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/_new?wiki%5Bname%5D=_Sidebar#camera)
-- [Hopper Counters](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/_new?wiki%5Bname%5D=_Sidebar#hopper-counters)
-- [Lag Diagnosing](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/_new?wiki%5Bname%5D=_Sidebar#lag-diagnosing)
-- [TNT](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/_new?wiki%5Bname%5D=_Sidebar#tnt)
-- [Warps](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/_new?wiki%5Bname%5D=_Sidebar#warps)
-- [Quality of Life](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/_new?wiki%5Bname%5D=_Sidebar#quality-of-life)
-- [Debug](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/_new?wiki%5Bname%5D=_Sidebar#debug)
+- [Help](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands#help)
+- [InfoDisplay Feature Setting](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands#infodisplay-feature-setting)
+- [Global Feature Setting](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands#global-feature-setting)
+- [Camera](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands#camera)
+- [Hopper Counters](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands#hopper-counters)
+- [Lag Diagnosing](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands#lag-diagnosing)
+- [TNT](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands#tnt)
+- [Warps](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands#warps)
+- [Quality of Life](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands#quality-of-life)
+- [Debug](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands#debug)
 
 ---
 
