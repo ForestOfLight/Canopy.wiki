@@ -24,4 +24,4 @@ No.
 Read this wiki & play with it in-game, watch the showcase video whenever it comes out, or join the [Amelix Discord Server](https://discord.gg/FabqwVzgyD) and ask us about it.
 
 > [!TIP]
-> Go to [Commands](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands) to get started!
+> Go to the [Installation](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Installation-&-Updates) or [Commands](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands) page to get started!
