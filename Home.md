@@ -5,8 +5,8 @@ Welcome to the Amelix Foundation InfoDisplay wiki!
 The Amelix Info Display is an addon for vanilla Minecraft Bedrock Edition that allows more control over what matters from a technical perspective of the game.
 
 ```
-View useful client information in an InfoDisplay in the top right of your screen, including light level, TPS/MSPT, the number of 
-entities in view, the name of the block in front of you, its inventory, and more.
+View useful client information in an InfoDisplay in the top right of your screen, including light level, 
+TPS/MSPT, the number of entities in view, the name of the block in front of you, its inventory, and more.
 Receive a detailed breakdown of the items your farms and machines produce using hopperCounters.
 Create contraptions that load themselves using universalChunkLoading.
 ```
@@ -19,4 +19,4 @@ No.
 ## How can I learn to use the Amelix InfoDisplay?
 Read this wiki & play with it in-game, watch the showcase video whenever it comes out, or join the [Amelix Discord Server](https://discord.gg/FabqwVzgyD) and ask us about it.
 
-Go to [Global Features](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Global-Features) or [InfoDisplay Features](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/InfoDisplay-Features) to get started!
+Go to [Commands](https://github.com/ForestOfLight/AmelixInfoDisplay/wiki/Commands) to get started!
