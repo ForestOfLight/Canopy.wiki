@@ -9,6 +9,7 @@
 - [worldDay](#worldDay)
 - [timeOfDay](#timeOfDay)
 - [moonPhase](#moonPhase)
+- [hopperCounters](#hopperCounters)
 - [lookingAt](#lookingAt)
 - [peekInventory](#peekInventory)
 - [all](#all)
@@ -46,6 +47,9 @@ Shows the Minecraft day-cycle time as a 12-hour digital clock time.
 
 ## moonPhase 
 Shows the current phase of the moon.
+
+## hopperCounters
+Shows the hopper counter channels that you are currently tracking.
 
 ## lookingAt 
 Shows the name of the block or entity you're currently looking at. When looking at redstone dust, it will also show the signal strength.
