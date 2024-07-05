@@ -19,4 +19,4 @@ No.
 Read this wiki & play with it in-game, watch the showcase video whenever it comes out, or join the [Amelix Foundation Discord Server](https://discord.gg/FabqwVzgyD) and ask us about it.
 
 > [!TIP]
-> Go to the [Installation](./Installation-&-Updates.md) or [Commands](./Commands.md) page to get started!
+> Go to the [Installation](./Installation-&-Updates) or [Commands](./Commands) page to get started!
