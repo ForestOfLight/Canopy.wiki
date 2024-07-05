@@ -8,6 +8,7 @@ View useful client information in an InfoDisplay in the top right of your screen
 TPS/MSPT, the number of entities in view, the name of the block in front of you, its inventory, and more.
 Receive a detailed breakdown of the items your farms and machines produce using hopperCounters.
 Create contraptions that load themselves using universalChunkLoading.
+Turn off tile drops, or make them jump into your inventory.
 ```
 
 A showcase video is not yet being worked on. Canopy is still largely under development.
