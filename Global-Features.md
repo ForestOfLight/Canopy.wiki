@@ -1,11 +1,16 @@
+<p align="center">
+<img src="./logo.png" alt="pack_icon" width="150"/>
+</p>
+
 **Table of Contents:**
-- [hopperCounters](#hopperCounters)
+- [hopperCounters](#hoppercounters)
 - [jump](#jump)
-- [noExplosionBlockDamage](#noExplosionBlockDamage)
-- [pickupOnMine](#pickupOnMine)
-- [placeCamera](#placeCamera)
+- [noExplosionBlockDamage](#noexplosionblockdamage)
+- [noTileDrops](#notiledrops)
+- [pickupOnMine](#pickuponmine)
+- [placecamera](#placecamera)
 - [summontnt](#summontnt)
-- [universalChunkLoading](#universalChunkLoading)
+- [universalChunkLoading](#universalchunkloading)
 - [warp](#warp)
 
 ---
@@ -13,7 +18,7 @@
 All features are disabled by default.
 
 ## hopperCounters
-Enables/disables the Hopper Counters commands and the counting of items.
+Enables/disables the counter command and the counting of items. Disabling hopperCounters will also reset them.
 
 ## jump
 Enables/disables the jump command. Cannot be used while in Survival mode.  
@@ -21,7 +26,10 @@ Enables/disables the jump command. Cannot be used while in Survival mode.
 Enables/disables the use of the jump command while in Survival mode. Depends on the jump feature.
 
 ## noExplosionBlockDamage
-Enables/disables explosion block damage. Tnt will still prime but will not break blocks when this is enabled.
+Enables/disables explosion block damage. Explosions will still damage entities but will not break blocks when this is enabled.
+
+## noTileDrops
+Enables/disables items dropping from blocks when breaking them in creative mode.
 
 ## pickupOnMine
 Enables/disables the automatic pickup of items that drop when you break a block.

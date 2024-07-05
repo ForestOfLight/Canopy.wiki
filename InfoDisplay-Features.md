@@ -1,17 +1,22 @@
+<p align="center">
+<img src="./logo.png" alt="pack_icon" width="150"/>
+</p>
+
 **Table of Contents:**
-- [shouldDisplay](#shouldDisplay)
+- [shouldDisplay](#shoulddisplay)
 - [coords](#coords)
 - [facing](#facing)
 - [tps](#tps)
+- [mspt](#mspt)
 - [entities](#entities)
 - [light](#light)
-- [slimeChunk](#slimeChunk)
-- [worldDay](#worldDay)
-- [timeOfDay](#timeOfDay)
-- [moonPhase](#moonPhase)
-- [hopperCounters](#hopperCounters)
-- [lookingAt](#lookingAt)
-- [peekInventory](#peekInventory)
+- [slimeChunk](#slimechunk)
+- [worldDay](#worldday)
+- [timeOfDay](#timeofday)
+- [moonPhase](#moonphase)
+- [hopperCounters](#hoppercounters)
+- [lookingAt](#lookingat)
+- [peekInventory](#peekinventory)
 - [all](#all)
 
 ---
@@ -28,7 +33,10 @@ Shows the coordinates of the player truncated at 2 decimal places.
 Shows which direction the player is facing using N, S, E, W & the coordinate direction (ex. N (-z)).
 
 ## tps
-Shows the server's current ticks per second (TPS) and milliseconds per tick (MSPT). MSPT is not exact if less than 50.0 milliseconds.
+Shows the server's current ticks per second (TPS).
+
+## mspt
+Shows the server's current milliseconds per tick (MSPT).  MSPT is not exact if less than 50.0 milliseconds.
 
 ## entities
 Shows the number of entities in front of your player. This is roughly your screen size, but not exactly.
@@ -49,7 +57,7 @@ Shows the Minecraft day-cycle time as a 12-hour digital clock time.
 Shows the current phase of the moon.
 
 ## hopperCounters
-Shows the hopper counter channels that you are currently tracking.
+Shows all active hopper counters in their respective colors. You can change the mode of each channel to display how many items it's receiving per hour, minute, or second instead of the normal count.
 
 ## lookingAt 
 Shows the name of the block or entity you're currently looking at. When looking at redstone dust, it will also show the signal strength.
