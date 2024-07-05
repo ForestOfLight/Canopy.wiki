@@ -150,4 +150,4 @@ Can be used to quickly switch between creative (`c`), survival (`s`), and specta
 
 ### Reset All
 **Usage: `./resetall`**  
-Resets all InfoDisplay features and data. This command is useful when the InfoDisplay is not working correctly, especially after updating the pack.
+Resets all Canopy features and data. This command is useful when something is not working correctly, especially after updating the pack.
