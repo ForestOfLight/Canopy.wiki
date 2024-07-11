@@ -3,12 +3,15 @@
 </p>
 
 **Table of Contents:**
+- [camera](#camera)
+- [flippinArrows](#flippinarrows)
+- [hardcodedTntPrimeMomentum](#hardcodedtntprimemomentum)
 - [hopperCounters](#hoppercounters)
 - [jump](#jump)
 - [noExplosionBlockDamage](#noexplosionblockdamage)
 - [noTileDrops](#notiledrops)
+- [noTntPrimeMomentum](#notntprimemomentum)
 - [pickupOnMine](#pickuponmine)
-- [placecamera](#placecamera)
 - [summontnt](#summontnt)
 - [universalChunkLoading](#universalchunkloading)
 - [warp](#warp)
@@ -16,6 +19,15 @@
 ---
 
 All features are disabled by default.
+
+## camera
+Enables/disables the camera command.
+
+## flippinArrows
+Right clicking blocks with an arrow in your hand will flip, rotate, or open them. Additionally, keeping the arrow in your offhand while placing blocks will place them down the opposite direction they would normally face.
+
+## hardcodedTntPrimeMomentum
+When enabled, this feature will give all tnt the maximum priming momentum in a random direction. Good for testing tnt-based contraptions in a more controlled environment.
 
 ## hopperCounters
 Enables/disables the counter command and the counting of items. Disabling hopperCounters will also reset them.
@@ -31,11 +43,11 @@ Enables/disables explosion block damage. Explosions will still damage entities b
 ## noTileDrops
 Enables/disables items dropping from blocks when breaking them in creative mode.
 
+## noTntPrimeMomentum
+Enables/disables the randomized momentum when a tnt block gets primed. Good for testing tnt-based contraptions in a more controlled environment.
+
 ## pickupOnMine
 Enables/disables the automatic pickup of items that drop when you break a block.
-
-## placecamera
-Enables/disables the placecamera and viewcamera commands.
 
 ## summontnt
 Enables/disables the summontnt command.

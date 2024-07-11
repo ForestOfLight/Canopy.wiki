@@ -4,10 +4,13 @@
 Canopy is an addon for vanilla Minecraft Bedrock Edition that allows more control over what matters from a technical perspective of the game.
 
 ```
-View useful client information in an InfoDisplay in the top right of your screen, including light level, 
-TPS/MSPT, the number of entities in view, the name of the block in front of you, its inventory, and more.
+View useful information in the top right of your screen, including light level, 
+TPS, the number of entities in view, the name of the block in front of you, its inventory, and more.
 Receive a detailed breakdown of the items your farms and machines produce using hopperCounters.
+Analyze your builds in slow motion using the tick command.
 Create contraptions that load themselves using universalChunkLoading.
+Turn off tile drops, or make them jump into your inventory.
+... and much, much more!
 ```
 
 A showcase video is not yet being worked on. Canopy is still largely under development.

@@ -7,7 +7,6 @@
 - [coords](#coords)
 - [facing](#facing)
 - [tps](#tps)
-- [mspt](#mspt)
 - [entities](#entities)
 - [light](#light)
 - [slimeChunk](#slimechunk)
@@ -34,9 +33,6 @@ Shows which direction the player is facing using N, S, E, W & the coordinate dir
 
 ## tps
 Shows the server's current ticks per second (TPS).
-
-## mspt
-Shows the server's current milliseconds per tick (MSPT).  MSPT is not exact if less than 50.0 milliseconds.
 
 ## entities
 Shows the number of entities in front of your player. This is roughly your screen size, but not exactly.

@@ -7,20 +7,21 @@
 - [InfoDisplay Feature Setting](#infodisplay-feature-setting)
 - [Global Feature Setting](#global-feature-setting)
 - [Camera](#camera)
-- [Hopper Counters](#hopper-counters)
 - [Game Information](#game-information)
-  - [Health](#health)
-  - [Entity Density](#entity-density)
-  - [Distance](#distance)
   - [Data](#data)
+  - [Distance](#distance)
+  - [Entity Density](#entity-density)
+  - [Health](#health)
+  - [Peek](#peek)
+  - [Tick](#tick)
+- [Hopper Counters](#hopper-counters)
+- [Log](#log)
 - [TNT](#tnt)
-  - [TNT Log](#tnt-log)
-  - [Summon TNT](#summon-tnt)
 - [Warps](#warps)
 - [Quality of Life](#quality-of-life)
-  - [Peek](#peek)
-  - [Jump](#jump)
   - [Gamemode](#gamemode)
+  - [Jump](#jump)
+  - [Summon TNT](#summon-tnt)
 - [Debug](#debug)
   - [Reset All](#reset-all)
 
@@ -28,8 +29,8 @@
 
 ## Help
 
-**Usage: `./help`**  
-Displays every command's usage and a short description. Additionally, it shows the current values of Global Features and InfoDisplay Features.
+**Usage: `./help [infodisplay|features|page number]`**  
+Displays every command's usage and a short description. Including 'infodisplay' or 'features' will display only the current InfoDisplay or Global Feature values. Including a page number will display the commands for that page.
 
 ## InfoDisplay Feature Setting
 
@@ -47,45 +48,22 @@ Enables/disables a Global Feature.
 
 ## Camera
 
-Allows you to set up a tripod to view your work on-demand.
+Allows you to switch to a survival-friendly spectator mode, or set up a tripod to view your work on-demand.
+
+**Usage: `./camera spectate`**  
+Toggles a survival-friendly freecam. It switches you to spectator mode with night vision and conduit power. When you are finished, just run the command again to return to your original position. Alias: **`./cs`**
 
 **Usage: `./camera place`**
-Places down a camera for you to return to later. Alias: **`./cp`**
+Places down a camera for you to view later on. Alias: **`./cp`**
 
 **Usage: `./camera view`**  
 Toggles viewing your placed camera. Your player will still be able to move around and interact as normal while viewing your placed camera. Alias: **`./cv`**
 
-## Hopper Counters
-
-Hopper Counters are a great way to count items and test farm rates. There are 16 channels, each named after a Minecraft wool color (red, cyan, light_blue, etc.). To get set up with a hopper counter, just place a hopper that faces into a wool block. When you place down your first hopper counter, a timer which is used to calculate item rates starts. While you use them, remember that items that go in *don't come out*.
-
-**Usage: `./counter`**  
-Displays information about the item counts in each channel. This includes metrics like the total items and items per hour, and the same divided up into individual item types. Alias: **`./ct`**
-
-**Usage: `./counter <color|all>`**  
-Does the same as `./counter`, but displays info for only one channel. Using the `all` keyword has exactly the same behavior as `./counter`. Alias: **`./ct <color>`**
-
-**Usage: `./counter reset`**  
-Resets the count of all channels to zero and restarts the timer. Alias: **`./ct <reset>`**
-
-**Usage: `./counter realtime`**
-Toggles between using real-world time and Minecraft tick-based time to do rate calculations. This will also reset all counters. NOTE: This value is not saved between restarts. Alias: **`./ct realtime`**
-
-**In the InfoDisplay**  
-Hopper Counters can be viewed in the InfoDisplay in real-time. By enabling the `hopperCounters` feature in the InfoDisplay, all active hopper counter channels will show up in your InfoDisplay. Additionally, you can change whether each channel is set to display how many items its receiving per hour, minute, or second instead of the normal count using the command below.
-
-**Usage: `./counter <color|all> <mode>`**  
-Changes the mode of a channel while tracking hopper counters in the InfoDisplay. `countmode` displays a count of every item that passes through. `perhourmode`, `perminutemode`, `persecondmode` displays the number of items per hour, minute, and second respectively. Alias: **`./ct <color> <mode>`**
-
 ## Game Information
 
-### Health
-**Usage: `./health`**  
-Displays the server's current ticks per second (TPS) and milliseconds per tick (MSPT). Additionally, it also displays the entity count for each dimension.
-
-### Entity Density
-**Usage: `./entityDensity <dimension> <grid size>`**  
-Identifies dense areas of entities in the specified dimension and displays the entity count for each dimension. Valid dimension names include `overworld`, `nether`, `end`, `the_end`, `o`, `n`, and, `e`. Recommended grid sizes: 100-512 or more.
+### Data
+**Usage: `./data`**
+Displays information about the block or entity you are looking at. This includes the its name, location, dimension, properties, states, components, and tags.
 
 ### Distance
 Calculates the cartesian, manhattan, and spherical distances between two points.
@@ -99,25 +77,69 @@ Calculates the distance in blocks between the two points. The `to` coordinates c
 **Usage: `./distance from [x y z]`**  
 Saves a location to calculate distance to later. The coordinates can be omitted to use your player's position. Alias: **`./d from [x y z]`**
 
-**Usage: `./distance to [x y z]`**
+**Usage: `./distance to [x y z]`**  
 Calculates the distance in blocks between the saved location and the specified coordinates. The coordinates can be omitted to use your player's position. Alias: **`./d to [x y z]`**
 
-### Data
-**Usage: `./data`**
-Displays information about the block you are looking at. This includes the block's name, location, dimension, properties, states, components, and tags.
+### Entity Density
+**Usage: `./entityDensity <dimension> <grid size>`**  
+Displays the entity count for each dimension and identifies dense areas of entities in the specified dimension. Valid dimension names include `overworld`, `nether`, `end`, `the_end`, `o`, `n`, and, `e`. Recommended grid sizes: 100-512 or more.
+
+### Health
+**Usage: `./health`**  
+Displays the server's current ticks per second (TPS) and the exact milliseconds per tick (MSPT). Additionally, this command also displays the entity count for each dimension.
+
+### Peek
+**Usage: `./peek`**  
+Show the inventory in chat of the block or entity you're looking at up to 64 chunks away. Alias: **`./p`**
+
+### Tick
+**Usage: `./tick [mspt]`**  
+Sets the world's tick speed to the desired mspt. There will always be some extra. 
+
+> [!NOTE]
+> This command cannot make the game run faster. It can only slow it down.
+> 
+> If you exceed 10,000 mspt, Minecraft will close the world. You can disable this limit on BDS by setting `script-watchdog-enable-shutdown=false` & `script-watchdog-hang-exception=false` in your server.properties file (though it can be unsafe to do so).
+
+**Usage: `./tick step [steps]`**  
+Steps the world forward by the specified number of ticks. Leave the `[steps]` argument blank to step only one tick.
+
+**Usage: `./tick reset`**  
+Resets the world's tick speed to normal.
+
+## Hopper Counters
+
+Hopper Counters are a great way to count items and test farm rates. There are 16 channels, each named after a Minecraft wool color (red, cyan, light_blue, etc.). To get set up with a hopper counter, just place a hopper that faces into a wool block. When you place down your first hopper counter, a timer which is used to calculate item rates starts. While you use them, remember that items that go in *don't come out*.
+
+**Usage: `./counter`**  
+Displays information about the item counts in each channel. This includes metrics like the total items and items per hour, and the same divided up into individual item types. Alias: **`./ct`**
+
+**Usage: `./counter <color|all>`**  
+Does the same as `./counter`, but displays info for only one channel. Using the `all` keyword has exactly the same behavior as `./counter`. Alias: **`./ct <color>`**
+
+**Usage: `./counter realtime`**  
+Displays information about the item counts using real-world time instead of Minecraft tick-based time to do rate calculations. You can also use `./counter <color> realtime` to get the item counts for only one channel using the real-time calculation. Alias: **`./ct realtime`**, **`./ct <color> realtime`**
+
+**Usage: `./counter reset`**  
+Resets the count of all channels to zero and restarts the timer. Alias: **`./ct <reset>`**
+
+**Usage: `./counter <color> reset`**  
+Resets the count of the specified channel to zero and restarts the timer for that channel. Alias: **`./ct <color> <reset>`**
+
+**In the InfoDisplay**  
+Hopper Counters can be viewed in the InfoDisplay in real-time. By enabling the `hopperCounters` feature in the InfoDisplay, all active hopper counter channels will show up in your InfoDisplay. Additionally, you can change whether each channel is set to display how many items its receiving per hour, minute, or second instead of the normal count using the command below.
+
+**Usage: `./counter <color|all> <mode>`**  
+Changes the mode of a channel while tracking hopper counters in the InfoDisplay. `countmode` displays a count of every item that passes through. `perhourmode`, `perminutemode`, `persecondmode` displays the number of items per hour, minute, and second respectively. Alias: **`./ct <color> <mode>`**
+
+## Log
+
+The log command allows you to see the positions of TNT, projectiles, and falling blocks in chat. This command is per-player and will not affect other players.
+
+**Usage: `./log <tnt|projectiles|falling_blocks> [precision]`**  
+Logs the location of the specified entity type in chat. The precision argument is optional and sets the number of decimal places to truncate the entity location at. There is a maximum of 15 and the default is 3.
 
 ## TNT
-
-### TNT Log
-**Usage: `./tntlog <on|off>`**  
-Logs the location of all primed TNT entities in chat. This command is per-player and will not affect other players.
-
-**Usage: `./tntlog <precision>`**  
-Sets the number of decimal places to truncate the tnt location at. There is a maximum of 15 and a minimum of 0 and the default is 2. This command is per-player and will not affect other players.
-
-### Summon TNT
-**Usage: `./summontnt <amount>`**  
-Summons the specified amount of primed TNT at your location. Only usable while in Creative mode.
 
 ## Warps
 
@@ -134,17 +156,17 @@ Lists all available warps in chat.
 
 ## Quality of Life
 
-### Peek
-**Usage: `./peek`**  
-Show the inventory in chat of the block or entity you're looking at up to 64 chunks away. Alias: **`./p`**
+### Gamemode
+**Usage: `./c`, `./s`, and `./sp`**  
+Can be used to quickly switch between creative (`c`), survival (`s`), and spectator (`sp`) mode. The player must have the required permissions to do so.
 
 ### Jump
 **Usage: `./jump`**  
 Teleports you to the block you are currently looking at with a maximum range of 64 chunks. Jumping is disabled in Survival mode unless the `jumpInSurvival` feature is enabled. Alias: **`./j`**
 
-### Gamemode
-**Usage: `./c`, `./s`, and `./sp`**  
-Can be used to quickly switch between creative (`c`), survival (`s`), and spectator (`sp`) mode. The player must have the required permissions to do so.
+### Summon TNT
+**Usage: `./summontnt <amount>`**  
+Summons the specified amount of primed TNT at your location. Only usable while in Creative mode.
 
 ## Debug
 
