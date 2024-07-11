@@ -16,7 +16,6 @@
   - [Tick](#tick)
 - [Hopper Counters](#hopper-counters)
 - [Log](#log)
-- [TNT](#tnt)
 - [Warps](#warps)
 - [Quality of Life](#quality-of-life)
   - [Gamemode](#gamemode)
@@ -138,8 +137,6 @@ The log command allows you to see the positions of TNT, projectiles, and falling
 
 **Usage: `./log <tnt|projectiles|falling_blocks> [precision]`**  
 Logs the location of the specified entity type in chat. The precision argument is optional and sets the number of decimal places to truncate the entity location at. There is a maximum of 15 and the default is 3.
-
-## TNT
 
 ## Warps
 
