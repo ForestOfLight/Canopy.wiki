@@ -19,7 +19,7 @@ A showcase video is not yet being worked on. Canopy is still largely under devel
 No.
 
 ## How can I learn to use Canopy?
-Read this wiki & play with it in-game, watch the showcase video whenever it comes out, or join the [Amelix Foundation Discord Server](https://discord.gg/FabqwVzgyD) and ask us about it.
+Read this wiki & play with it in-game, or join the [Canopy Discord](https://discord.gg/9KGche8fxm) for help.
 
 > [!TIP]
 > Go to the [Installation](./Installation-&-Updates) or [Commands](./Commands) page to get started!

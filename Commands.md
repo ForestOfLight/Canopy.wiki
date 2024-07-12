@@ -101,7 +101,7 @@ Sets the world's tick speed to the desired mspt. There will always be some extra
 > If you exceed 10,000 mspt, Minecraft will close the world. You can disable this limit on BDS by setting `script-watchdog-enable-shutdown=false` & `script-watchdog-hang-exception=false` in your server.properties file (though it can be unsafe to do so).
 
 **Usage: `./tick step [steps]`**  
-Steps the world forward by the specified number of ticks. Leave the `[steps]` argument blank to step only one tick.
+Makes the world at normal speed for the specified number of ticks. Leave the `[steps]` argument blank to step only one tick.
 
 **Usage: `./tick reset`**  
 Resets the world's tick speed to normal.
