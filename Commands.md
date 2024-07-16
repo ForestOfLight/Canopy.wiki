@@ -18,6 +18,7 @@
 - [Log](#log)
 - [Warps](#warps)
 - [Quality of Life](#quality-of-life)
+  - [Change Dimension](#change-dimension)
   - [Gamemode](#gamemode)
   - [Jump](#jump)
   - [Summon TNT](#summon-tnt)
@@ -34,6 +35,9 @@ Displays every command's usage and a short description. Including 'infodisplay' 
 ## InfoDisplay Feature Setting
 
 Manages which InfoDisplay features are enabled for you. These are per-player features and do not affect other players.
+
+> [!IMPORTANT]
+> To use the `./feature` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
 
 **Usage: `./info <feature> <true|false>`**  
 Enables/disables an InfoDisplay feature. Alias: **`./i <feature> <true|false>`**
@@ -88,8 +92,8 @@ Displays the entity count for each dimension and identifies dense areas of entit
 Displays the server's current ticks per second (TPS) and the exact milliseconds per tick (MSPT). Additionally, this command also displays the entity count for each dimension.
 
 ### Peek
-**Usage: `./peek`**  
-Show the inventory in chat of the block or entity you're looking at up to 64 chunks away. Alias: **`./p`**
+**Usage: `./peek [search term]`**  
+Show the inventory in chat of the block or entity you're looking at up to 64 chunks away. Using the "search term" argument will highlight any items that include your search term in the chat and in your InfoDisplay. Alias: **`./p [search term]`**
 
 ### Tick
 **Usage: `./tick [mspt]`**  
@@ -108,7 +112,7 @@ Resets the world's tick speed to normal.
 
 ## Hopper Counters
 
-Hopper Counters are a great way to count items and test farm rates. There are 16 channels, each named after a Minecraft wool color (red, cyan, light_blue, etc.). To get set up with a hopper counter, just place a hopper that faces into a wool block. When you place down your first hopper counter, a timer which is used to calculate item rates starts. While you use them, remember that items that go in *don't come out*.
+Hopper Counters are a great way to count items and test farm rates. There are 16 channels, each named after a Minecraft wool color (red, cyan, light_blue, etc.). To get set up with a hopper counter, just place a hopper that faces into a wool block. When you place down your first hopper counter, a timer which is used to calculate item rates starts. Note: A hopper counter will only be created when you place it down, not when the two blocks are connected other ways (pistons, structure blocks, cloning, etc.). This can easily be accounted for by just breaking and replacing the wool or hopper after cloning or, as in the case with a piston, moving a hopper above the hopper connected to the wool block.
 
 **Usage: `./counter`**  
 Displays information about the item counts in each channel. This includes metrics like the total items and items per hour, and the same divided up into individual item types. Alias: **`./ct`**
@@ -120,7 +124,7 @@ Does the same as `./counter`, but displays info for only one channel. Using the 
 Displays information about the item counts using real-world time instead of Minecraft tick-based time to do rate calculations. You can also use `./counter <color> realtime` to get the item counts for only one channel using the real-time calculation. Alias: **`./ct realtime`**, **`./ct <color> realtime`**
 
 **Usage: `./counter reset`**  
-Resets the count of all channels to zero and restarts the timer. Alias: **`./ct <reset>`**
+Resets the count of all channels to zero and restarts the timer. Alias: **`./ct <reset>`** This command can also be triggered with the vanilla command `/scriptevent canopy:counter reset` (ie. in a command block).
 
 **Usage: `./counter <color> reset`**  
 Resets the count of the specified channel to zero and restarts the timer for that channel. Alias: **`./ct <color> <reset>`**
@@ -152,6 +156,10 @@ Teleports you to a warp. Alias: **`./w <name>`**
 Lists all available warps in chat.
 
 ## Quality of Life
+
+### Change Dimension
+**Usage: `./changedimension <dimension> [x y z]`**
+Teleports you to the specified dimension. If you include coordinates, you will be teleported to those coordinates in the specified dimension, otherwise you will keep your current coordinates in the new dimension. Alias: **`./cd <dimension> [x y z]`**
 
 ### Gamemode
 **Usage: `./c`, `./s`, and `./sp`**  
