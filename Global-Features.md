@@ -3,16 +3,19 @@
 </p>
 
 **Table of Contents:**
+- [allowSpawnMocking](#allowspawnmocking)
 - [camera](#camera)
 - [dupeTnt](#dupetnt)
 - [flippinArrows](#flippinarrows)
 - [hardcodedTntPrimeMomentum](#hardcodedtntprimemomentum)
 - [hopperCounters](#hoppercounters)
+- [hotbarSwitching](#hotbarswitching)
 - [jump](#jump)
 - [noExplosionBlockDamage](#noexplosionblockdamage)
 - [noTileDrops](#notiledrops)
 - [noTntPrimeMomentum](#notntprimemomentum)
 - [pickupOnMine](#pickuponmine)
+- [pistonBedrockBreaking](#pistonbedrockbreaking)
 - [summontnt](#summontnt)
 - [universalChunkLoading](#universalchunkloading)
 - [warp](#warp)
@@ -20,6 +23,9 @@
 ---
 
 All features are disabled by default. To enable the use of the `./feature` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
+
+## allowSpawnMocking
+Determines whether the `./spawn mocking <true/false>` command can be used or not.
 
 ## camera
 Enables/disables the camera command.
@@ -37,6 +43,9 @@ When enabled, this feature will give all tnt the maximum priming momentum in a r
 ## hopperCounters
 Enables/disables the counter command and the counting of items. Disabling hopperCounters will also reset them.
 
+## hotbarSwitching
+This feature allows you to quickly switch between multiple hotbars. With an arrow in the top right of your inventory, crouch and change hotbar slots to switch out your hotbar for a different one. This essentially lets you scroll through your different hotbars. This feature is disabled in survival by default, but can be enabled with the hotbarSwitchingInSurvival feature. Note: All non-active hotbars will be deleted upon world reload.
+
 ## jump
 Enables/disables the jump command. Cannot be used while in Survival mode.  
 **jumpInSurvival**  
@@ -53,6 +62,9 @@ Enables/disables the randomized momentum when a tnt block gets primed. Good for 
 
 ## pickupOnMine
 Enables/disables the automatic pickup of items that drop when you break a block.
+
+## pistonBedrockBreaking
+Enables/disables the ability to break bedrock with pistons. To break bedrock, place a piston facing away from the bedrock block, and then power the piston. The piston will extend into the bedrock and, when retracted, will break the bedrock block. The piston will also drop as an item.
 
 ## summontnt
 Enables/disables the summontnt command.

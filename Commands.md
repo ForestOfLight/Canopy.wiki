@@ -13,6 +13,7 @@
   - [Entity Density](#entity-density)
   - [Health](#health)
   - [Peek](#peek)
+  - [Spawn](#spawn)
   - [Tick](#tick)
 - [Hopper Counters](#hopper-counters)
 - [Log](#log)
@@ -95,6 +96,30 @@ Displays the server's current ticks per second (TPS) and the exact milliseconds 
 **Usage: `./peek [search term]`**  
 Show the inventory in chat of the block or entity you're looking at up to 64 chunks away. Using the "search term" argument will highlight any items that include your search term in the chat and in your InfoDisplay. Alias: **`./p [search term]`**
 
+### Spawn
+This command allows you to track mob spawning in your worlds and farms. It can be used to track all entities or specific mobs, and can even be used to track mob spawning rates in a specific area.
+
+**Usage: `./spawn entities`**  
+Displays a list of all entities in the world and their locations.
+
+**Usage: `./spawn tracking start [x1 y1 z1] [x2 y2 z2]`**  
+Starts spawn tracking. Specify coordinates to track a specific area.
+
+**Usage: `./spawn tracking <mobname> [x1 y1 z1] [x2 y2 z2]`**  
+Starts spawn tracking for a specific mob. Specify coordinates to track a specific area. Run this command again with a new mob name to track multiple mobs types at once.
+
+**Usage: `./spawn tracking`**  
+Displays statistics about mob spawning since spawn tracking started.
+
+**Usage: `./spawn tracking stop`**  
+Displays statistics about mob spawning since spawn tracking started and then stops spawn tracking.
+
+**Usage: `./spawn mocking <true/false>`**  
+Allows the spawning algorithm to continue running while no mobs spawn. Useful for getting an upper bound on your farm's rates while tracking spawns.
+
+**Usage: `./spawn recent [mobname]`**  
+Displays a list of all mob spawns from the last 30 seconds. Specify a mob name to see only that mob's spawns.
+
 ### Tick
 **Usage: `./tick [mspt]`**  
 Sets the world's tick speed to the desired mspt. There will always be some extra. 
@@ -117,8 +142,8 @@ Hopper Counters are a great way to count items and test farm rates. There are 16
 **Usage: `./counter`**  
 Displays information about the item counts in each channel. This includes metrics like the total items and items per hour, and the same divided up into individual item types. Alias: **`./ct`**
 
-**Usage: `./counter <color|all>`**  
-Does the same as `./counter`, but displays info for only one channel. Using the `all` keyword has exactly the same behavior as `./counter`. Alias: **`./ct <color>`**
+**Usage: `./counter [color]`**  
+Does the same as `./counter`, but displays info for only one channel. Using the `all` keyword has exactly the same behavior as `./counter`. Alias: **`./ct <color>`** This command can also be triggered with the vanilla command `/scriptevent canopy:counter [color]` (ie. in a command block).
 
 **Usage: `./counter realtime`**  
 Displays information about the item counts using real-world time instead of Minecraft tick-based time to do rate calculations. You can also use `./counter <color> realtime` to get the item counts for only one channel using the real-time calculation. Alias: **`./ct realtime`**, **`./ct <color> realtime`**
@@ -127,7 +152,7 @@ Displays information about the item counts using real-world time instead of Mine
 Resets the count of all channels to zero and restarts the timer. Alias: **`./ct <reset>`** This command can also be triggered with the vanilla command `/scriptevent canopy:counter reset` (ie. in a command block).
 
 **Usage: `./counter <color> reset`**  
-Resets the count of the specified channel to zero and restarts the timer for that channel. Alias: **`./ct <color> <reset>`**
+Resets the count of the specified channel to zero and restarts the timer for that channel. Alias: **`./ct <color> reset`** This command can also be triggered with the vanilla command `/scriptevent canopy:counter <color> reset` (ie. in a command block).
 
 **In the InfoDisplay**  
 Hopper Counters can be viewed in the InfoDisplay in real-time. By enabling the `hopperCounters` feature in the InfoDisplay, all active hopper counter channels will show up in your InfoDisplay. Additionally, you can change whether each channel is set to display how many items its receiving per hour, minute, or second instead of the normal count using the command below.
