@@ -13,6 +13,7 @@
 - [worldDay](#worldday)
 - [timeOfDay](#timeofday)
 - [moonPhase](#moonphase)
+- [eventTrackers](#eventtrackers)
 - [hopperCounters](#hoppercounters)
 - [lookingAt](#lookingat)
 - [peekInventory](#peekinventory)
@@ -51,6 +52,9 @@ Shows the Minecraft day-cycle time as a 12-hour digital clock time.
 
 ## moonPhase 
 Shows the current phase of the moon.
+
+## eventTrackers
+Shows the counts of currently tracked events. (Tracking is controlled with `./trackevent`.)
 
 ## hopperCounters
 Shows all active hopper counters in their respective colors. You can change the mode of each channel to display how many items it's receiving per hour, minute, or second instead of the normal count.

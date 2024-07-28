@@ -5,6 +5,7 @@
 **Table of Contents:**
 - [allowSpawnMocking](#allowspawnmocking)
 - [camera](#camera)
+- [claimprojectiles](#claimprojectiles)
 - [dupeTnt](#dupetnt)
 - [flippinArrows](#flippinarrows)
 - [hardcodedTntPrimeMomentum](#hardcodedtntprimemomentum)
@@ -16,6 +17,7 @@
 - [noTntPrimeMomentum](#notntprimemomentum)
 - [pickupOnMine](#pickuponmine)
 - [pistonBedrockBreaking](#pistonbedrockbreaking)
+- [renewableSponge](#renewablesponge)
 - [summontnt](#summontnt)
 - [universalChunkLoading](#universalchunkloading)
 - [warp](#warp)
@@ -29,6 +31,9 @@ Determines whether the `./spawn mocking <true/false>` command can be used or not
 
 ## camera
 Enables/disables the camera command.
+
+## claimprojectiles
+Enables/Disables the claimprojectiles command.
 
 ## dupeTnt
 Enables/disables tnt duping. To dupe a block of tnt, it must be moved by a piston, adjacent to a note block, and then ignited. The tnt will drop with the normal priming momentum (unless changed by another feature) in block below where it was ignited. To get a sense for it, try a setup similar to the image below. Also note that using this feature alongside `noTntPrimeMomentum` or `hardcodedTntPrimeMomentum` will cause a 1-gametick slowdown before the tnt drops.
@@ -44,7 +49,9 @@ When enabled, this feature will give all tnt the maximum priming momentum in a r
 Enables/disables the counter command and the counting of items. Disabling hopperCounters will also reset them.
 
 ## hotbarSwitching
-This feature allows you to quickly switch between multiple hotbars. With an arrow in the top right of your inventory, crouch and change hotbar slots to switch out your hotbar for a different one. This essentially lets you scroll through your different hotbars. This feature is disabled in survival by default, but can be enabled with the hotbarSwitchingInSurvival feature. Note: All non-active hotbars will be deleted upon world reload.
+This feature allows you to quickly switch between multiple hotbars. With an arrow in the top right of your inventory, crouch and change hotbar slots to switch out your hotbar for a different one. This essentially lets you scroll through your different hotbars. Cannot be used while in survival.
+**hotbarSwitchingInSurvival**
+Enables/disables the use of the hotbarSwitching feature while in Survival mode. Depends on the hotbarSwitching feature.
 
 ## jump
 Enables/disables the jump command. Cannot be used while in Survival mode.  
@@ -65,6 +72,9 @@ Enables/disables the automatic pickup of items that drop when you break a block.
 
 ## pistonBedrockBreaking
 Enables/disables the ability to break bedrock with pistons. To break bedrock, place a piston facing away from the bedrock block, and then power the piston. The piston will extend into the bedrock and, when retracted, will break the bedrock block. The piston will also drop as an item.
+
+## renewableSponge
+When enabled, guardians struck by lightning will transform into elder guardians.
 
 ## summontnt
 Enables/disables the summontnt command.
