@@ -6,20 +6,22 @@
 - [Help](#help)
 - [InfoDisplay Feature Setting](#infodisplay-feature-setting)
 - [Global Feature Setting](#global-feature-setting)
-- [Camera](#camera)
 - [Game Information](#game-information)
   - [Data](#data)
   - [Distance](#distance)
   - [Entity Density](#entity-density)
   - [Health](#health)
+  - [Log](#log)
   - [Peek](#peek)
-  - [Spawn](#spawn)
-  - [Tick](#tick)
+  - [Track Events](#track-events)
+- [Tick](#tick)
+- [Spawn Tracking](#spawn-tracking)
 - [Hopper Counters](#hopper-counters)
-- [Log](#log)
 - [Warps](#warps)
 - [Quality of Life](#quality-of-life)
+  - [Camera](#camera)
   - [Change Dimension](#change-dimension)
+  - [Claim Projectiles](#claim-projectiles)
   - [Gamemode](#gamemode)
   - [Jump](#jump)
   - [Summon TNT](#summon-tnt)
@@ -50,20 +52,8 @@ Manages which global features are enabled. These are global features that affect
 **Usage: `./feature <feature> <true|false>`**  
 Enables/disables a Global Feature. 
 
-## Camera
-
-Allows you to switch to a survival-friendly spectator mode, or set up a tripod to view your work on-demand.
-
-**Usage: `./camera spectate`**  
-Toggles a survival-friendly freecam. It switches you to spectator mode with night vision and conduit power. When you are finished, just run the command again to return to your original position. Alias: **`./cs`**
-
-**Usage: `./camera place`**
-Places down a camera for you to view later on. Alias: **`./cp`**
-
-**Usage: `./camera view`**  
-Toggles viewing your placed camera. Your player will still be able to move around and interact as normal while viewing your placed camera. Alias: **`./cv`**
-
 ## Game Information
+These commands will help you gather information about the world around you.
 
 ### Data
 **Usage: `./data`**
@@ -92,11 +82,37 @@ Displays the entity count for each dimension and identifies dense areas of entit
 **Usage: `./health`**  
 Displays the server's current ticks per second (TPS) and the exact milliseconds per tick (MSPT). Additionally, this command also displays the entity count for each dimension.
 
+### Log
+
+**Usage: `./log <tnt|projectiles|falling_blocks> [precision]`**  
+Logs the location of the specified entity type in chat. The precision argument is optional and sets the number of decimal places to truncate the entity location at. There is a maximum of 15 and the default is 3.
+
 ### Peek
 **Usage: `./peek [search term]`**  
 Show the inventory in chat of the block or entity you're looking at up to 64 chunks away. Using the "search term" argument will highlight any items that include your search term in the chat and in your InfoDisplay. Alias: **`./p [search term]`**
 
-### Spawn
+### Track Events
+**Usage: `./trackevent <event> [beforeEvent/afterEvent]`**  
+Toggles tracking for the specified event. Each time the event occurs, the tracker will increment. You can view the trackers' count in realtime in the InfoDisplay by enabling the `eventTrackers` InfoDisplay feature. If you need to find the names of some events, use these links: [beforeEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldbeforeevents?view=minecraft-bedrock-experimental), [afterEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldafterevents?view=minecraft-bedrock-experimental). If the last argument is not specified, afterEvent is assumed.
+
+
+## Tick
+**Usage: `./tick [mspt]`**  
+Sets the world's tick speed to the desired mspt. There will always be some extra. 
+
+> [!NOTE]
+> This command cannot make the game run faster. It can only slow it down.
+> 
+> If you exceed 10,000 mspt, Minecraft will close the world. You can disable this limit on BDS by setting `script-watchdog-enable-shutdown=false` & `script-watchdog-hang-exception=false` in your server.properties file (though it can be unsafe to do so).
+
+**Usage: `./tick step [steps]`**  
+Makes the world at normal speed for the specified number of ticks. Leave the `[steps]` argument blank to step only one tick.
+
+**Usage: `./tick reset`**  
+Resets the world's tick speed to normal.
+
+## Spawn Tracking
+
 This command allows you to track mob spawning in your worlds and farms. It can be used to track all entities or specific mobs, and can even be used to track mob spawning rates in a specific area.
 
 **Usage: `./spawn entities`**  
@@ -119,21 +135,6 @@ Allows the spawning algorithm to continue running while no mobs spawn. Useful fo
 
 **Usage: `./spawn recent [mobname]`**  
 Displays a list of all mob spawns from the last 30 seconds. Specify a mob name to see only that mob's spawns.
-
-### Tick
-**Usage: `./tick [mspt]`**  
-Sets the world's tick speed to the desired mspt. There will always be some extra. 
-
-> [!NOTE]
-> This command cannot make the game run faster. It can only slow it down.
-> 
-> If you exceed 10,000 mspt, Minecraft will close the world. You can disable this limit on BDS by setting `script-watchdog-enable-shutdown=false` & `script-watchdog-hang-exception=false` in your server.properties file (though it can be unsafe to do so).
-
-**Usage: `./tick step [steps]`**  
-Makes the world at normal speed for the specified number of ticks. Leave the `[steps]` argument blank to step only one tick.
-
-**Usage: `./tick reset`**  
-Resets the world's tick speed to normal.
 
 ## Hopper Counters
 
@@ -160,13 +161,6 @@ Hopper Counters can be viewed in the InfoDisplay in real-time. By enabling the `
 **Usage: `./counter <color|all> <mode>`**  
 Changes the mode of a channel while tracking hopper counters in the InfoDisplay. `countmode` displays a count of every item that passes through. `perhourmode`, `perminutemode`, `persecondmode` displays the number of items per hour, minute, and second respectively. Alias: **`./ct <color> <mode>`**
 
-## Log
-
-The log command allows you to see the positions of TNT, projectiles, and falling blocks in chat. This command is per-player and will not affect other players.
-
-**Usage: `./log <tnt|projectiles|falling_blocks> [precision]`**  
-Logs the location of the specified entity type in chat. The precision argument is optional and sets the number of decimal places to truncate the entity location at. There is a maximum of 15 and the default is 3.
-
 ## Warps
 
 Warps are simple teleport locations that can be set by any player. They are global, so any player can teleport to a warp once it has been created. These commands are particularly useful in a CMP (Creative MultiPlayer) setting. Warps cannot be added, removed, or teleported to while in survival mode unless the `warpInSurvival` feature is enabled.
@@ -182,9 +176,26 @@ Lists all available warps in chat.
 
 ## Quality of Life
 
+### Camera
+
+Allows you to switch to a survival-friendly spectator mode, or set up a tripod to view your work on-demand.
+
+**Usage: `./camera spectate`**  
+Toggles a survival-friendly freecam. It switches you to spectator mode with night vision and conduit power. When you are finished, just run the command again to return to your original position. Alias: **`./cs`**
+
+**Usage: `./camera place`**
+Places down a camera for you to view later on. Alias: **`./cp`**
+
+**Usage: `./camera view`**  
+Toggles viewing your placed camera. Your player will still be able to move around and interact as normal while viewing your placed camera. Alias: **`./cv`**
+
 ### Change Dimension
 **Usage: `./changedimension <dimension> [x y z]`**
 Teleports you to the specified dimension. If you include coordinates, you will be teleported to those coordinates in the specified dimension, otherwise you will keep your current coordinates in the new dimension. Alias: **`./cd <dimension> [x y z]`**
+
+### Claim Projectiles
+**Usage: `./claimprojectiles [player]`**  
+Makes you (or another specified player) the owner of all projectile within a 10 block radius.
 
 ### Gamemode
 **Usage: `./c`, `./s`, and `./sp`**  
