@@ -41,8 +41,8 @@ Shows the number of entities in front of your player. This is roughly your scree
 ## light
 Shows the light level of the block where your foot is.
 
-## slimeChunk 
-Shows whether the chunk you are standing in is a slime chunk (only displays when true).
+## biome
+Shows the biome you are currently in.
 
 ## worldDay
 Shows the count of Minecraft days since the world began.
@@ -52,6 +52,9 @@ Shows the Minecraft day-cycle time as a 12-hour digital clock time.
 
 ## moonPhase 
 Shows the current phase of the moon.
+
+## slimeChunk 
+Shows whether the chunk you are standing in is a slime chunk (only displays when true).
 
 ## eventTrackers
 Shows the counts of currently tracked events. (Tracking is controlled with `./trackevent`.)

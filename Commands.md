@@ -39,15 +39,15 @@ Displays every command's usage and a short description. Including 'infodisplay' 
 
 Manages which InfoDisplay features are enabled for you. These are per-player features and do not affect other players.
 
-> [!IMPORTANT]
-> To use the `./feature` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
-
-**Usage: `./info <feature> <true|false>`**  
-Enables/disables an InfoDisplay feature. Alias: **`./i <feature> <true|false>`**
+**Usage: `./info <feature|all> <true|false>`**  
+Enables/disables an InfoDisplay feature. Alias: **`./i <feature|all> <true|false>`**
 
 ## Global Feature Setting
 
 Manages which global features are enabled. These are global features that affect all players and can be toggled by any player. This is meant to be accessible by OPs only, but due to https://bugs.mojang.com/browse/BDS-18725, this is not currently possible.
+
+> [!IMPORTANT]
+> To use the `./feature` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
 
 **Usage: `./feature <feature> <true|false>`**  
 Enables/disables a Global Feature. 
@@ -75,7 +75,7 @@ Saves a location to calculate distance to later. The coordinates can be omitted 
 Calculates the distance in blocks between the saved location and the specified coordinates. The coordinates can be omitted to use your player's position. Alias: **`./d to [x y z]`**
 
 ### Entity Density
-**Usage: `./entityDensity <dimension> <grid size>`**  
+**Usage: `./entitydensity <dimension> <grid size>`**  
 Displays the entity count for each dimension and identifies dense areas of entities in the specified dimension. Valid dimension names include `overworld`, `nether`, `end`, `the_end`, `o`, `n`, and, `e`. Recommended grid sizes: 100-512 or more.
 
 ### Health

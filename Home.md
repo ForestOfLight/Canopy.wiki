@@ -5,10 +5,10 @@
 
 ```
 View useful information in the top right of your screen, including light level, 
-TPS, the number of entities in view, the name of the block in front of you, its inventory, and more.
-Receive a detailed breakdown of the items your farms and machines produce using hopperCounters.
+TPS, biome, the number of entities in view, the name of the block in front of you, its inventory, and more.
+Receive a detailed breakdown of the items your farms and machines produce using hopper counters.
+Get statistics on the performance of your farms with spawn tracking.
 Analyze your builds in slow motion using the tick command.
-Create contraptions that load themselves using universalChunkLoading.
 ... and much, much more!
 ```
 

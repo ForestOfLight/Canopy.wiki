@@ -24,7 +24,8 @@
 
 ---
 
-All features are disabled by default. To enable the use of the `./feature` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
+> [!IMPORTANT]
+> All features are disabled by default. To enable the use of the `./feature` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
 
 ## allowSpawnMocking
 Determines whether the `./spawn mocking <true/false>` command can be used or not.
