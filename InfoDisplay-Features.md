@@ -9,15 +9,15 @@
 - [tps](#tps)
 - [entities](#entities)
 - [light](#light)
-- [slimeChunk](#slimechunk)
+- [biome](#biome)
 - [worldDay](#worldday)
 - [timeOfDay](#timeofday)
 - [moonPhase](#moonphase)
+- [slimeChunk](#slimechunk)
 - [eventTrackers](#eventtrackers)
 - [hopperCounters](#hoppercounters)
 - [lookingAt](#lookingat)
 - [peekInventory](#peekinventory)
-- [all](#all)
 
 ---
 
@@ -67,6 +67,3 @@ Shows the name of the block or entity you're currently looking at. When looking 
 
 ## peekInventory
 Shows the inventory of the block or entity you're looking at. Can be particularly useful for debugging containers in spectator mode.
-
-## all
-Toggle all of the above true or false.
