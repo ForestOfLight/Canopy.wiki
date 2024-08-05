@@ -44,7 +44,7 @@ When enabled, this feature will give all tnt the maximum priming momentum in a r
 Enables/disables the counter command and the counting of items. Disabling hopperCounters will also reset them.
 
 ## hotbarSwitching
-This feature allows you to quickly switch between multiple hotbars. With an arrow in the top right of your inventory, crouch and change hotbar slots to switch out your hotbar for a different one. This essentially lets you scroll through your different hotbars. This feature is disabled in survival by default, but can be enabled with the hotbarSwitchingInSurvival feature. Note: All non-active hotbars will be deleted upon world reload.
+This feature allows you to quickly switch between multiple hotbars. With an arrow in the top right of your inventory, crouch and change hotbar slots to switch out your hotbar for a different one. This essentially lets you scroll through your different hotbars. This feature is disabled in survival by default, but can be enabled with the hotbarSwitchingInSurvival feature.
 
 ## jump
 Enables/disables the jump command. Cannot be used while in Survival mode.  
