@@ -18,5 +18,7 @@ No.
 ## How can I learn to use Canopy?
 Read this wiki & play with it in-game, or join the [**Canopy** Discord Server](https://discord.gg/9KGche8fxm) for help.
 
+Full Guide Youtube Video: https://www.youtube.com/watch?v=g7LpcNILjDM
+
 > [!TIP]
 > Go to the [Installation](./Installation-&-Updates) or [Commands](./Commands) page to get started!
