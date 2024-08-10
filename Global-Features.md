@@ -4,6 +4,7 @@
 
 **Table of Contents:**
 - [allowSpawnMocking](#allowspawnmocking)
+- [armorStandRespawning](#armorstandrespawning)
 - [camera](#camera)
 - [claimprojectiles](#claimprojectiles)
 - [dupeTnt](#dupetnt)
@@ -29,6 +30,9 @@
 
 ## allowSpawnMocking
 Determines whether the `./spawn mocking <true/false>` command can be used or not.
+
+## armorStandRespawning
+Enables/disables armor stands dropping their items and respawning when broken by a projectile. This feature is useful for sorting items with armor stands.
 
 ## camera
 Enables/disables the camera command.
