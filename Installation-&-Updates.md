@@ -4,11 +4,11 @@
 
 # Installation
 
-After downloading the .mcaddon from the [Releases](https://github.com/ForestOfLight/Canopy/releases) page, either open the file to have it automatically be installed into Minecraft. Optionally, you can also extract the .mcaddon file and the .mcpack files inside and place the "Info Display [BP]" folder in your `com.mojang > behavior_packs` folder and the "Info Display [RP]" folder in your `com.mojang > resource_packs` folder.
+After downloading the .mcaddon from the [Releases](https://github.com/ForestOfLight/Canopy/releases) page, open the file to have it automatically be installed into Minecraft. Optionally, you can instead extract the .mcaddon file and place the "Canopy [BP]" folder in your `com.mojang > behavior_packs` folder and the "Canopy [RP]" folder in your `com.mojang > resource_packs` folder.
 
-To add the pack to a world, simply add the behavior and resource packs to it and enable the "Beta APIs" experiment toggle.
+To add the pack to a world, open Minecraft, edit the world, and add the behavior and resource packs to it. Don't forget to enable the "Beta APIs" experiment toggle.
 
-Once your world is all set, you should see a short welcome message pop up (provided the world doesn't take too long to load). Then, all commands can be accessed with a preceding `./`. Try `./help` to make sure it works! After making yourself an admin using `/tag @s add CanopyAdmin` (gives access to `./feature`), head over to the [Commands](./Commands) page to learn more.
+Once your world is all set, you should see a short welcome message pop up. Then, all commands can be accessed with a preceding `./`. Try `./help` to make sure it works! After making yourself an admin using `/tag @s add CanopyAdmin` (gives access to `./feature`), head over to the [Commands](./Commands) page to learn more.
 
 # Updating
 
