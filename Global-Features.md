@@ -3,91 +3,129 @@
 </p>
 
 **Table of Contents:**
-- [allowSpawnMocking](#allowspawnmocking)
 - [armorStandRespawning](#armorstandrespawning)
-- [camera](#camera)
-- [claimprojectiles](#claimprojectiles)
+- [autoItemPickup](#autoitempickup)
+- [commandCamera](#commandcamera)
+- [commandClaimProjectiles](#commandclaimprojectiles)
+- [commandJumpSurvival](#commandjumpsurvival)
+- [commandRemoveEntity](#commandremoveentity)
+- [commandSpawnMocking](#commandspawnmocking)
+- [commandSummonTnt](#commandsummontnt)
+- [commandTntFuse](#commandtntfuse)
+- [commandTick](#commandtick)
+- [commandWarp](#commandwarp)
+- [commandWarpSurvival](#commandwarpsurvival)
 - [dupeTnt](#dupetnt)
+- [entityInstantDeath](#entityinstantdeath)
+- [explosionChainReactionOnly](#explosionchainreactiononly)
+- [explosionNoBlockDamage](#explosionnoblockdamage)
+- [explosionOff](#explosionoff)
 - [flippinArrows](#flippinarrows)
-- [hardcodedTntPrimeMomentum](#hardcodedtntprimemomentum)
 - [hopperCounters](#hoppercounters)
 - [hotbarSwitching](#hotbarswitching)
-- [jump](#jump)
-- [noExplosionBlockDamage](#noexplosionblockdamage)
+- [hotbarSwitchingSurvival](#hotbarswitchingsurvival)
+- [instantTame](#instanttame)
+- [instantTameSurvival](#instanttamesurvival)
 - [noTileDrops](#notiledrops)
-- [noTntPrimeMomentum](#notntprimemomentum)
-- [pickupOnMine](#pickuponmine)
 - [pistonBedrockBreaking](#pistonbedrockbreaking)
+- [renewableElytra](#renewableelytra)
 - [renewableSponge](#renewablesponge)
-- [summontnt](#summontnt)
+- [tntPrimeMaxMomentum](#tntprimemaxmomentum)
+- [tntPrimeNoMomentum](#tntprimenomomentum)
 - [universalChunkLoading](#universalchunkloading)
-- [warp](#warp)
 
 ---
 
 > [!IMPORTANT]
 > All features are disabled by default. To enable the use of the `./feature` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
 
-## allowSpawnMocking
-Determines whether the `./spawn mocking <true/false>` command can be used or not.
-
 ## armorStandRespawning
 Enables/disables armor stands dropping their items and respawning when broken by a projectile. This feature is useful for sorting items with armor stands.
 
-## camera
-Enables/disables the camera command.
+## autoItemPickup
+Enables/disables the automatic pickup of items that drop when you break a block.
 
-## claimprojectiles
-Enables/Disables the claimprojectiles command.
+## commandCamera
+Determines whether the `./camera` command can be used or not.
+
+## commandClaimProjectiles
+Determines whether the `./claimprojectiles` command can be used or not.
+
+## commandJumpSurvival
+Determines whether the `./jump` command can be used while in Survival mode.
+
+## commandRemoveEntity
+Determines whether the `./removeentity` command can be used or not.
+
+## commandSpawnMocking
+Determines whether the `./spawn mocking <true/false>` command can be used or not.
+
+## commandSummonTnt
+Determines whether the `./summontnt` command can be used or not.
+
+## commandTntFuse
+Determines whether the `./tntfuse` command can be used or not.
+
+## commandTick
+Determines whether the `./tick` command can be used or not.
+
+## commandWarp
+Determines whether the `./warp` command can be used or not.
+
+## commandWarpSurvival
+Determines whether the `./warp` command can be used while in Survival mode.
 
 ## dupeTnt
 Enables/disables tnt duping. To dupe a block of tnt, it must be moved by a piston, adjacent to a note block, and then ignited. The tnt will drop with the normal priming momentum (unless changed by another feature) in block below where it was ignited. To get a sense for it, try a setup similar to the image below. Also note that using this feature alongside `noTntPrimeMomentum` or `hardcodedTntPrimeMomentum` will cause a 1-gametick slowdown before the tnt drops.
 ![Dupe TNT Example](./exampleAssets/dupeTnt.png)
 
+## entityInstantDeath
+Enables/disables the 20 gametick entity death animation and removes the entity immediately. Also causes entities not to drop xp.
+
+## explosionChainReactionOnly
+When enabled, explosions only affect tnt blocks, resulting in chain reactions but no other block damage. Cannot be enabled at the same time as `explosionNoBlockDamage`.
+
+## explosionNoBlockDamage
+Enables/disables explosion block damage. Explosions will still damage entities but will not break blocks when this is enabled. This feature is useful for testing tnt-based contraptions in a more controlled environment. Cannot be enabled at the same time as `explosionChainReactionOnly`.
+
+## explosionOff
+Enables/disables all explosions.
+
 ## flippinArrows
 Right clicking blocks with an arrow in your hand will flip, rotate, or open them. Additionally, keeping the arrow in your offhand while placing blocks will place them down the opposite direction they would normally face.
-
-## hardcodedTntPrimeMomentum
-When enabled, this feature will give all tnt the maximum priming momentum in a random direction. Good for testing tnt-based contraptions in a more controlled environment.
 
 ## hopperCounters
 Enables/disables the counter command and the counting of items. Disabling hopperCounters will also reset them.
 
 ## hotbarSwitching
 This feature allows you to quickly switch between multiple hotbars. With an arrow in the top right of your inventory, crouch and change hotbar slots to switch out your hotbar for a different one. This essentially lets you scroll through your different hotbars. Cannot be used while in survival.
-**hotbarSwitchingInSurvival**
-Enables/disables the use of the hotbarSwitching feature while in Survival mode. Depends on the hotbarSwitching feature.
 
-## jump
-Enables/disables the jump command. Cannot be used while in Survival mode.  
-**jumpInSurvival**  
-Enables/disables the use of the jump command while in Survival mode. Depends on the jump feature.
+## hotbarSwitchingSurvival
+Enables/disables the use of the `hotbarSwitching` feature while in Survival mode. Depends on the hotbarSwitching feature.
 
-## noExplosionBlockDamage
-Enables/disables explosion block damage. Explosions will still damage entities but will not break blocks when this is enabled.
+## instantTame
+Enables/disables the ability to tame animals instantly by right-clicking them with their respective food.
+
+## instantTameSurvival
+Enables/disables the ability to tame animals instantly by right-clicking them with their respective food while in Survival mode. Depends on the instantTame feature.
 
 ## noTileDrops
-Enables/disables items dropping from blocks when breaking them in creative mode. Why use this instead of the vanilla gamerule? Because it also removes blocks that drop from inventories.
-
-## noTntPrimeMomentum
-Enables/disables the randomized momentum when a tnt block gets primed. Good for testing tnt-based contraptions in a more controlled environment.
-
-## pickupOnMine
-Enables/disables the automatic pickup of items that drop when you break a block.
+Enables/disables items dropping from blocks when breaking them in creative mode. Why use this instead of the vanilla gamerule? Because it also removes items that drop from containers and only when you break them, not when they break in the world.
 
 ## pistonBedrockBreaking
 Enables/disables the ability to break bedrock with pistons. To break bedrock, place a piston facing away from the bedrock block, and then power the piston. The piston will extend into the bedrock and, when retracted, will break the bedrock block. The piston will also drop as an item.
 
-## renewableSponge
-When enabled, guardians struck by lightning will transform into elder guardians.
+## renewableElytra
+Adds a 1% chance to drop elytra from phantoms that die from a shulker bullet.
 
-## summontnt
-Enables/disables the summontnt command.
+## renewableSponge
+When enabled, guardians hurt by lightning will transform into elder guardians.
+
+## tntPrimeMaxMomentum
+When enabled, this feature will give all tnt the maximum priming momentum in a random direction. Good for testing tnt-based contraptions in a more controlled environment.
+
+## tntPrimeNoMomentum
+Enables/disables the randomized momentum when a tnt block gets primed. Good for testing tnt-based contraptions in a more controlled environment.
 
 ## universalChunkLoading
 Enables/disables minecarts simulating a 5x5 chunk area around them for ten seconds after they are spawned. If the minecart is removed before the ten seconds are up, the simulation area will be removed with it.
-
-## warp
-Enables/disables the warp and warps commands. Cannot be used while in Survival mode.  
-**warpInSurvival**  
-Enables/disables the use of the warp command while in Survival mode. Depends on the warp feature.

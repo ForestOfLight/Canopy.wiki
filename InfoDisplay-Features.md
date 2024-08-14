@@ -50,6 +50,9 @@ Shows the count of Minecraft days since the world began.
 ## timeOfDay
 Shows the Minecraft day-cycle time as a 12-hour digital clock time.
 
+## sessionTime
+Shows the time since you joined the world.
+
 ## moonPhase 
 Shows the current phase of the moon.
 

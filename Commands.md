@@ -24,7 +24,9 @@
   - [Claim Projectiles](#claim-projectiles)
   - [Gamemode](#gamemode)
   - [Jump](#jump)
+  - [Remove Entity](#remove-entity)
   - [Summon TNT](#summon-tnt)
+  - [TNT Fuse](#tnt-fuse)
 - [Debug](#debug)
   - [Reset All](#reset-all)
 
@@ -57,10 +59,10 @@ These commands will help you gather information about the world around you.
 
 ### Data
 **Usage: `./data`**
-Displays information about the block or entity you are looking at. This includes the its name, location, dimension, properties, states, components, and tags.
+Displays information about the block or entity you are looking at. This includes the its name, location, dimension, properties, states, components, tags, and other info.
 
 ### Distance
-Calculates the cartesian, manhattan, and spherical distances between two points.
+Calculates the cartesian, flat cartesian, and manhattan distances between two points.
 
 **Usage: `./distance target`**  
 Calculates the distance in blocks between your head and the block or entity you are looking at down to three decimal places. Note that entity positions are at their foot. Alias: **`./d target`**
@@ -75,15 +77,14 @@ Saves a location to calculate distance to later. The coordinates can be omitted 
 Calculates the distance in blocks between the saved location and the specified coordinates. The coordinates can be omitted to use your player's position. Alias: **`./d to [x y z]`**
 
 ### Entity Density
-**Usage: `./entitydensity <dimension> <grid size>`**  
-Displays the entity count for each dimension and identifies dense areas of entities in the specified dimension. Valid dimension names include `overworld`, `nether`, `end`, `the_end`, `o`, `n`, and, `e`. Recommended grid sizes: 100-512 or more.
+**Usage: `./entitydensity [dimension] <grid size>`**  
+Displays the entity count for each dimension and identifies dense areas of entities in the specified dimension. The dimension argument can be omitted to use your current dimension. Valid dimension names include `overworld`, `nether`, `end`, `the_end`, `o`, `n`, and, `e`. Recommended grid sizes: 100-512 or more.
 
 ### Health
 **Usage: `./health`**  
 Displays the server's current ticks per second (TPS) and the exact milliseconds per tick (MSPT). Additionally, this command also displays the entity count for each dimension.
 
 ### Log
-
 **Usage: `./log <tnt|projectiles|falling_blocks> [precision]`**  
 Logs the location of the specified entity type in chat. The precision argument is optional and sets the number of decimal places to truncate the entity location at. There is a maximum of 15 and the default is 3.
 
@@ -163,7 +164,7 @@ Changes the mode of a channel while tracking hopper counters in the InfoDisplay.
 
 ## Warps
 
-Warps are simple teleport locations that can be set by any player. They are global, so any player can teleport to a warp once it has been created. These commands are particularly useful in a CMP (Creative MultiPlayer) setting. Warps cannot be added, removed, or teleported to while in survival mode unless the `warpInSurvival` feature is enabled.
+Warps are simple teleport locations that can be set by any player. They are global, so any player can teleport to a warp once it has been created. These commands are particularly useful in a CMP (Creative MultiPlayer) setting. Warps cannot be added, removed, or teleported to while in survival mode unless the `commandWarpSurvival` feature is enabled.
 
 **Usage: `./warp <add|remove> <name>`**  
 Adds or removes a warp. Alias: **`./w <add|remove> <name>`**
@@ -203,11 +204,19 @@ Can be used to quickly switch between creative (`c`), survival (`s`), and specta
 
 ### Jump
 **Usage: `./jump`**  
-Teleports you to the block you are currently looking at with a maximum range of 64 chunks. Jumping is disabled in Survival mode unless the `jumpInSurvival` feature is enabled. Alias: **`./j`**
+Teleports you to the block you are currently looking at with a maximum range of 64 chunks. Jumping is disabled in Survival mode unless the `commandJumpSurvival` feature is enabled. Alias: **`./j`**
+
+### Remove Entity
+**Usage: `./removeentity [id]`**
+Instantly removes the entity you're looking at. If you specify an entity ID, it will remove that entity instead.
 
 ### Summon TNT
 **Usage: `./summontnt <amount>`**  
 Summons the specified amount of primed TNT at your location. Only usable while in Creative mode.
+
+### TNT Fuse
+**Usage: `./tntfuse <ticks/reset>`**
+Sets the fuse time for primed TNT in ticks. Use the `reset` argument to reset the fuse time to the default of 80 ticks. The maximum fuse time is 72000 ticks.
 
 ## Debug
 
