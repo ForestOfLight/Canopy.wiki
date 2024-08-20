@@ -12,6 +12,7 @@
 - [biome](#biome)
 - [worldDay](#worldday)
 - [timeOfDay](#timeofday)
+- [sessionTime](#sessiontime)
 - [moonPhase](#moonphase)
 - [slimeChunk](#slimechunk)
 - [eventTrackers](#eventtrackers)
@@ -21,7 +22,7 @@
 
 ---
 
-Only features that are enabled will be calculated. All features are disabled by default.
+Only rules that are enabled will be calculated. All rules are disabled by default.
 
 ## shouldDisplay
 Enables/disables the whole InfoDisplay.
@@ -57,7 +58,7 @@ Shows the time since you joined the world.
 Shows the current phase of the moon.
 
 ## slimeChunk 
-Shows whether the chunk you are standing in is a slime chunk (only displays when true).
+Shows whether the chunk you are standing in is a slime chunk (only displays when true). This adds 5 mspt *per player* that has it enabled, so only enable it if you need it.
 
 ## eventTrackers
 Shows the counts of currently tracked events. (Tracking is controlled with `./trackevent`.)

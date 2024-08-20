@@ -4,8 +4,8 @@
 
 **Table of Contents:**
 - [Help](#help)
-- [InfoDisplay Feature Setting](#infodisplay-feature-setting)
-- [Global Feature Setting](#global-feature-setting)
+- [InfoDisplay Rule Setting](#infodisplay-rule-setting)
+- [Global Rule Setting](#global-rule-setting)
 - [Game Information](#game-information)
   - [Data](#data)
   - [Distance](#distance)
@@ -34,25 +34,25 @@
 
 ## Help
 
-**Usage: `./help [infodisplay|features|page number]`**  
-Displays every command's usage and a short description. Including 'infodisplay' or 'features' will display only the current InfoDisplay or Global Feature values. Including a page number will display the commands for that page.
+**Usage: `./help [InfoDisplay|Rules|page number]`**  
+Displays every command's usage and a short description. Including 'InfoDisplay' or 'Rules' will display only the current InfoDisplay or Global Rules values. Including a page number will display the commands for that page.
 
-## InfoDisplay Feature Setting
+## InfoDisplay Rule Setting
 
-Manages which InfoDisplay features are enabled for you. These are per-player features and do not affect other players.
+Manages which InfoDisplay rules are enabled for you. These are per-player rules and do not affect other players.
 
-**Usage: `./info <feature|all> <true|false>`**  
-Enables/disables an InfoDisplay feature. Alias: **`./i <feature|all> <true|false>`**
+**Usage: `./info <rule|all> <true|false>`**  
+Enables/disables an InfoDisplay rule. Alias: **`./i <rule|all> <true|false>`**
 
-## Global Feature Setting
+## Global Rule Setting
 
-Manages which global features are enabled. These are global features that affect all players and can be toggled by any player. This is meant to be accessible by OPs only, but due to https://bugs.mojang.com/browse/BDS-18725, this is not currently possible.
+Manages which global rules are enabled. These are global rules that affect all players and can be toggled by any player. This is meant to be accessible by OPs only, but due to https://bugs.mojang.com/browse/BDS-18725, this is not currently possible.
 
 > [!IMPORTANT]
-> To use the `./feature` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
+> To use the `./canopy` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
 
-**Usage: `./feature <feature> <true|false>`**  
-Enables/disables a Global Feature. 
+**Usage: `./canopy <rule> <true|false>`**  
+Enables/disables a Global Rule. 
 
 ## Game Information
 These commands will help you gather information about the world around you.
@@ -90,11 +90,11 @@ Logs the location of the specified entity type in chat. The precision argument i
 
 ### Peek
 **Usage: `./peek [search term]`**  
-Show the inventory in chat of the block or entity you're looking at up to 64 chunks away. Using the "search term" argument will highlight any items that include your search term in the chat and in your InfoDisplay. Alias: **`./p [search term]`**
+Show the inventory in chat of the block or entity you're looking at up to 64 chunks away. Using the "search term" argument will highlight any items that include your search term in the chat and in your InfoDisplay.
 
 ### Track Events
 **Usage: `./trackevent <event> [beforeEvent/afterEvent]`**  
-Toggles tracking for the specified event. Each time the event occurs, the tracker will increment. You can view the trackers' count in realtime in the InfoDisplay by enabling the `eventTrackers` InfoDisplay feature. If you need to find the names of some events, use these links: [beforeEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldbeforeevents?view=minecraft-bedrock-experimental), [afterEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldafterevents?view=minecraft-bedrock-experimental). If the last argument is not specified, afterEvent is assumed.
+Toggles tracking for the specified event. Each time the event occurs, the tracker will increment. You can view the trackers' count in realtime in the InfoDisplay by enabling the `eventTrackers` InfoDisplay rule. If you need to find the names of some events, use these links: [beforeEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldbeforeevents?view=minecraft-bedrock-experimental), [afterEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldafterevents?view=minecraft-bedrock-experimental). If the last argument is not specified, afterEvent is assumed.
 
 
 ## Tick
@@ -157,14 +157,14 @@ Resets the count of all channels to zero and restarts the timer. Alias: **`./ct 
 Resets the count of the specified channel to zero and restarts the timer for that channel. Alias: **`./ct <color> reset`** This command can also be triggered with the vanilla command `/scriptevent canopy:counter <color> reset` (ie. in a command block).
 
 **In the InfoDisplay**  
-Hopper Counters can be viewed in the InfoDisplay in real-time. By enabling the `hopperCounters` feature in the InfoDisplay, all active hopper counter channels will show up in your InfoDisplay. Additionally, you can change whether each channel is set to display how many items its receiving per hour, minute, or second instead of the normal count using the command below.
+Hopper Counters can be viewed in the InfoDisplay in real-time. By enabling the `hopperCounters` rule in the InfoDisplay, all active hopper counter channels will show up in your InfoDisplay. Additionally, you can change whether each channel is set to display how many items its receiving per hour, minute, or second instead of the normal count using the command below.
 
 **Usage: `./counter <color|all> <mode>`**  
 Changes the mode of a channel while tracking hopper counters in the InfoDisplay. `countmode` displays a count of every item that passes through. `perhourmode`, `perminutemode`, `persecondmode` displays the number of items per hour, minute, and second respectively. Alias: **`./ct <color> <mode>`**
 
 ## Warps
 
-Warps are simple teleport locations that can be set by any player. They are global, so any player can teleport to a warp once it has been created. These commands are particularly useful in a CMP (Creative MultiPlayer) setting. Warps cannot be added, removed, or teleported to while in survival mode unless the `commandWarpSurvival` feature is enabled.
+Warps are simple teleport locations that can be set by any player. They are global, so any player can teleport to a warp once it has been created. These commands are particularly useful in a CMP (Creative MultiPlayer) setting. Warps cannot be added, removed, or teleported to while in survival mode unless the `commandWarpSurvival` rule is enabled.
 
 **Usage: `./warp <add|remove> <name>`**  
 Adds or removes a warp. Alias: **`./w <add|remove> <name>`**
@@ -204,7 +204,7 @@ Can be used to quickly switch between creative (`c`), survival (`s`), and specta
 
 ### Jump
 **Usage: `./jump`**  
-Teleports you to the block you are currently looking at with a maximum range of 64 chunks. Jumping is disabled in Survival mode unless the `commandJumpSurvival` feature is enabled. Alias: **`./j`**
+Teleports you to the block you are currently looking at with a maximum range of 64 chunks. Jumping is disabled in Survival mode unless the `commandJumpSurvival` rule is enabled. Alias: **`./j`**
 
 ### Remove Entity
 **Usage: `./removeentity [id]`**
@@ -222,4 +222,4 @@ Sets the fuse time for primed TNT in ticks. Use the `reset` argument to reset th
 
 ### Reset All
 **Usage: `./resetall`**  
-Resets all Canopy features and data. This command is useful when something is not working correctly, especially after updating the pack.
+Resets all Canopy rules and data. This command is useful when something is not working correctly, especially after updating the pack.

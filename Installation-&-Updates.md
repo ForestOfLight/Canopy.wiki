@@ -8,7 +8,7 @@ After downloading the .mcaddon from the [Releases](https://github.com/ForestOfLi
 
 To add the pack to a world, open Minecraft, edit the world, and add the behavior and resource packs to it. Don't forget to enable the "Beta APIs" experiment toggle.
 
-Once your world is all set, you should see a short welcome message pop up. Then, all commands can be accessed with a preceding `./`. Try `./help` to make sure it works! After making yourself an admin using `/tag @s add CanopyAdmin` (gives access to `./feature`), head over to the [Commands](./Commands) page to learn more.
+Once your world is all set, you should see a short welcome message pop up. Then, all commands can be accessed with a preceding `./`. Try `./help` to make sure it works! After making yourself an admin using `/tag @s add CanopyAdmin` (gives access to `./canopy`), head over to the [Commands](./Commands) page to learn more.
 
 # Updating
 

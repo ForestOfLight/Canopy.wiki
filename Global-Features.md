@@ -37,10 +37,10 @@
 ---
 
 > [!IMPORTANT]
-> All features are disabled by default. To enable the use of the `./feature` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
+> All rules are disabled by default. To enable the use of the `./canopy` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
 
 ## armorStandRespawning
-Enables/disables armor stands dropping their items and respawning when broken by a projectile. This feature is useful for sorting items with armor stands.
+Enables/disables armor stands dropping their items and respawning when broken by a projectile. This rule is useful for sorting items with armor stands.
 
 ## autoItemPickup
 Enables/disables the automatic pickup of items that drop when you break a block.
@@ -76,17 +76,17 @@ Determines whether the `./warp` command can be used or not.
 Determines whether the `./warp` command can be used while in Survival mode.
 
 ## dupeTnt
-Enables/disables tnt duping. To dupe a block of tnt, it must be moved by a piston, adjacent to a note block, and then ignited. The tnt will drop with the normal priming momentum (unless changed by another feature) in block below where it was ignited. To get a sense for it, try a setup similar to the image below. Also note that using this feature alongside `noTntPrimeMomentum` or `hardcodedTntPrimeMomentum` will cause a 1-gametick slowdown before the tnt drops.
+Enables/disables tnt duping. To dupe a block of tnt, it must be moved by a piston, adjacent to a note block, and then ignited. The tnt will drop with the normal priming momentum (unless changed by another rule) in block below where it was ignited. To get a sense for it, try a setup similar to the image below. Also note that using this rule alongside `noTntPrimeMomentum` or `hardcodedTntPrimeMomentum` will cause a 1-gametick slowdown before the tnt drops.
 ![Dupe TNT Example](./exampleAssets/dupeTnt.png)
 
 ## entityInstantDeath
 Enables/disables the 20 gametick entity death animation and removes the entity immediately. Also causes entities not to drop xp.
 
 ## explosionChainReactionOnly
-When enabled, explosions only affect tnt blocks, resulting in chain reactions but no other block damage. Cannot be enabled at the same time as `explosionNoBlockDamage`.
+When enabled, explosions only affect tnt blocks, resulting in chain reactions but no other block damage. Cannot be enabled at the same time as `explosionNoBlockDamage` or `explosionOff`.
 
 ## explosionNoBlockDamage
-Enables/disables explosion block damage. Explosions will still damage entities but will not break blocks when this is enabled. This feature is useful for testing tnt-based contraptions in a more controlled environment. Cannot be enabled at the same time as `explosionChainReactionOnly`.
+Enables/disables explosion block damage. Explosions will still damage entities but will not break blocks when this is enabled. This rule is useful for testing tnt-based contraptions in a more controlled environment. Cannot be enabled at the same time as `explosionChainReactionOnly` or `explosionOff`.
 
 ## explosionOff
 Enables/disables all explosions.
@@ -98,16 +98,16 @@ Right clicking blocks with an arrow in your hand will flip, rotate, or open them
 Enables/disables the counter command and the counting of items. Disabling hopperCounters will also reset them.
 
 ## hotbarSwitching
-This feature allows you to quickly switch between multiple hotbars. With an arrow in the top right of your inventory, crouch and change hotbar slots to switch out your hotbar for a different one. This essentially lets you scroll through your different hotbars. Cannot be used while in survival.
+This rule allows you to quickly switch between multiple hotbars. With an arrow in the top right of your inventory, crouch and change hotbar slots to switch out your hotbar for a different one. This essentially lets you scroll through your different hotbars. Cannot be used while in survival.
 
 ## hotbarSwitchingSurvival
-Enables/disables the use of the `hotbarSwitching` feature while in Survival mode. Depends on the hotbarSwitching feature.
+Enables/disables the use of the `hotbarSwitching` rule while in Survival mode. Depends on the hotbarSwitching rule.
 
 ## instantTame
 Enables/disables the ability to tame animals instantly by right-clicking them with their respective food.
 
 ## instantTameSurvival
-Enables/disables the ability to tame animals instantly by right-clicking them with their respective food while in Survival mode. Depends on the instantTame feature.
+Enables/disables the ability to tame animals instantly by right-clicking them with their respective food while in Survival mode. Depends on the instantTame rule.
 
 ## noTileDrops
 Enables/disables items dropping from blocks when breaking them in creative mode. Why use this instead of the vanilla gamerule? Because it also removes items that drop from containers and only when you break them, not when they break in the world.
@@ -122,7 +122,7 @@ Adds a 1% chance to drop elytra from phantoms that die from a shulker bullet.
 When enabled, guardians hurt by lightning will transform into elder guardians.
 
 ## tntPrimeMaxMomentum
-When enabled, this feature will give all tnt the maximum priming momentum in a random direction. Good for testing tnt-based contraptions in a more controlled environment.
+When enabled, this rule will give all tnt the maximum priming momentum in a random direction. Good for testing tnt-based contraptions in a more controlled environment.
 
 ## tntPrimeNoMomentum
 Enables/disables the randomized momentum when a tnt block gets primed. Good for testing tnt-based contraptions in a more controlled environment.
