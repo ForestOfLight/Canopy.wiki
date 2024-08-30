@@ -16,7 +16,7 @@
 - [moonPhase](#moonphase)
 - [slimeChunk](#slimechunk)
 - [eventTrackers](#eventtrackers)
-- [hopperCounters](#hoppercounters)
+- [hopperCounterCounts](#hoppercountercounts)
 - [lookingAt](#lookingat)
 - [peekInventory](#peekinventory)
 
@@ -63,7 +63,7 @@ Shows whether the chunk you are standing in is a slime chunk (only displays when
 ## eventTrackers
 Shows the counts of currently tracked events. (Tracking is controlled with `./trackevent`.)
 
-## hopperCounters
+## hopperCounterCounts
 Shows all active hopper counters in their respective colors. You can change the mode of each channel to display how many items it's receiving per hour, minute, or second instead of the normal count.
 
 ## lookingAt 

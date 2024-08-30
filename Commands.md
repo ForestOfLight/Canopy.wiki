@@ -59,7 +59,7 @@ These commands will help you gather information about the world around you.
 
 ### Data
 **Usage: `./data`**
-Displays information about the block or entity you are looking at. This includes the its name, location, dimension, properties, states, components, tags, and other info.
+Displays information about the block or entity you are looking at. This includes the its name, location, dimension, properties, states, components, component data, tags, and other info.
 
 ### Distance
 Calculates the cartesian, flat cartesian, and manhattan distances between two points.
@@ -196,7 +196,7 @@ Teleports you to the specified dimension. If you include coordinates, you will b
 
 ### Claim Projectiles
 **Usage: `./claimprojectiles [player]`**  
-Makes you (or another specified player) the owner of all projectile within a 10 block radius.
+Makes you (or another specified player) the owner of all projectile within a 25 block radius.
 
 ### Gamemode
 **Usage: `./c`, `./s`, and `./sp`**  
