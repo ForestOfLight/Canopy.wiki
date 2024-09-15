@@ -11,7 +11,7 @@
 
 # What are Extensions?
 
-Extensions are additional behavior packs that let **Canopy** do the rule and command management, so you can easily add new rules and commands to the game. New rules are accessible through `./canopy` and new commands & rules will be listed in `./help`!
+Extensions are additional behavior packs that add additional functionality to **Canopy**. New rules are accessible through `./canopy` and new commands & rules will be listed in `./help`.
 
 If you would like to learn more about creating your own extension, check out the example repo: [Canopy-Extension-Example](https://github.com/ForestOfLight/Canopy-Extension-Example)!
 
