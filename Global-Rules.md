@@ -5,8 +5,10 @@
 **Table of Contents:**
 - [armorStandRespawning](#armorstandrespawning)
 - [autoItemPickup](#autoitempickup)
+- [beeNoDrown](#beenodrown)
 - [commandCamera](#commandcamera)
 - [commandClaimProjectiles](#commandclaimprojectiles)
+- [commandGamemode](#commandgamemode)
 - [commandJumpSurvival](#commandjumpsurvival)
 - [commandRemoveEntity](#commandremoveentity)
 - [commandSpawnMocking](#commandspawnmocking)
@@ -24,10 +26,13 @@
 - [hopperCounters](#hoppercounters)
 - [hotbarSwitching](#hotbarswitching)
 - [hotbarSwitchingSurvival](#hotbarswitchingsurvival)
+- [instaminableDeepslate](#instaminabledeepslate)
+- [instaminableEndstone](#instaminableendstone)
 - [instantTame](#instanttame)
 - [instantTameSurvival](#instanttamesurvival)
 - [noTileDrops](#notiledrops)
 - [pistonBedrockBreaking](#pistonbedrockbreaking)
+- [quickFillContainer](#quickfillcontainer)
 - [renewableElytra](#renewableelytra)
 - [renewableSponge](#renewablesponge)
 - [tntPrimeMaxMomentum](#tntprimemaxmomentum)
@@ -45,11 +50,17 @@ Enables/disables armor stands dropping their items and respawning when broken by
 ## autoItemPickup
 Enables/disables the automatic pickup of items that drop when you break a block.
 
+## beeNoDrown
+Enables/disables bee healing while drowning.
+
 ## commandCamera
 Determines whether the `./camera` command can be used or not.
 
 ## commandClaimProjectiles
 Determines whether the `./claimprojectiles` command can be used or not.
+
+## commandGamemode
+Determines whether the `./s`, `./c`, and `./sp` commands can be used or not.
 
 ## commandJumpSurvival
 Determines whether the `./jump` command can be used while in Survival mode.
@@ -103,6 +114,12 @@ This rule allows you to quickly switch between multiple hotbars. With an arrow i
 ## hotbarSwitchingSurvival
 Enables/disables the use of the `hotbarSwitching` rule while in Survival mode. Depends on the hotbarSwitching rule.
 
+## instaminableDeepslate
+Makes deepslate and its variants instaminable when using an efficiency 5 netherite pickaxe with haste 2.
+
+## instaminableEndstone
+Makes endstone and its variants instaminable when using an efficiency 5 netherite pickaxe with haste 2.
+
 ## instantTame
 Enables/disables the ability to tame animals instantly by right-clicking them with their respective food.
 
@@ -114,6 +131,9 @@ Enables/disables items dropping from blocks when breaking them in creative mode.
 
 ## pistonBedrockBreaking
 Enables/disables the ability to break bedrock with pistons. To break bedrock, place a piston facing away from the bedrock block, and then power the piston. The piston will extend into the bedrock and, when retracted, will break the bedrock block. The piston will also drop as an item.
+
+## quickFillContainer
+With an arrow in the top left of your inventory, using an item on a container will move all matching items from your inventory into the container.
 
 ## renewableElytra
 Adds a 1% chance to drop elytra from phantoms that die from a shulker bullet.

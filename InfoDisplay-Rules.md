@@ -5,6 +5,7 @@
 **Table of Contents:**
 - [shouldDisplay](#shoulddisplay)
 - [coords](#coords)
+- [cardinalFacing](#cardinalfacing)
 - [facing](#facing)
 - [tps](#tps)
 - [entities](#entities)
@@ -30,8 +31,11 @@ Enables/disables the whole InfoDisplay.
 ## coords 
 Shows the coordinates of the player truncated at 2 decimal places.
 
-## facing 
-Shows which direction the player is facing using N, S, E, W & the coordinate direction (ex. N (-z)).
+## cardinalFacing 
+Shows which direction the player is facing using cardinal directions N, S, E, W & the coordinate direction (ex. N (-z)).
+
+## facing
+Shows your facing direction in yaw and pitch using degrees.
 
 ## tps
 Shows the server's current ticks per second (TPS).

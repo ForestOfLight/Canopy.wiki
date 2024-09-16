@@ -34,8 +34,8 @@
 
 ## Help
 
-**Usage: `./help [InfoDisplay|Rules|page number]`**  
-Displays every command's usage and a short description. Including 'InfoDisplay' or 'Rules' will display only the current InfoDisplay or Global Rules values. Including a page number will display the commands for that page.
+**Usage: `./help [page|searchTerm]`**  
+Displays every command's usage and a short description. Default page names include "InfoDisplay", "Rules", and several numbered pages of commands. There is also a page for any loaded extensions. Specifying a search term will display any command or rule that includes that term.
 
 ## InfoDisplay Rule Setting
 
@@ -58,8 +58,8 @@ Enables/disables a Global Rule.
 These commands will help you gather information about the world around you.
 
 ### Data
-**Usage: `./data`**
-Displays information about the block or entity you are looking at. This includes the its name, location, dimension, properties, states, components, component data, tags, and other info.
+**Usage: `./data [id]`**  
+Displays information about the block or entity you are looking at. This includes the its name, location, dimension, properties, states, components, component data, tags, and other info. Specifying an entity ID will display information about that entity.
 
 ### Distance
 Calculates the cartesian, flat cartesian, and manhattan distances between two points.
@@ -93,7 +93,7 @@ Logs the location of the specified entity type in chat. The precision argument i
 Show the inventory in chat of the block or entity you're looking at up to 64 chunks away. Using the "search term" argument will highlight any items that include your search term in the chat and in your InfoDisplay.
 
 ### Track Events
-**Usage: `./trackevent <event> [beforeEvent/afterEvent]`**  
+**Usage: `./trackevent <event> [beforeEvent|afterEvent]`**  
 Toggles tracking for the specified event. Each time the event occurs, the tracker will increment. You can view the trackers' count in realtime in the InfoDisplay by enabling the `eventTrackers` InfoDisplay rule. If you need to find the names of some events, use these links: [beforeEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldbeforeevents?view=minecraft-bedrock-experimental), [afterEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldafterevents?view=minecraft-bedrock-experimental). If the last argument is not specified, afterEvent is assumed.
 
 
@@ -111,6 +111,9 @@ Makes the world at normal speed for the specified number of ticks. Leave the `[s
 
 **Usage: `./tick reset`**  
 Resets the world's tick speed to normal.
+
+**Usage: `./tick sleep [milliseconds]`**  
+Pauses the game for the specified number of milliseconds. Can be run through a command block using `/scriptevent canopy:tick sleep [milliseconds]`.
 
 ## Spawn Tracking
 
@@ -131,7 +134,7 @@ Displays statistics about mob spawning since spawn tracking started.
 **Usage: `./spawn tracking stop`**  
 Displays statistics about mob spawning since spawn tracking started and then stops spawn tracking.
 
-**Usage: `./spawn mocking <true/false>`**  
+**Usage: `./spawn mocking <true|false>`**  
 Allows the spawning algorithm to continue running while no mobs spawn. Useful for getting an upper bound on your farm's rates while tracking spawns.
 
 **Usage: `./spawn recent [mobname]`**  
@@ -184,19 +187,19 @@ Allows you to switch to a survival-friendly spectator mode, or set up a tripod t
 **Usage: `./camera spectate`**  
 Toggles a survival-friendly freecam. It switches you to spectator mode with night vision and conduit power. When you are finished, just run the command again to return to your original position. Alias: **`./cs`**
 
-**Usage: `./camera place`**
+**Usage: `./camera place`**  
 Places down a camera for you to view later on. Alias: **`./cp`**
 
 **Usage: `./camera view`**  
 Toggles viewing your placed camera. Your player will still be able to move around and interact as normal while viewing your placed camera. Alias: **`./cv`**
 
 ### Change Dimension
-**Usage: `./changedimension <dimension> [x y z]`**
-Teleports you to the specified dimension. If you include coordinates, you will be teleported to those coordinates in the specified dimension, otherwise you will keep your current coordinates in the new dimension. Alias: **`./cd <dimension> [x y z]`**
+**Usage: `./changedimension <dimension> [x y z]`**  
+Teleports you to the specified dimension. If you include coordinates, you will be teleported to those coordinates in the specified dimension, otherwise you will keep your current coordinates in the new dimension.
 
 ### Claim Projectiles
-**Usage: `./claimprojectiles [player]`**  
-Makes you (or another specified player) the owner of all projectile within a 25 block radius.
+**Usage: `./claimprojectiles [radius|player] [radius]`**  
+Makes you (or another specified player) the owner of all projectile within a certain block radius. If no radius is specified, the default is 25 blocks.
 
 ### Gamemode
 **Usage: `./c`, `./s`, and `./sp`**  
@@ -207,7 +210,7 @@ Can be used to quickly switch between creative (`c`), survival (`s`), and specta
 Teleports you to the block you are currently looking at with a maximum range of 64 chunks. Jumping is disabled in Survival mode unless the `commandJumpSurvival` rule is enabled. Alias: **`./j`**
 
 ### Remove Entity
-**Usage: `./removeentity [id]`**
+**Usage: `./removeentity [id]`**  
 Instantly removes the entity you're looking at. If you specify an entity ID, it will remove that entity instead.
 
 ### Summon TNT
@@ -215,7 +218,7 @@ Instantly removes the entity you're looking at. If you specify an entity ID, it 
 Summons the specified amount of primed TNT at your location. Only usable while in Creative mode.
 
 ### TNT Fuse
-**Usage: `./tntfuse <ticks/reset>`**
+**Usage: `./tntfuse <ticks|reset>`**  
 Sets the fuse time for primed TNT in ticks. Use the `reset` argument to reset the fuse time to the default of 80 ticks. The maximum fuse time is 72000 ticks.
 
 ## Debug
