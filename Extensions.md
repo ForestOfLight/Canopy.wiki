@@ -22,3 +22,14 @@ Here's a list of some popular extensions for **Canopy**:
 ## [Understudy by ForestOfLight](https://github.com/ForestOfLight/Understudy)  
 ![Understudy Banner](./extensionAssets/understudy_logo_banner.png)
 Understudy adds simulated players to Minecraft Bedrock Edition that act almost exactly like real players. Using commands, you can spawn in, control, and interact with these players. This extension is perfect for afking farms, testing redstone contraptions, and more.
+
+## [Statistic Display by ForestOfLight](https://github.com/ForestOfLight/Statistic-Display)
+
+This extension easily displays statistics on the scoreboard. Some of the statistics that can be displayed include:
+- **Player Deaths**
+- **Blocks Mined** (including each type of block)
+- **Blocks Placed** (including each type of block)
+- **Items Used** (including each type of item)
+- **Entities Killed** (including each type of entity)
+- **Killed By Entity** (including each type of entity)
+- **Interacted with Block or Entity** (including each type of block and entity)
