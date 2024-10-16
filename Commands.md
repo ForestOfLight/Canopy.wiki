@@ -13,6 +13,7 @@
   - [Health](#health)
   - [Log](#log)
   - [Peek](#peek)
+  - [Position](#position)
   - [Track Events](#track-events)
 - [Tick](#tick)
 - [Spawn Tracking](#spawn-tracking)
@@ -22,6 +23,7 @@
   - [Camera](#camera)
   - [Change Dimension](#change-dimension)
   - [Claim Projectiles](#claim-projectiles)
+  - [Cleanup](#cleanup)
   - [Gamemode](#gamemode)
   - [Jump](#jump)
   - [Remove Entity](#remove-entity)
@@ -91,6 +93,10 @@ Logs the location of the specified entity type in chat. The precision argument i
 ### Peek
 **Usage: `./peek [search term]`**  
 Show the inventory in chat of the block or entity you're looking at up to 64 chunks away. Using the "search term" argument will highlight any items that include your search term in the chat and in your InfoDisplay.
+
+### Position
+**Usage: `./pos [player]`**  
+Displays your current position, or the position of another player. Shows your dimension and relative nether/overworld position as well.
 
 ### Track Events
 **Usage: `./trackevent <event> [beforeEvent|afterEvent]`**  
@@ -201,9 +207,13 @@ Teleports you to the specified dimension. If you include coordinates, you will b
 **Usage: `./claimprojectiles [radius|player] [radius]`**  
 Makes you (or another specified player) the owner of all projectile within a certain block radius. If no radius is specified, the default is 25 blocks.
 
+### Cleanup
+**Usage: `./cleanup [distance]`**  
+Removes all items and xp orbs in your world, or at a distance. Alias: **`./k`**
+
 ### Gamemode
-**Usage: `./c`, `./s`, and `./sp`**  
-Can be used to quickly switch between creative (`c`), survival (`s`), and spectator (`sp`) mode. The player must have the required permissions to do so.
+**Usage: `./c`, `./s`, `./a`, and `./sp`**  
+Can be used to quickly switch between creative (`c`), survival (`s`), adventure (`a`), and spectator (`sp`) mode. The player must have the required permissions to do so.
 
 ### Jump
 **Usage: `./jump`**  

@@ -19,6 +19,7 @@
 - [eventTrackers](#eventtrackers)
 - [hopperCounterCounts](#hoppercountercounts)
 - [lookingAt](#lookingat)
+- [signalStrength](#signalstrength)
 - [peekInventory](#peekinventory)
 
 ---
@@ -72,6 +73,9 @@ Shows all active hopper counters in their respective colors. You can change the 
 
 ## lookingAt 
 Shows the name of the block or entity you're currently looking at. When looking at redstone dust, it will also show the signal strength.
+
+## signalStrength
+Shows redstone signal strength of any block which has redstone power.
 
 ## peekInventory
 Shows the inventory of the block or entity you're looking at. Can be particularly useful for debugging containers in spectator mode.

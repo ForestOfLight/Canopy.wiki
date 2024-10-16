@@ -3,13 +3,18 @@
 </p>
 
 **Table of Contents:**
+- [allowBubbleColumnPlacement](#allowbubblecolumnplacement)
 - [armorStandRespawning](#armorstandrespawning)
 - [autoItemPickup](#autoitempickup)
 - [beeNoDrown](#beenodrown)
+- [cauldronConcreteConversion](#cauldronconcreteconversion)
 - [commandCamera](#commandcamera)
+- [commandChangeDimension](#commandchangedimension)
 - [commandClaimProjectiles](#commandclaimprojectiles)
+- [commandCleanup](#commandcleanup)
 - [commandGamemode](#commandgamemode)
 - [commandJumpSurvival](#commandjumpsurvival)
+- [commandPos](#commandpos)
 - [commandRemoveEntity](#commandremoveentity)
 - [commandSpawnMocking](#commandspawnmocking)
 - [commandSummonTnt](#commandsummontnt)
@@ -17,7 +22,9 @@
 - [commandTick](#commandtick)
 - [commandWarp](#commandwarp)
 - [commandWarpSurvival](#commandwarpsurvival)
+- [creativeOneHitKill](#creativeonehitkill)
 - [dupeTnt](#dupetnt)
+- [durabilityNotifier](#durabilitynotifier)
 - [entityInstantDeath](#entityinstantdeath)
 - [explosionChainReactionOnly](#explosionchainreactiononly)
 - [explosionNoBlockDamage](#explosionnoblockdamage)
@@ -32,6 +39,7 @@
 - [instantTameSurvival](#instanttamesurvival)
 - [noTileDrops](#notiledrops)
 - [pistonBedrockBreaking](#pistonbedrockbreaking)
+- [playerSit](#playersit)
 - [quickFillContainer](#quickfillcontainer)
 - [renewableElytra](#renewableelytra)
 - [renewableSponge](#renewablesponge)
@@ -44,6 +52,9 @@
 > [!IMPORTANT]
 > All rules are disabled by default. To enable the use of the `./canopy` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
 
+## allowBubbleColumnPlacement
+Removes the vanilla restriction on placing bubble column items. A soul sand or magma block underneath is still required.
+
 ## armorStandRespawning
 Enables/disables armor stands dropping their items and respawning when broken by a projectile. This rule is useful for sorting items with armor stands.
 
@@ -53,23 +64,35 @@ Enables/disables the automatic pickup of items that drop when you break a block.
 ## beeNoDrown
 Enables/disables bee healing while drowning.
 
+## cauldronConcreteConversion
+Concrete powder items inside water cauldrons will convert to concrete after 7 seconds.
+
 ## commandCamera
 Determines whether the `./camera` command can be used or not.
+
+## commandChangeDimension
+Determines whether the `./changedimension` command can be used or not.
 
 ## commandClaimProjectiles
 Determines whether the `./claimprojectiles` command can be used or not.
 
+## commandCleanup
+Determines whether the `./cleanup` command can be used or not.
+
 ## commandGamemode
-Determines whether the `./s`, `./c`, and `./sp` commands can be used or not.
+Determines whether the `./s`, `./a`, `./c`, and `./sp` commands can be used or not.
 
 ## commandJumpSurvival
 Determines whether the `./jump` command can be used while in Survival mode.
+
+## commandPos
+Determines whether the `./pos` command can be used or not.
 
 ## commandRemoveEntity
 Determines whether the `./removeentity` command can be used or not.
 
 ## commandSpawnMocking
-Determines whether the `./spawn mocking <true/false>` command can be used or not.
+Determines whether the `./spawn mocking` command can be used or not.
 
 ## commandSummonTnt
 Determines whether the `./summontnt` command can be used or not.
@@ -86,9 +109,15 @@ Determines whether the `./warp` command can be used or not.
 ## commandWarpSurvival
 Determines whether the `./warp` command can be used while in Survival mode.
 
+## creativeOneHitKill
+Allows players in creative to kill entities in one hit. If the player is sneaking, all entities in a small radius will be killed.
+
 ## dupeTnt
 Enables/disables tnt duping. To dupe a block of tnt, it must be moved by a piston, adjacent to a note block, and then ignited. The tnt will drop with the normal priming momentum (unless changed by another rule) in block below where it was ignited. To get a sense for it, try a setup similar to the image below. Also note that using this rule alongside `noTntPrimeMomentum` or `hardcodedTntPrimeMomentum` will cause a 1-gametick slowdown before the tnt drops.
 ![Dupe TNT Example](./exampleAssets/dupeTnt.png)
+
+## durabilityNotifier
+Enables a little sound and tooltip when your tool has three hits left before breaking.
 
 ## entityInstantDeath
 Enables/disables the 20 gametick entity death animation and removes the entity immediately. Also causes entities not to drop xp.
@@ -131,6 +160,9 @@ Enables/disables items dropping from blocks when breaking them in creative mode.
 
 ## pistonBedrockBreaking
 Enables/disables the ability to break bedrock with pistons. To break bedrock, place a piston facing away from the bedrock block, and then power the piston. The piston will extend into the bedrock and, when retracted, will break the bedrock block. The piston will also drop as an item.
+
+## playerSit
+Allows players to sit down anywhere after 3 quick sneaks.
 
 ## quickFillContainer
 With an arrow in the top left of your inventory, using an item on a container will move all matching items from your inventory into the container.
