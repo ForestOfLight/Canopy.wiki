@@ -7,6 +7,7 @@
 - [Popular Extensions](#popular-extensions)
   - [Understudy by ForestOfLight](#understudy-by-forestoflight)
   - [Statistic Display by ForestOfLight](#statistic-display-by-forestoflight)
+  - [Storage Utilities by Nipitare, FireBee, & BigCitrusFruit](#storage-utilities-by-nipitare-firebee--bigcitrusfruit)
 
 ---
 
@@ -33,3 +34,7 @@ This extension easily displays statistics on the scoreboard. Some of the statist
 - **Tools Broken** (including each type of tool)
 - **Entities Killed** (including each type of entity)
 - And more!
+
+## [Storage Utilities by Nipitare, FireBee, & BigCitrusFruit](https://github.com/Nipitare/Storage-Utilities)
+![Storage Utilities Banner](./extensionAssets/storageUtilities_banner.png)
+This extension aims to improve the processes of designing and testing storage related systems.
