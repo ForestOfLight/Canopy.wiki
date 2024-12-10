@@ -169,7 +169,7 @@ Resets the count of the specified channel to zero and restarts the timer for tha
 Hopper Counters can be viewed in the InfoDisplay in real-time. By enabling the `hopperCounters` rule in the InfoDisplay, all active hopper counter channels will show up in your InfoDisplay. Additionally, you can change whether each channel is set to display how many items its receiving per hour, minute, or second instead of the normal count using the command below.
 
 **Usage: `./counter <color|all> <mode>`**  
-Changes the mode of a channel while tracking hopper counters in the InfoDisplay. `countmode` displays a count of every item that passes through. `perhourmode`, `perminutemode`, `persecondmode` displays the number of items per hour, minute, and second respectively. Alias: **`./ct <color> <mode>`**
+Changes the mode of a channel while tracking hopper counters in the InfoDisplay. `countmode` displays a count of every item that passes through. `perhourMode`, `perminuteMode`, `persecondMode` displays the number of items per hour, minute, and second respectively. Alias: **`./ct <color> <mode>`**
 
 ## Warps
 
@@ -230,6 +230,10 @@ Summons the specified amount of primed TNT at your location. Only usable while i
 ### TNT Fuse
 **Usage: `./tntfuse <ticks|reset>`**  
 Sets the fuse time for primed TNT in ticks. Use the `reset` argument to reset the fuse time to the default of 80 ticks. The maximum fuse time is 72000 ticks.
+
+### Sit
+**Usage: `./sit`**
+Allows players to sit down anywhere.
 
 ## Debug
 

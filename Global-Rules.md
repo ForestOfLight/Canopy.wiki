@@ -162,7 +162,7 @@ Enables/disables items dropping from blocks when breaking them in creative mode.
 Enables/disables the ability to break bedrock with pistons. To break bedrock, place a piston facing away from the bedrock block, and then power the piston. The piston will extend into the bedrock and, when retracted, will break the bedrock block. The piston will also drop as an item.
 
 ## playerSit
-Allows players to sit down anywhere after 3 quick sneaks.
+Allows players to sit down anywhere after 3 quick sneaks. Determines whether the `./sit` command can be used or not.
 
 ## quickFillContainer
 With an arrow in the top left of your inventory, using an item on a container will move all matching items from your inventory into the container.
