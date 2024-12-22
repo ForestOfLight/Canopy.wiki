@@ -18,6 +18,7 @@
 - [Tick](#tick)
 - [Spawn Tracking](#spawn-tracking)
 - [Hopper Counters](#hopper-counters)
+- [Hopper Generators](#hopper-generators)
 - [Warps](#warps)
 - [Quality of Life](#quality-of-life)
   - [Camera](#camera)
@@ -27,6 +28,8 @@
   - [Gamemode](#gamemode)
   - [Jump](#jump)
   - [Remove Entity](#remove-entity)
+  - [Reset Test](#reset-test)
+  - [Sit](#sit)
   - [Summon TNT](#summon-tnt)
   - [TNT Fuse](#tnt-fuse)
 - [Debug](#debug)
@@ -171,6 +174,25 @@ Hopper Counters can be viewed in the InfoDisplay in real-time. By enabling the `
 **Usage: `./counter <color|all> <mode>`**  
 Changes the mode of a channel while tracking hopper counters in the InfoDisplay. `countmode` displays a count of every item that passes through. `perhourMode`, `perminuteMode`, `persecondMode` displays the number of items per hour, minute, and second respectively. Alias: **`./ct <color> <mode>`**
 
+## Hopper Generators
+
+Hopper Generators are a great way to generate items and test farm rates. There are 16 channels, each named after a Minecraft wool color (red, cyan, light_blue, etc.). To get set up with a hopper generator, just place a wool block above a hopper and then place an item in the hopper. When you place down your first hopper generator, a timer which is used to calculate item rates starts. Note: A hopper generator will only be created when you place it down, not when the two blocks are connected other ways (pistons, structure blocks, cloning, etc.). This can easily be accounted for by just breaking and replacing the wool or hopper after cloning or, as in the case with a piston, moving a hopper below the hopper connected to the wool block.
+
+**Usage: `./generator`**  
+Displays information about the item counts in each channel. This includes metrics like the total items and items per hour, and the same divided up into individual item types. Alias: **`./gen`**
+
+**Usage: `./generator [color]`**  
+Does the same as `./generator`, but displays info for only one channel. Using the `all` keyword has exactly the same behavior as `./generator`. Alias: **`./gen <color>`** This command can also be triggered with the vanilla command `/scriptevent canopy:generator [color]` (ie. in a command block).
+
+**Usage: `./generator realtime`**  
+Displays information about the item counts using real-world time instead of Minecraft tick-based time to do rate calculations. You can also use `./generator <color> realtime` to get the item counts for only one channel using the real-time calculation. Alias: **`./gen realtime`**, **`./gen <color> realtime`**
+
+**Usage: `./generator reset`**  
+Resets the count of all channels to zero and restarts the timer. Alias: **`./gen <reset>`** This command can also be triggered with the vanilla command `/scriptevent canopy:generator reset` (ie. in a command block).
+
+**Usage: `./generator <color> reset`**  
+Resets the count of the specified channel to zero and restarts the timer for that channel. Alias: **`./gen <color> reset`** This command can also be triggered with the vanilla command `/scriptevent canopy:generator <color> reset` (ie. in a command block).
+
 ## Warps
 
 Warps are simple teleport locations that can be set by any player. They are global, so any player can teleport to a warp once it has been created. These commands are particularly useful in a CMP (Creative MultiPlayer) setting. Warps cannot be added, removed, or teleported to while in survival mode unless the `commandWarpSurvival` rule is enabled.
@@ -196,8 +218,8 @@ Toggles a survival-friendly freecam. It switches you to spectator mode with nigh
 **Usage: `./camera place`**  
 Places down a camera for you to view later on. Alias: **`./cp`**
 
-**Usage: `./camera view`**  
-Toggles viewing your placed camera. Your player will still be able to move around and interact as normal while viewing your placed camera. Alias: **`./cv`**
+**Usage: `./camera view [load]`**  
+Toggles viewing your placed camera. Your player will still be able to move around and interact as normal while viewing your placed camera. If `load` is specified at the end of the command, the chunk where your camera is placed will be loaded for a few seconds. This helps to get the camera to move long distances, but requires an available tickingarea. Alias: **`./cv`**
 
 ### Change Dimension
 **Usage: `./changedimension <dimension> [x y z]`**  
@@ -223,6 +245,14 @@ Teleports you to the block you are currently looking at with a maximum range of 
 **Usage: `./removeentity [id]`**  
 Instantly removes the entity you're looking at. If you specify an entity ID, it will remove that entity instead.
 
+### Reset Test
+**Usage: `./resettest`**  
+Resets spawn tracking, hopper counters, and hopper generators. This is great if you want to restart a test for a machine or farm!
+
+### Sit
+**Usage: `./sit`**
+Allows players to sit down anywhere.
+
 ### Summon TNT
 **Usage: `./summontnt <amount>`**  
 Summons the specified amount of primed TNT at your location. Only usable while in Creative mode.
@@ -230,10 +260,6 @@ Summons the specified amount of primed TNT at your location. Only usable while i
 ### TNT Fuse
 **Usage: `./tntfuse <ticks|reset>`**  
 Sets the fuse time for primed TNT in ticks. Use the `reset` argument to reset the fuse time to the default of 80 ticks. The maximum fuse time is 72000 ticks.
-
-### Sit
-**Usage: `./sit`**
-Allows players to sit down anywhere.
 
 ## Debug
 

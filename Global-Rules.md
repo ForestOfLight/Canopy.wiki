@@ -25,12 +25,14 @@
 - [creativeOneHitKill](#creativeonehitkill)
 - [dupeTnt](#dupetnt)
 - [durabilityNotifier](#durabilitynotifier)
+- [durabilitySwap](#durabilityswap)
 - [entityInstantDeath](#entityinstantdeath)
 - [explosionChainReactionOnly](#explosionchainreactiononly)
 - [explosionNoBlockDamage](#explosionnoblockdamage)
 - [explosionOff](#explosionoff)
 - [flippinArrows](#flippinarrows)
 - [hopperCounters](#hoppercounters)
+- [hopperGenerators](#hoppergenerators)
 - [hotbarSwitching](#hotbarswitching)
 - [hotbarSwitchingSurvival](#hotbarswitchingsurvival)
 - [instaminableDeepslate](#instaminabledeepslate)
@@ -41,6 +43,7 @@
 - [pistonBedrockBreaking](#pistonbedrockbreaking)
 - [playerSit](#playersit)
 - [quickFillContainer](#quickfillcontainer)
+- [refillHand](#refillhand)
 - [renewableElytra](#renewableelytra)
 - [renewableSponge](#renewablesponge)
 - [tntPrimeMaxMomentum](#tntprimemaxmomentum)
@@ -110,14 +113,17 @@ Determines whether the `./warp` command can be used or not.
 Determines whether the `./warp` command can be used while in Survival mode.
 
 ## creativeOneHitKill
-Allows players in creative to kill entities in one hit. If the player is sneaking, all entities in a small radius will be killed.
+Allows players in creative to kill entities in one hit. If the player is sneaking, all entities in a small radius will be killed. Does not kill items, xp orbs, or players.
 
 ## dupeTnt
 Enables/disables tnt duping. To dupe a block of tnt, it must be moved by a piston, adjacent to a note block, and then ignited. The tnt will drop with the normal priming momentum (unless changed by another rule) in block below where it was ignited. To get a sense for it, try a setup similar to the image below. Also note that using this rule alongside `noTntPrimeMomentum` or `hardcodedTntPrimeMomentum` will cause a 1-gametick slowdown before the tnt drops.
 ![Dupe TNT Example](./exampleAssets/dupeTnt.png)
 
 ## durabilityNotifier
-Enables a little sound and tooltip when your tool has three hits left before breaking.
+Enables a little sound and tooltip when your tool has three hits left before breaking. Additionally, a tooltip will show when your tool has 20 durability left.
+
+## durabilitySwap
+When your tool hits 0 durability left, it will be swapped elsewhere in your inventory. The priority of swap locations goes empty slots, then items that don't take durability damage, then items that have more than 0 durability.
 
 ## entityInstantDeath
 Enables/disables the 20 gametick entity death animation and removes the entity immediately. Also causes entities not to drop xp.
@@ -137,8 +143,11 @@ Right clicking blocks with an arrow in your hand will flip, rotate, or open them
 ## hopperCounters
 Enables/disables the counter command and the counting of items. Disabling hopperCounters will also reset them.
 
+## hopperGenerators
+Enables/disables the generator command and the generation of items. Disabling hopperGenerators will also reset them.
+
 ## hotbarSwitching
-This rule allows you to quickly switch between multiple hotbars. With an arrow in the top right of your inventory, crouch and change hotbar slots to switch out your hotbar for a different one. This essentially lets you scroll through your different hotbars. Cannot be used while in survival.
+This rule allows you to quickly switch between multiple hotbars. With an arrow in the top right of your inventory, sneak and change hotbar slots to switch out your hotbar for a different one. This essentially lets you scroll through your different hotbars. Cannot be used while in survival.
 
 ## hotbarSwitchingSurvival
 Enables/disables the use of the `hotbarSwitching` rule while in Survival mode. Depends on the hotbarSwitching rule.
@@ -166,6 +175,9 @@ Allows players to sit down anywhere after 3 quick sneaks. Determines whether the
 
 ## quickFillContainer
 With an arrow in the top left of your inventory, using an item on a container will move all matching items from your inventory into the container.
+
+## refillHand
+Replenishes your hand with items from your inventory when you run out. Place an arrow in slot 10 (top left, then one slot to the right) to use.
 
 ## renewableElytra
 Adds a 1% chance to drop elytra from phantoms that die from a shulker bullet.
