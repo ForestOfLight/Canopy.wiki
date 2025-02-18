@@ -1,7 +1,11 @@
 ![Canopy Logo](./canopylogo_banner.jpg)
 # Welcome to the Wiki!
 
-**Canopy** is an addon for vanilla Minecraft Bedrock Edition that allows more control over what matters from a technical perspective of the game.
+**Canopy** is a powerful addon for Minecraft Bedrock Edition that gives you greater insight and control over the game's technical aspects.
+
+Whether you're optimizing farms, gathering more in-depth game data, or just looking for tools to make survival more intuitive—without losing the vanilla feel—**Canopy** provides the solutions you need.
+
+With **Canopy**, you gain access to new commands and gamerules designed to help you understand, refine, and optimize your world.
 
 ## What's in the wiki?
 

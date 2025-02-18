@@ -7,6 +7,8 @@
 - [coords](#coords)
 - [cardinalFacing](#cardinalfacing)
 - [facing](#facing)
+- [chunkCoords](#chunkcoords)
+- [slimeChunk](#slimechunk)
 - [tps](#tps)
 - [entities](#entities)
 - [light](#light)
@@ -15,9 +17,9 @@
 - [timeOfDay](#timeofday)
 - [sessionTime](#sessiontime)
 - [moonPhase](#moonphase)
-- [slimeChunk](#slimechunk)
 - [eventTrackers](#eventtrackers)
 - [hopperCounterCounts](#hoppercountercounts)
+- [simulationMap](#simulationmap)
 - [lookingAt](#lookingat)
 - [signalStrength](#signalstrength)
 - [peekInventory](#peekinventory)
@@ -37,6 +39,12 @@ Shows which direction the player is facing using cardinal directions N, S, E, W 
 
 ## facing
 Shows your facing direction in yaw and pitch using degrees.
+
+## chunkCoords
+Shows the coordinates of the chunk you are in.
+
+## slimeChunk 
+Shows whether the chunk you are standing in is a slime chunk (only displays when true). This adds 5 mspt *per player* that has it enabled, so only enable it if you need it.
 
 ## tps
 Shows the server's current ticks per second (TPS).
@@ -62,16 +70,16 @@ Shows the time since you joined the world.
 ## moonPhase 
 Shows the current phase of the moon.
 
-## slimeChunk 
-Shows whether the chunk you are standing in is a slime chunk (only displays when true). This adds 5 mspt *per player* that has it enabled, so only enable it if you need it.
-
 ## eventTrackers
 Shows the counts of currently tracked events. (Tracking is controlled with `./trackevent`.)
 
 ## hopperCounterCounts
 Shows all active hopper counters in their respective colors. You can change the mode of each channel to display how many items it's receiving per hour, minute, or second instead of the normal count.
 
-## lookingAt 
+## simulationMap
+Displays a map showing the simulation status of chunks in an area. By default, the map is centered on the player, but can be configured using the `./simulationmap` command.
+
+## lookingAt
 Shows the name of the block or entity you're currently looking at. When looking at redstone dust, it will also show the signal strength.
 
 ## signalStrength

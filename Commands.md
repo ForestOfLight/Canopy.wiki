@@ -7,6 +7,7 @@
 - [InfoDisplay Rule Setting](#infodisplay-rule-setting)
 - [Global Rule Setting](#global-rule-setting)
 - [Game Information](#game-information)
+  - [Version Info](#version-info)
   - [Data](#data)
   - [Distance](#distance)
   - [Entity Density](#entity-density)
@@ -15,6 +16,7 @@
   - [Peek](#peek)
   - [Position](#position)
   - [Track Events](#track-events)
+  - [Simulation Map](#simulation-map)
 - [Tick](#tick)
 - [Spawn Tracking](#spawn-tracking)
 - [Hopper Counters](#hopper-counters)
@@ -27,10 +29,10 @@
   - [Cleanup](#cleanup)
   - [Gamemode](#gamemode)
   - [Jump](#jump)
+  - [Loop](#loop)
   - [Remove Entity](#remove-entity)
   - [Reset Test](#reset-test)
   - [Sit](#sit)
-  - [Summon TNT](#summon-tnt)
   - [TNT Fuse](#tnt-fuse)
 - [Debug](#debug)
   - [Reset All](#reset-all)
@@ -47,7 +49,7 @@ Displays every command's usage and a short description. Default page names inclu
 Manages which InfoDisplay rules are enabled for you. These are per-player rules and do not affect other players.
 
 **Usage: `./info <rule|all> <true|false>`**  
-Enables/disables an InfoDisplay rule. Alias: **`./i <rule|all> <true|false>`**
+Enables/disables an InfoDisplay rule. You can also use the list syntax to change multiple rules at once (ex. `./info [ruleOne,ruleTwo] true`). Alias: **`./i <rule|all> <true|false>`**
 
 ## Global Rule Setting
 
@@ -57,10 +59,14 @@ Manages which global rules are enabled. These are global rules that affect all p
 > To use the `./canopy` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
 
 **Usage: `./canopy <rule> <true|false>`**  
-Enables/disables a Global Rule. 
+Enables/disables a Global Rule. You can also use the list syntax to change multiple rules at once (ex. `./canopy [ruleOne,ruleTwo] true`).
 
 ## Game Information
 These commands will help you gather information about the world around you.
+
+### Version Info
+**Usage: `./canopy version`**  
+Displays information about the active **Canopy** installation.
 
 ### Data
 **Usage: `./data [id]`**  
@@ -87,7 +93,7 @@ Displays the entity count for each dimension and identifies dense areas of entit
 
 ### Health
 **Usage: `./health`**  
-Displays the server's current ticks per second (TPS) and the exact milliseconds per tick (MSPT). Additionally, this command also displays the entity count for each dimension.
+Profiles the server's tick speed for five seconds, displaying the average ticks per second (TPS) and the milliseconds per tick (MSPT). Also shows the lowest and highest values of each over that time. Additionally, this command also displays the entity count for each dimension.
 
 ### Log
 **Usage: `./log <tnt|projectiles|falling_blocks> [precision]`**  
@@ -105,6 +111,9 @@ Displays your current position, or the position of another player. Shows your di
 **Usage: `./trackevent <event> [beforeEvent|afterEvent]`**  
 Toggles tracking for the specified event. Each time the event occurs, the tracker will increment. You can view the trackers' count in realtime in the InfoDisplay by enabling the `eventTrackers` InfoDisplay rule. If you need to find the names of some events, use these links: [beforeEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldbeforeevents?view=minecraft-bedrock-experimental), [afterEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldafterevents?view=minecraft-bedrock-experimental). If the last argument is not specified, afterEvent is assumed.
 
+### Simulation Map
+**Usage: `./simmap [distance] [dimension x z] [display <distance / dimension x z / here>]`**  
+Displays a map showing the simulation status of chunks in an area. Ticking chunks are displayed in green and non-ticking chunks are displayed in red. The dimension and x/z coordinates configure the center of the map. The distance argument sets the size of the area to display (in chunks away from the center). The display argument allows you to configure these settings for the simulation map in your InfoDisplay. Using "display here" will reset your display settings to follow your player.
 
 ## Tick
 **Usage: `./tick [mspt]`**  
@@ -138,7 +147,7 @@ Starts spawn tracking. Specify coordinates to track a specific area.
 Starts spawn tracking for a specific mob. Specify coordinates to track a specific area. Run this command again with a new mob name to track multiple mobs types at once.
 
 **Usage: `./spawn tracking`**  
-Displays statistics about mob spawning since spawn tracking started.
+Displays statistics about mob spawning since spawn tracking started. Mob categories are based on population control.
 
 **Usage: `./spawn tracking stop`**  
 Displays statistics about mob spawning since spawn tracking started and then stops spawn tracking.
@@ -179,19 +188,19 @@ Changes the mode of a channel while tracking hopper counters in the InfoDisplay.
 Hopper Generators are a great way to generate items and test farm rates. There are 16 channels, each named after a Minecraft wool color (red, cyan, light_blue, etc.). To get set up with a hopper generator, just place a wool block above a hopper and then place an item in the hopper. When you place down your first hopper generator, a timer which is used to calculate item rates starts. Note: A hopper generator will only be created when you place it down, not when the two blocks are connected other ways (pistons, structure blocks, cloning, etc.). This can easily be accounted for by just breaking and replacing the wool or hopper after cloning or, as in the case with a piston, moving a hopper below the hopper connected to the wool block.
 
 **Usage: `./generator`**  
-Displays information about the item counts in each channel. This includes metrics like the total items and items per hour, and the same divided up into individual item types. Alias: **`./gen`**
+Displays information about the item counts in each channel. This includes metrics like the total items and items per hour, and the same divided up into individual item types. Alias: **`./gt`**
 
 **Usage: `./generator [color]`**  
-Does the same as `./generator`, but displays info for only one channel. Using the `all` keyword has exactly the same behavior as `./generator`. Alias: **`./gen <color>`** This command can also be triggered with the vanilla command `/scriptevent canopy:generator [color]` (ie. in a command block).
+Does the same as `./generator`, but displays info for only one channel. Using the `all` keyword has exactly the same behavior as `./generator`. Alias: **`./gt <color>`** This command can also be triggered with the vanilla command `/scriptevent canopy:generator [color]` (ie. in a command block).
 
 **Usage: `./generator realtime`**  
-Displays information about the item counts using real-world time instead of Minecraft tick-based time to do rate calculations. You can also use `./generator <color> realtime` to get the item counts for only one channel using the real-time calculation. Alias: **`./gen realtime`**, **`./gen <color> realtime`**
+Displays information about the item counts using real-world time instead of Minecraft tick-based time to do rate calculations. You can also use `./generator <color> realtime` to get the item counts for only one channel using the real-time calculation. Alias: **`./gt realtime`**, **`./gt <color> realtime`**
 
 **Usage: `./generator reset`**  
-Resets the count of all channels to zero and restarts the timer. Alias: **`./gen <reset>`** This command can also be triggered with the vanilla command `/scriptevent canopy:generator reset` (ie. in a command block).
+Resets the count of all channels to zero and restarts the timer. Alias: **`./gt <reset>`** This command can also be triggered with the vanilla command `/scriptevent canopy:generator reset` (ie. in a command block).
 
 **Usage: `./generator <color> reset`**  
-Resets the count of the specified channel to zero and restarts the timer for that channel. Alias: **`./gen <color> reset`** This command can also be triggered with the vanilla command `/scriptevent canopy:generator <color> reset` (ie. in a command block).
+Resets the count of the specified channel to zero and restarts the timer for that channel. Alias: **`./gt <color> reset`** This command can also be triggered with the vanilla command `/scriptevent canopy:generator <color> reset` (ie. in a command block).
 
 ## Warps
 
@@ -222,8 +231,8 @@ Places down a camera for you to view later on. Alias: **`./cp`**
 Toggles viewing your placed camera. Your player will still be able to move around and interact as normal while viewing your placed camera. If `load` is specified at the end of the command, the chunk where your camera is placed will be loaded for a few seconds. This helps to get the camera to move long distances, but requires an available tickingarea. Alias: **`./cv`**
 
 ### Change Dimension
-**Usage: `./changedimension <dimension> [x y z]`**  
-Teleports you to the specified dimension. If you include coordinates, you will be teleported to those coordinates in the specified dimension, otherwise you will keep your current coordinates in the new dimension.
+**Usage: `./dtp <dimension> [x y z]`**  
+Teleports you to the specified dimension. If you include coordinates, you will be teleported to those coordinates in the specified dimension, otherwise you will keep your current coordinates in the new dimension. Coordinates are converted like a nether portal when changing between the nether and the overworld.
 
 ### Claim Projectiles
 **Usage: `./claimprojectiles [radius|player] [radius]`**  
@@ -241,6 +250,10 @@ Can be used to quickly switch between creative (`c`), survival (`s`), adventure 
 **Usage: `./jump`**  
 Teleports you to the block you are currently looking at with a maximum range of 64 chunks. Jumping is disabled in Survival mode unless the `commandJumpSurvival` rule is enabled. Alias: **`./j`**
 
+### Loop
+**Usage: `./loop <amount> "<command to run>"`**  
+Runs the specified command a certain number of times in a single tick. Note that the command must be encased in quotes. Can also be run in command blocks using `/scriptevent canopy:loop <amount> <"command to run">`.
+
 ### Remove Entity
 **Usage: `./removeentity [id]`**  
 Instantly removes the entity you're looking at. If you specify an entity ID, it will remove that entity instead.
@@ -252,10 +265,6 @@ Resets spawn tracking, hopper counters, and hopper generators. This is great if 
 ### Sit
 **Usage: `./sit`**
 Allows players to sit down anywhere.
-
-### Summon TNT
-**Usage: `./summontnt <amount>`**  
-Summons the specified amount of primed TNT at your location. Only usable while in Creative mode.
 
 ### TNT Fuse
 **Usage: `./tntfuse <ticks|reset>`**  

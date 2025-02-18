@@ -14,7 +14,7 @@
 - [commandCleanup](#commandcleanup)
 - [commandGamemode](#commandgamemode)
 - [commandJumpSurvival](#commandjumpsurvival)
-- [commandPos](#commandpos)
+- [commandPosOthers](#commandposothers)
 - [commandRemoveEntity](#commandremoveentity)
 - [commandSpawnMocking](#commandspawnmocking)
 - [commandSummonTnt](#commandsummontnt)
@@ -22,7 +22,9 @@
 - [commandTick](#commandtick)
 - [commandWarp](#commandwarp)
 - [commandWarpSurvival](#commandwarpsurvival)
+- [creativeInstantTame](#creativeinstanttame)
 - [creativeOneHitKill](#creativeonehitkill)
+- [creativeNoTileDrops](#creativenotiledrops)
 - [dupeTnt](#dupetnt)
 - [durabilityNotifier](#durabilitynotifier)
 - [durabilitySwap](#durabilityswap)
@@ -34,12 +36,8 @@
 - [hopperCounters](#hoppercounters)
 - [hopperGenerators](#hoppergenerators)
 - [hotbarSwitching](#hotbarswitching)
-- [hotbarSwitchingSurvival](#hotbarswitchingsurvival)
 - [instaminableDeepslate](#instaminabledeepslate)
 - [instaminableEndstone](#instaminableendstone)
-- [instantTame](#instanttame)
-- [instantTameSurvival](#instanttamesurvival)
-- [noTileDrops](#notiledrops)
 - [pistonBedrockBreaking](#pistonbedrockbreaking)
 - [playerSit](#playersit)
 - [quickFillContainer](#quickfillcontainer)
@@ -88,8 +86,8 @@ Determines whether the `./s`, `./a`, `./c`, and `./sp` commands can be used or n
 ## commandJumpSurvival
 Determines whether the `./jump` command can be used while in Survival mode.
 
-## commandPos
-Determines whether the `./pos` command can be used or not.
+## commandPosOthers
+Determines whether the `./pos` command can be used on players other than yourself or not.
 
 ## commandRemoveEntity
 Determines whether the `./removeentity` command can be used or not.
@@ -112,8 +110,14 @@ Determines whether the `./warp` command can be used or not.
 ## commandWarpSurvival
 Determines whether the `./warp` command can be used while in Survival mode.
 
+## creativeInstantTame
+Enables/disables the ability to tame animals instantly by right-clicking them with their respective food.
+
 ## creativeOneHitKill
 Allows players in creative to kill entities in one hit. If the player is sneaking, all entities in a small radius will be killed. Does not kill items, xp orbs, or players.
+
+## creativeNoTileDrops
+Enables/disables items dropping from blocks when breaking them in creative mode. Why use this instead of the vanilla gamerule? Because it also removes items that drop from containers and only when you break them, not when they break in the world.
 
 ## dupeTnt
 Enables/disables tnt duping. To dupe a block of tnt, it must be moved by a piston, adjacent to a note block, and then ignited. The tnt will drop with the normal priming momentum (unless changed by another rule) in block below where it was ignited. To get a sense for it, try a setup similar to the image below. Also note that using this rule alongside `noTntPrimeMomentum` or `hardcodedTntPrimeMomentum` will cause a 1-gametick slowdown before the tnt drops.
@@ -149,23 +153,11 @@ Enables/disables the generator command and the generation of items. Disabling ho
 ## hotbarSwitching
 This rule allows you to quickly switch between multiple hotbars. With an arrow in the top right of your inventory, sneak and change hotbar slots to switch out your hotbar for a different one. This essentially lets you scroll through your different hotbars. Cannot be used while in survival.
 
-## hotbarSwitchingSurvival
-Enables/disables the use of the `hotbarSwitching` rule while in Survival mode. Depends on the hotbarSwitching rule.
-
 ## instaminableDeepslate
 Makes deepslate and its variants instaminable when using an efficiency 5 netherite pickaxe with haste 2.
 
 ## instaminableEndstone
 Makes endstone and its variants instaminable when using an efficiency 5 netherite pickaxe with haste 2.
-
-## instantTame
-Enables/disables the ability to tame animals instantly by right-clicking them with their respective food.
-
-## instantTameSurvival
-Enables/disables the ability to tame animals instantly by right-clicking them with their respective food while in Survival mode. Depends on the instantTame rule.
-
-## noTileDrops
-Enables/disables items dropping from blocks when breaking them in creative mode. Why use this instead of the vanilla gamerule? Because it also removes items that drop from containers and only when you break them, not when they break in the world.
 
 ## pistonBedrockBreaking
 Enables/disables the ability to break bedrock with pistons. To break bedrock, place a piston facing away from the bedrock block, and then power the piston. The piston will extend into the bedrock and, when retracted, will break the bedrock block. The piston will also drop as an item.
