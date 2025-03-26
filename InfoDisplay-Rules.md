@@ -3,7 +3,6 @@
 </p>
 
 **Table of Contents:**
-- [shouldDisplay](#shoulddisplay)
 - [coords](#coords)
 - [cardinalFacing](#cardinalfacing)
 - [facing](#facing)
@@ -28,13 +27,10 @@
 
 Only rules that are enabled will be calculated. All rules are disabled by default.
 
-## shouldDisplay
-Enables/disables the whole InfoDisplay.
-
-## coords 
+## coords
 Shows the coordinates of the player truncated at 2 decimal places.
 
-## cardinalFacing 
+## cardinalFacing
 Shows which direction the player is facing using cardinal directions N, S, E, W & the coordinate direction (ex. N (-z)).
 
 ## facing
@@ -43,7 +39,7 @@ Shows your facing direction in yaw and pitch using degrees.
 ## chunkCoords
 Shows the coordinates of the chunk you are in.
 
-## slimeChunk 
+## slimeChunk
 Shows whether the chunk you are standing in is a slime chunk (only displays when true). This adds 5 mspt *per player* that has it enabled, so only enable it if you need it.
 
 ## tps
@@ -67,7 +63,7 @@ Shows the Minecraft day-cycle time as a 12-hour digital clock time.
 ## sessionTime
 Shows the time since you joined the world.
 
-## moonPhase 
+## moonPhase
 Shows the current phase of the moon.
 
 ## eventTrackers
@@ -86,4 +82,4 @@ Shows the name of the block or entity you're currently looking at. When looking 
 Shows redstone signal strength of any block which has redstone power.
 
 ## peekInventory
-Shows the inventory of the block or entity you're looking at. Can be particularly useful for debugging containers in spectator mode.
+Shows the inventory of the block or entity you're looking at. Can be particularly useful for debugging containers in spectator mode. Must be enabled with the `allowPeekInventory` global rule.

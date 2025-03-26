@@ -4,9 +4,10 @@
 
 **Table of Contents:**
 - [allowBubbleColumnPlacement](#allowbubblecolumnplacement)
+- [allowPeekInventory](#allowpeekinventory)
 - [armorStandRespawning](#armorstandrespawning)
 - [autoItemPickup](#autoitempickup)
-- [beeNoDrown](#beenodrown)
+- [carefulBreak](#carefulbreak)
 - [cauldronConcreteConversion](#cauldronconcreteconversion)
 - [commandCamera](#commandcamera)
 - [commandChangeDimension](#commandchangedimension)
@@ -56,14 +57,17 @@
 ## allowBubbleColumnPlacement
 Removes the vanilla restriction on placing bubble column items. A soul sand or magma block underneath is still required.
 
+## allowPeekInventory
+Enables/disables all peek inventory functionalities. This rule must be enabled to enable `peekInventory` in your InfoDisplay. This rule enables the `./peek` command and the ability to interact with containers while holding a spyglass to peek inside them.
+
 ## armorStandRespawning
 Enables/disables armor stands dropping their items and respawning when broken by a projectile. This rule is useful for sorting items with armor stands.
 
 ## autoItemPickup
 Enables/disables the automatic pickup of items that drop when you break a block.
 
-## beeNoDrown
-Enables/disables bee healing while drowning.
+## carefulBreak
+Enables/disables the automatic pick of items that drop when you break a block while sneaking.
 
 ## cauldronConcreteConversion
 Concrete powder items inside water cauldrons will convert to concrete after 7 seconds.

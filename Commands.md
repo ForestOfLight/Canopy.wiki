@@ -4,8 +4,8 @@
 
 **Table of Contents:**
 - [Help](#help)
-- [InfoDisplay Rule Setting](#infodisplay-rule-setting)
 - [Global Rule Setting](#global-rule-setting)
+- [InfoDisplay Rule Setting](#infodisplay-rule-setting)
 - [Game Information](#game-information)
   - [Version Info](#version-info)
   - [Data](#data)
@@ -44,13 +44,6 @@
 **Usage: `./help [page|searchTerm]`**  
 Displays every command's usage and a short description. Default page names include "InfoDisplay", "Rules", and several numbered pages of commands. There is also a page for any loaded extensions. Specifying a search term will display any command or rule that includes that term.
 
-## InfoDisplay Rule Setting
-
-Manages which InfoDisplay rules are enabled for you. These are per-player rules and do not affect other players.
-
-**Usage: `./info <rule|all> <true|false>`**  
-Enables/disables an InfoDisplay rule. You can also use the list syntax to change multiple rules at once (ex. `./info [ruleOne,ruleTwo] true`). Alias: **`./i <rule|all> <true|false>`**
-
 ## Global Rule Setting
 
 Manages which global rules are enabled. These are global rules that affect all players and can be toggled by any player. This is meant to be accessible by OPs only, but due to https://bugs.mojang.com/browse/BDS-18725, this is not currently possible.
@@ -58,8 +51,21 @@ Manages which global rules are enabled. These are global rules that affect all p
 > [!IMPORTANT]
 > To use the `./canopy` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
 
+**Usage: `./canopy menu`**  
+Displays a menu with toggles for every rule. Flip the switches for the ones you want a hit the submit button at the bottom to save your changes.
+
 **Usage: `./canopy <rule> <true|false>`**  
-Enables/disables a Global Rule. You can also use the list syntax to change multiple rules at once (ex. `./canopy [ruleOne,ruleTwo] true`).
+Enables/disables a Global Rule. You can also use list syntax to change multiple rules at once (ex. `./canopy [ruleOne,ruleTwo] true`).
+
+## InfoDisplay Rule Setting
+
+Manages which InfoDisplay rules are enabled for you. These are per-player rules and do not affect other players.
+
+**Usage: `./info menu`**  
+Displays a menu with toggles for every InfoDisplay rule. Flip the switches for the ones you want a hit the submit button at the bottom to save your changes.
+
+**Usage: `./info <rule|all> <true|false>`**  
+Enables/disables an InfoDisplay rule. You can also use list syntax to change multiple rules at once (ex. `./info [ruleOne,ruleTwo] true`). Alias: **`./i <rule|all> <true|false>`**
 
 ## Game Information
 These commands will help you gather information about the world around you.
@@ -101,7 +107,7 @@ Logs the location of the specified entity type in chat. The precision argument i
 
 ### Peek
 **Usage: `./peek [search term]`**  
-Show the inventory in chat of the block or entity you're looking at up to 64 chunks away. Using the "search term" argument will highlight any items that include your search term in the chat and in your InfoDisplay.
+Show the inventory of the block or entity you're looking at up to 64 chunks away. Using the "search term" argument will highlight any items that include your search term in your InfoDisplay.
 
 ### Position
 **Usage: `./pos [player]`**  
