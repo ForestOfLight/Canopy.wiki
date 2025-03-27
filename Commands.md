@@ -166,7 +166,7 @@ Displays a list of all mob spawns from the last 30 seconds. Specify a mob name t
 
 ## Hopper Counters
 
-Hopper Counters are a great way to count items and test farm rates. There are 16 channels, each named after a Minecraft wool color (red, cyan, light_blue, etc.). To get set up with a hopper counter, just place a hopper that faces into a wool block. When you place down your first hopper counter, a timer which is used to calculate item rates starts. Note: A hopper counter will only be created when you place it down, not when the two blocks are connected other ways (pistons, structure blocks, cloning, etc.). This can easily be accounted for by just breaking and replacing the wool or hopper after cloning or, as in the case with a piston, moving a hopper above the hopper connected to the wool block.
+Hopper Counters are a great way to count items and test farm rates. There are 16 channels, each named after a Minecraft wool color (red, cyan, light_blue, etc.). To get set up with a hopper counter, just place a hopper that faces into a wool block. When you place down your first hopper counter, a timer which is used to calculate item rates starts. Note: A hopper counter will only be created when you place it down, not when the two blocks are connected in other ways (pistons, structure blocks, cloning, etc.). This can easily be accounted for by just breaking and replacing the wool or hopper after cloning or, as in the case with a piston, moving a hopper above the hopper connected to the wool block.
 
 **Usage: `./counter`**  
 Displays information about the item counts in each channel. This includes metrics like the total items and items per hour, and the same divided up into individual item types. Alias: **`./ct`**
@@ -191,7 +191,7 @@ Changes the mode of a channel while tracking hopper counters in the InfoDisplay.
 
 ## Hopper Generators
 
-Hopper Generators are a great way to generate items and test farm rates. There are 16 channels, each named after a Minecraft wool color (red, cyan, light_blue, etc.). To get set up with a hopper generator, just place a wool block above a hopper and then place an item in the hopper. When you place down your first hopper generator, a timer which is used to calculate item rates starts. Note: A hopper generator will only be created when you place it down, not when the two blocks are connected other ways (pistons, structure blocks, cloning, etc.). This can easily be accounted for by just breaking and replacing the wool or hopper after cloning or, as in the case with a piston, moving a hopper below the hopper connected to the wool block.
+Hopper Generators are a great way to generate items and test farm rates. There are 16 channels, each named after a Minecraft wool color (red, cyan, light_blue, etc.). To get set up with a hopper generator, just place a wool block above a hopper and then place an item in the hopper. When you place down your first hopper generator, a timer which is used to calculate item rates starts. Note: A hopper generator will only be created when you place it down, not when the two blocks are connected in other ways (pistons, structure blocks, cloning, etc.). This can easily be accounted for by just breaking and replacing the wool or hopper after cloning or, as in the case with a piston, moving a hopper below the hopper connected to the wool block.
 
 **Usage: `./generator`**  
 Displays information about the item counts in each channel. This includes metrics like the total items and items per hour, and the same divided up into individual item types. Alias: **`./gt`**
@@ -250,7 +250,7 @@ Removes all items and xp orbs in your world, or at a distance. Alias: **`./k`**
 
 ### Gamemode
 **Usage: `./c`, `./s`, `./a`, and `./sp`**  
-Can be used to quickly switch between creative (`c`), survival (`s`), adventure (`a`), and spectator (`sp`) mode. The player must have the required permissions to do so.
+Can be used to quickly switch between creative (`c`), survival (`s`), adventure (`a`), and spectator (`sp`) mode.
 
 ### Jump
 **Usage: `./jump`**  
@@ -269,7 +269,7 @@ Instantly removes the entity you're looking at. If you specify an entity ID, it 
 Resets spawn tracking, hopper counters, and hopper generators. This is great if you want to restart a test for a machine or farm!
 
 ### Sit
-**Usage: `./sit`**
+**Usage: `./sit`**  
 Allows players to sit down anywhere.
 
 ### TNT Fuse

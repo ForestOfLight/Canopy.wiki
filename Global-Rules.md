@@ -124,7 +124,7 @@ Allows players in creative to kill entities in one hit. If the player is sneakin
 Enables/disables items dropping from blocks when breaking them in creative mode. Why use this instead of the vanilla gamerule? Because it also removes items that drop from containers and only when you break them, not when they break in the world.
 
 ## dupeTnt
-Enables/disables tnt duping. To dupe a block of tnt, it must be moved by a piston, adjacent to a note block, and then ignited. The tnt will drop with the normal priming momentum (unless changed by another rule) in block below where it was ignited. To get a sense for it, try a setup similar to the image below. Also note that using this rule alongside `noTntPrimeMomentum` or `hardcodedTntPrimeMomentum` will cause a 1-gametick slowdown before the tnt drops.
+Enables/disables tnt duping. To dupe a block of tnt, it must be moved by a piston, adjacent to a note block, then ignited. The tnt will drop with the normal priming momentum (unless changed by another rule) in the block below where it was ignited. To get a sense for it, try a setup similar to the image below. Also note that using this rule alongside `noTntPrimeMomentum` or `hardcodedTntPrimeMomentum` will cause a 1-gametick slowdown before the tnt drops.
 ![Dupe TNT Example](./exampleAssets/dupeTnt.png)
 
 ## durabilityNotifier
@@ -146,7 +146,7 @@ Enables/disables explosion block damage. Explosions will still damage entities b
 Enables/disables all explosions.
 
 ## flippinArrows
-Right clicking blocks with an arrow in your hand will flip, rotate, or open them. Additionally, keeping the arrow in your offhand while placing blocks will place them down the opposite direction they would normally face.
+Using an arrow on a block will flip, rotate, or open it. Additionally, keeping the arrow in your offhand while placing blocks will place them down in the opposite direction they would normally face.
 
 ## hopperCounters
 Enables/disables the counter command and the counting of items. Disabling hopperCounters will also reset them.
