@@ -6,8 +6,8 @@
 - [What are Extensions?](#what-are-extensions)
 - [Popular Extensions](#popular-extensions)
   - [Understudy by ForestOfLight](#understudy-by-forestoflight)
+  - [Construct by ForestOfLight](#construct-by-forestoflight)
   - [Statistic Display by ForestOfLight](#statistic-display-by-forestoflight)
-  - [Storage Utilities by Nipitare, FireBee, & BigCitrusFruit](#storage-utilities-by-nipitare-firebee--bigcitrusfruit)
 
 ---
 
