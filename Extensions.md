@@ -22,8 +22,20 @@ If you would like to learn more about creating your own extension, check out the
 Here's a list of some popular extensions for **Canopy**:
 
 ## [Understudy by ForestOfLight](https://github.com/ForestOfLight/Understudy)  
-![Understudy Banner](./extensionAssets/understudy_banner.png)
+![Understudy Banner](./extensionAssets/understudy_banner.png)  
 Understudy adds simulated players to Minecraft Bedrock Edition that act almost exactly like real players. Using commands, you can spawn in, control, and interact with these players. This extension is perfect for afking farms, testing redstone contraptions, and more.
+
+## [Construct by ForestOfLight](https://github.com/ForestOfLight/Construct)
+![Construct Banner](./extensionAssets/construct_banner.jpg)  
+Give yourself the tools to ease the survival building process with Construct, an addon designed to help you transfer your builds from creative to survival. Construct offers these convenient features and several more:
+
+- Easy Place: Always places blocks correctly.
+- Block Validation: Highlights incorrect blocks.
+- Material Grabbing: Pulls required materials from chests in just one click.
+- Layered Building: Build structures in layers.
+- Structure Management: Create and edit many structures at once.
+- Structure Importing: Import structures from other worlds quickly and easily.
+
 
 ## [Statistic Display by ForestOfLight](https://github.com/ForestOfLight/Statistic-Display)
 ![Statistic Display Banner](./extensionAssets/stat_banner.png)  
@@ -34,7 +46,3 @@ This extension easily displays statistics on the scoreboard. Some of the statist
 - **Tools Broken** (including each type of tool)
 - **Entities Killed** (including each type of entity)
 - And more!
-
-## [Storage Utilities by Nipitare, FireBee, & BigCitrusFruit](https://github.com/Nipitare/Storage-Utilities)
-![Storage Utilities Banner](./extensionAssets/storageUtilities_banner.png)
-This extension aims to improve the processes of designing and testing storage related systems.
