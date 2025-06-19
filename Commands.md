@@ -46,10 +46,7 @@ Displays every command's usage and a short description. Default page names inclu
 
 ## Global Rule Setting
 
-Manages which global rules are enabled. These are global rules that affect all players and can be toggled by any player. This is meant to be accessible by OPs only, but due to https://bugs.mojang.com/browse/BDS-18725, this is not currently possible.
-
-> [!IMPORTANT]
-> To use the `./canopy` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
+Manages which global rules are enabled. These are global rules that affect all players and can be toggled by opped players.
 
 **Usage: `./canopy menu`**  
 Displays a menu with toggles for every rule. Flip the switches for the ones you want a hit the submit button at the bottom to save your changes.
@@ -123,7 +120,7 @@ Displays a map showing the simulation status of chunks in an area. Ticking chunk
 
 ## Tick
 **Usage: `./tick [mspt]`**  
-Sets the world's tick speed to the desired mspt. There will always be some extra. 
+Sets the world's tick speed to the desired mspt. There will always be some extra. Requires OP.
 
 > [!NOTE]
 > This command cannot make the game run faster. It can only slow it down.
@@ -159,7 +156,7 @@ Displays statistics about mob spawning since spawn tracking started. Mob categor
 Displays statistics about mob spawning since spawn tracking started and then stops spawn tracking.
 
 **Usage: `./spawn mocking <true|false>`**  
-Allows the spawning algorithm to continue running while no mobs spawn. Useful for getting an upper bound on your farm's rates while tracking spawns.
+Allows the spawning algorithm to continue running while no mobs spawn. Useful for getting an upper bound on your farm's rates while tracking spawns. Requires OP.
 
 **Usage: `./spawn recent [mobname]`**  
 Displays a list of all mob spawns from the last 30 seconds. Specify a mob name to see only that mob's spawns.
@@ -171,23 +168,23 @@ Hopper Counters are a great way to count items and test farm rates. There are 16
 **Usage: `./counter`**  
 Displays information about the item counts in each channel. This includes metrics like the total items and items per hour, and the same divided up into individual item types. Alias: **`./ct`**
 
-**Usage: `./counter [color]`**  
+**Usage: `./counter <color>`**  
 Does the same as `./counter`, but displays info for only one channel. Using the `all` keyword has exactly the same behavior as `./counter`. Alias: **`./ct <color>`** This command can also be triggered with the vanilla command `/scriptevent canopy:counter [color]` (ie. in a command block).
 
-**Usage: `./counter realtime`**  
-Displays information about the item counts using real-world time instead of Minecraft tick-based time to do rate calculations. You can also use `./counter <color> realtime` to get the item counts for only one channel using the real-time calculation. Alias: **`./ct realtime`**, **`./ct <color> realtime`**
+**Usage: `./counter [color|all] realtime`**
+Displays information about the item counts using real-world time instead of Minecraft tick-based time to do rate calculations. Alias: **`./ct realtime`**, **`./ct <color|all> realtime`**
 
-**Usage: `./counter reset`**  
-Resets the count of all channels to zero and restarts the timer. Alias: **`./ct <reset>`** This command can also be triggered with the vanilla command `/scriptevent canopy:counter reset` (ie. in a command block).
+**Usage: `./counter [color|all] reset`**  
+Resets the count of all channels to zero and restarts the timer. Alias: **`./ct [color|all] reset`**. This command can also be triggered with the vanilla command `/scriptevent canopy:counter [color|all] reset` (ie. in a command block).
 
-**Usage: `./counter <color> reset`**  
-Resets the count of the specified channel to zero and restarts the timer for that channel. Alias: **`./ct <color> reset`** This command can also be triggered with the vanilla command `/scriptevent canopy:counter <color> reset` (ie. in a command block).
+**Usage: `./counter [color|all] remove`**  
+Removes all known hoppers in the specified channel or all channels. This will also reset the timer for that channel or all channels. Alias: **`./ct remove`**, **`./ct <color|all> remove`** This command can also be triggered with the vanilla command `/scriptevent canopy:counter [color|all] remove` (ie. in a command block).
 
 **In the InfoDisplay**  
-Hopper Counters can be viewed in the InfoDisplay in real-time. By enabling the `hopperCounters` rule in the InfoDisplay, all active hopper counter channels will show up in your InfoDisplay. Additionally, you can change whether each channel is set to display how many items its receiving per hour, minute, or second instead of the normal count using the command below.
+Hopper Counters can be viewed in the InfoDisplay in real-time. By enabling the `hopperCounterCounts` rule in the InfoDisplay, all active hopper counter channels will show up in your InfoDisplay. Additionally, you can change whether each channel is set to display how many items its receiving per hour, minute, or second instead of the normal count using the command below.
 
-**Usage: `./counter <color|all> <mode>`**  
-Changes the mode of a channel while tracking hopper counters in the InfoDisplay. `countmode` displays a count of every item that passes through. `perhourMode`, `perminuteMode`, `persecondMode` displays the number of items per hour, minute, and second respectively. Alias: **`./ct <color> <mode>`**
+**Usage: `./counter <color|all> <count|hr|min|sec>`**  
+Changes the mode of a channel while tracking hopper counters in the InfoDisplay. `count` displays a count of every item that passes through. `hr`, `min`, `sec` displays the number of items per hour, minute, and second respectively. Alias: **`./ct <color|all> <count|hr|min|sec>`**
 
 ## Hopper Generators
 
@@ -196,17 +193,14 @@ Hopper Generators are a great way to generate items and test farm rates. There a
 **Usage: `./generator`**  
 Displays information about the item counts in each channel. This includes metrics like the total items and items per hour, and the same divided up into individual item types. Alias: **`./gt`**
 
-**Usage: `./generator [color]`**  
+**Usage: `./generator <color>`**  
 Does the same as `./generator`, but displays info for only one channel. Using the `all` keyword has exactly the same behavior as `./generator`. Alias: **`./gt <color>`** This command can also be triggered with the vanilla command `/scriptevent canopy:generator [color]` (ie. in a command block).
 
-**Usage: `./generator realtime`**  
-Displays information about the item counts using real-world time instead of Minecraft tick-based time to do rate calculations. You can also use `./generator <color> realtime` to get the item counts for only one channel using the real-time calculation. Alias: **`./gt realtime`**, **`./gt <color> realtime`**
+**Usage: `./generator [color|all] realtime`**
+Displays information about the item counts using real-world time instead of Minecraft tick-based time to do rate calculations. Alias: **`./gt realtime`**, **`./gt <color|all> realtime`**
 
-**Usage: `./generator reset`**  
-Resets the count of all channels to zero and restarts the timer. Alias: **`./gt <reset>`** This command can also be triggered with the vanilla command `/scriptevent canopy:generator reset` (ie. in a command block).
-
-**Usage: `./generator <color> reset`**  
-Resets the count of the specified channel to zero and restarts the timer for that channel. Alias: **`./gt <color> reset`** This command can also be triggered with the vanilla command `/scriptevent canopy:generator <color> reset` (ie. in a command block).
+**Usage: `./generator [color|all] reset`**  
+Resets the count of all channels to zero and restarts the timer. Alias: **`./gt [color|all] reset`**. This command can also be triggered with the vanilla command `/scriptevent canopy:generator [color|all] reset` (ie. in a command block).
 
 ## Warps
 
@@ -238,7 +232,7 @@ Toggles viewing your placed camera. Your player will still be able to move aroun
 
 ### Change Dimension
 **Usage: `./dtp <dimension> [x y z]`**  
-Teleports you to the specified dimension. If you include coordinates, you will be teleported to those coordinates in the specified dimension, otherwise you will keep your current coordinates in the new dimension. Coordinates are converted like a nether portal when changing between the nether and the overworld.
+Teleports you to the specified dimension. If you include coordinates, you will be teleported to those coordinates in the specified dimension, otherwise you will keep your current coordinates in the new dimension. Coordinates are converted like a nether portal when changing between the nether and the overworld. Requires OP.
 
 ### Claim Projectiles
 **Usage: `./claimprojectiles [radius|player] [radius]`**  
@@ -246,11 +240,11 @@ Makes you (or another specified player) the owner of all projectile within a cer
 
 ### Cleanup
 **Usage: `./cleanup [distance]`**  
-Removes all items and xp orbs in your world, or at a distance. Alias: **`./k`**
+Removes all items and xp orbs within 50 blocks, or at a specified distance. Requires OP. Alias: **`./k`**
 
 ### Gamemode
 **Usage: `./c`, `./s`, `./a`, and `./sp`**  
-Can be used to quickly switch between creative (`c`), survival (`s`), adventure (`a`), and spectator (`sp`) mode.
+Can be used to quickly switch between creative (`c`), survival (`s`), adventure (`a`), and spectator (`sp`) mode. Requires OP.
 
 ### Jump
 **Usage: `./jump`**  
@@ -258,11 +252,11 @@ Teleports you to the block you are currently looking at with a maximum range of 
 
 ### Loop
 **Usage: `./loop <amount> "<command to run>"`**  
-Runs the specified command a certain number of times in a single tick. Note that the command must be encased in quotes. Can also be run in command blocks using `/scriptevent canopy:loop <amount> <"command to run">`.
+Runs the specified command a certain number of times in a single tick. Note that the command must be encased in quotes. Can also be run in command blocks using `/scriptevent canopy:loop <amount> <"command to run">`. Requires OP.
 
 ### Remove Entity
 **Usage: `./removeentity [id]`**  
-Instantly removes the entity you're looking at. If you specify an entity ID, it will remove that entity instead.
+Instantly removes the entity you're looking at. If you specify an entity ID, it will remove that entity instead. Requires OP.
 
 ### Reset Test
 **Usage: `./resettest`**  
@@ -274,10 +268,10 @@ Allows players to sit down anywhere.
 
 ### TNT Fuse
 **Usage: `./tntfuse <ticks|reset>`**  
-Sets the fuse time for primed TNT in ticks. Use the `reset` argument to reset the fuse time to the default of 80 ticks. The maximum fuse time is 72000 ticks.
+Sets the fuse time for primed TNT in ticks. Use the `reset` argument to reset the fuse time to the default of 80 ticks. The maximum fuse time is 72000 ticks. Requires OP.
 
 ## Debug
 
 ### Reset All
 **Usage: `./resetall`**  
-Resets all Canopy rules and data. This command is useful when something is not working correctly, especially after updating the pack.
+Resets all Canopy rules and data. This command is useful when something is not working correctly, especially after updating the pack. Requires OP.

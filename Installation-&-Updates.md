@@ -37,7 +37,7 @@ Once your world is set up, you should see a welcome message in the chat. All com
 [
 	{
 		"pack_id" : "7f6b23df-a583-476b-b0e4-87457e65f7c0",
-		"version" : [ 1, 3, 8 ]
+		"version" : [ 1, 3, 10 ]
 	}
 ]
 ```
@@ -45,11 +45,6 @@ Once your world is set up, you should see a welcome message in the chat. All com
 5. Place the `Canopy [RP]` folder in your `world_folder > resource_packs` folder.
 1. Open the `Canopy [RP] > manifest.json` and copy the uuid and version from the "header" section.
 1. Open the `world_folder > world_resource_packs.json` and paste the uuid and version into the "pack_id" and "version" fields.
-
-### To give yourself admin privileges:
-
-1. Run `/tag @s add CanopyAdmin` (this grants access to `./canopy`).  
-1. Head to the Commands page to learn more.
 
 # Updating
 

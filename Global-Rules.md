@@ -51,9 +51,6 @@
 
 ---
 
-> [!IMPORTANT]
-> All rules are disabled by default. To enable the use of the `./canopy` command, you must give yourself the `CanopyAdmin` tag using `/tag @s add CanopyAdmin`.
-
 ## allowBubbleColumnPlacement
 Removes the vanilla restriction on placing bubble column items. A soul sand or magma block underneath is still required.
 
@@ -75,17 +72,8 @@ Concrete powder items inside water cauldrons will convert to concrete after 7 se
 ## commandCamera
 Determines whether the `./camera` command can be used or not.
 
-## commandChangeDimension
-Determines whether the `./changedimension` command can be used or not.
-
 ## commandClaimProjectiles
 Determines whether the `./claimprojectiles` command can be used or not.
-
-## commandCleanup
-Determines whether the `./cleanup` command can be used or not.
-
-## commandGamemode
-Determines whether the `./s`, `./a`, `./c`, and `./sp` commands can be used or not.
 
 ## commandJumpSurvival
 Determines whether the `./jump` command can be used while in Survival mode.
@@ -93,20 +81,8 @@ Determines whether the `./jump` command can be used while in Survival mode.
 ## commandPosOthers
 Determines whether the `./pos` command can be used on players other than yourself or not.
 
-## commandRemoveEntity
-Determines whether the `./removeentity` command can be used or not.
-
-## commandSpawnMocking
-Determines whether the `./spawn mocking` command can be used or not.
-
-## commandSummonTnt
-Determines whether the `./summontnt` command can be used or not.
-
 ## commandTntFuse
 Determines whether the `./tntfuse` command can be used or not.
-
-## commandTick
-Determines whether the `./tick` command can be used or not.
 
 ## commandWarp
 Determines whether the `./warp` command can be used or not.

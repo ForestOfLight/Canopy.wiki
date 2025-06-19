@@ -37,7 +37,7 @@ Shows which direction the player is facing using cardinal directions N, S, E, W 
 Shows your facing direction in yaw and pitch using degrees.
 
 ## chunkCoords
-Shows the coordinates of the chunk you are in.
+Shows the coordinates of the chunk you are in and your relative position within that chunk.
 
 ## slimeChunk
 Shows whether the chunk you are standing in is a slime chunk (only displays when true). This adds 5 mspt *per player* that has it enabled, so only enable it if you need it.
@@ -80,6 +80,9 @@ Shows the name of the block or entity you're currently looking at. When looking 
 
 ## signalStrength
 Shows redstone signal strength of any block which has redstone power.
+
+## blockStates
+Shows the block states of the block you are currently looking at. Especially useful for [Construct](https://github.com/ForestOfLight/Construct), which shows you the desired block states while you build.
 
 ## peekInventory
 Shows the inventory of the block or entity you're looking at. Can be particularly useful for debugging containers in spectator mode. Must be enabled with the `allowPeekInventory` global rule.
