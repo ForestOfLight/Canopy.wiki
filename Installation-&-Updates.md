@@ -23,11 +23,11 @@ After downloading the `.mcaddon` from the [Releases](https://www.github.com/Fore
 1. Add the behavior and resource packs to the world.
 1. Enable the "Beta APIs" experiment toggle.
 
-Once your world is set up, you should see a welcome message in the chat. All commands can be accessed with a preceding `./`. Try `./help` to make sure it works!
+Once your world is set up, you should see a welcome message in the chat. Many commands can be accessed with a preceding `./`, and others with a preceding `/`. Try `./help` to make sure it works!
 
 ### To manually add the pack to a world:
 
-1. Change the `.mcaddon` file to a zip file and extract it.
+1. Rename the `.mcaddon` file to a `.zip` file and extract it.
 1. Place the `Canopy [BP]` folder in your `world_folder > behavior_packs` folder.
 1. Open the `Canopy [BP] > manifest.json` and copy the uuid and version from the "header" section.
 1. Open the `world_folder > world_behavior_packs.json` and paste the uuid and version into the "pack_id" and "version" fields.
@@ -53,9 +53,9 @@ To update the pack:
 1. Download the `.mcaddon` from the Releases page.  
 1. Either open the file to have it automatically installed, or replace the pack folders manually in your `com.mojang` folder.
 
-> [!TIP]
-> In rare circumstances, updating features can cause data corruption. If things are not working correctly after an update:
->
-> - Run `./resetall` to reset all of the pack’s data.  
->
-> **Note**: It is impossible to reset the data of any player who is not online when you run this command.
+If an old version of the pack is causing issues, you can try the following:
+
+1. Removing the old packs (`Canopy [BP]` and `Canopy [RP]`) through the Minecraft settings.
+2. Clearing your pack cache through the Minecraft settings.
+3. Removing the old packs from your `com.mojang > behavior_packs` & `com.mojang > resource_packs` folders.
+4. Removing the old packs from your world folders (`world_folder > behavior_packs` & `world_folder > resource_packs`).
