@@ -6,6 +6,7 @@
 - [coords](#coords)
 - [cardinalFacing](#cardinalfacing)
 - [facing](#facing)
+- [speed](#speed)
 - [chunkCoords](#chunkcoords)
 - [slimeChunk](#slimechunk)
 - [tps](#tps)
@@ -21,6 +22,7 @@
 - [simulationMap](#simulationmap)
 - [lookingAt](#lookingat)
 - [signalStrength](#signalstrength)
+- [blockStates](#blockstates)
 - [peekInventory](#peekinventory)
 
 ---
@@ -35,6 +37,9 @@ Shows which direction the player is facing using cardinal directions N, S, E, W 
 
 ## facing
 Shows your facing direction in yaw and pitch using degrees.
+
+## speed
+Shows the player's current speed in blocks per second. This is calculated using the player's velocity vector.
 
 ## chunkCoords
 Shows the coordinates of the chunk you are in and your relative position within that chunk.
@@ -82,7 +87,7 @@ Shows the name of the block or entity you're currently looking at. When looking 
 Shows redstone signal strength of any block which has redstone power.
 
 ## blockStates
-Shows the block states of the block you are currently looking at. Especially useful for [Construct](https://github.com/ForestOfLight/Construct), which shows you the desired block states while you build.
+Shows the block states of the block you are currently looking at. Especially useful for [Construct](https://github.com/ForestOfLight/Construct), which shows you the desired block states while you build. Includes whether the block is waterlogged.
 
 ## peekInventory
 Shows the inventory of the block or entity you're looking at. Can be particularly useful for debugging containers in spectator mode. Must be enabled with the `allowPeekInventory` global rule.

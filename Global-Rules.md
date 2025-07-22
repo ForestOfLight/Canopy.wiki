@@ -10,20 +10,14 @@
 - [carefulBreak](#carefulbreak)
 - [cauldronConcreteConversion](#cauldronconcreteconversion)
 - [commandCamera](#commandcamera)
-- [commandChangeDimension](#commandchangedimension)
 - [commandClaimProjectiles](#commandclaimprojectiles)
-- [commandCleanup](#commandcleanup)
-- [commandGamemode](#commandgamemode)
 - [commandJumpSurvival](#commandjumpsurvival)
 - [commandPosOthers](#commandposothers)
-- [commandRemoveEntity](#commandremoveentity)
-- [commandSpawnMocking](#commandspawnmocking)
-- [commandSummonTnt](#commandsummontnt)
 - [commandTntFuse](#commandtntfuse)
-- [commandTick](#commandtick)
 - [commandWarp](#commandwarp)
 - [commandWarpSurvival](#commandwarpsurvival)
 - [creativeInstantTame](#creativeinstanttame)
+- [creativeNetherWaterPlacement](#creativenetherwaterplacement)
 - [creativeOneHitKill](#creativeonehitkill)
 - [creativeNoTileDrops](#creativenotiledrops)
 - [dupeTnt](#dupetnt)
@@ -55,7 +49,7 @@
 Removes the vanilla restriction on placing bubble column items. A soul sand or magma block underneath is still required.
 
 ## allowPeekInventory
-Enables/disables all peek inventory functionalities. This rule must be enabled to enable `peekInventory` in your InfoDisplay. This rule enables the `./peek` command and the ability to interact with containers while holding a spyglass to peek inside them.
+Enables/disables all peek inventory functionalities. This rule must be enabled to enable `peekInventory` in your InfoDisplay. This rule enables the `/peek` command and the ability to interact with containers while holding a spyglass to peek inside them.
 
 ## armorStandRespawning
 Enables/disables armor stands dropping their items and respawning when broken by a projectile. This rule is useful for sorting items with armor stands.
@@ -70,16 +64,16 @@ Enables/disables the automatic pick of items that drop when you break a block wh
 Concrete powder items inside water cauldrons will convert to concrete after 7 seconds.
 
 ## commandCamera
-Determines whether the `./camera` command can be used or not.
+Determines whether the `/cam` command can be used or not.
 
 ## commandClaimProjectiles
-Determines whether the `./claimprojectiles` command can be used or not.
+Determines whether the `/claimprojectiles` command can be used or not.
 
 ## commandJumpSurvival
-Determines whether the `./jump` command can be used while in Survival mode.
+Determines whether the `/jump` command can be used while in Survival mode.
 
 ## commandPosOthers
-Determines whether the `./pos` command can be used on players other than yourself or not.
+Determines whether the `/pos` command can be used on players other than yourself or not.
 
 ## commandTntFuse
 Determines whether the `./tntfuse` command can be used or not.
@@ -91,7 +85,10 @@ Determines whether the `./warp` command can be used or not.
 Determines whether the `./warp` command can be used while in Survival mode.
 
 ## creativeInstantTame
-Enables/disables the ability to tame animals instantly by right-clicking them with their respective food.
+Enables/disables the ability to tame animals instantly by feeding or mounting them in creative mode.
+
+## creativeNetherWaterPlacement
+Allows players in creative mode to place water in the Nether.
 
 ## creativeOneHitKill
 Allows players in creative to kill entities in one hit. If the player is sneaking, all entities in a small radius will be killed. Does not kill items, xp orbs, or players.
@@ -143,10 +140,10 @@ Makes endstone and its variants instaminable when using an efficiency 5 netherit
 Enables/disables the ability to break bedrock with pistons. To break bedrock, place a piston facing away from the bedrock block, and then power the piston. The piston will extend into the bedrock and, when retracted, will break the bedrock block. The piston will also drop as an item.
 
 ## playerSit
-Allows players to sit down anywhere after 3 quick sneaks. Determines whether the `./sit` command can be used or not.
+Allows players to sit down anywhere after 3 quick sneaks. Determines whether the `/sit` command can be used or not.
 
 ## quickFillContainer
-With an arrow in the top left of your inventory, using an item on a container will move all matching items from your inventory into the container.
+With an arrow in the top left of your inventory, using an item on a container will move all matching items from your inventory into the container. The item flow is reversed if the player is sneaking.
 
 ## refillHand
 Replenishes your hand with items from your inventory when you run out. Place an arrow in slot 10 (top left, then one slot to the right) to use.

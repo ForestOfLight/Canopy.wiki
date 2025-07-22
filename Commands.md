@@ -9,6 +9,7 @@
 - [Game Information](#game-information)
   - [Version Info](#version-info)
   - [Data](#data)
+  - [Debug Entity](#debug-entity)
   - [Distance](#distance)
   - [Entity Density](#entity-density)
   - [Health](#health)
@@ -23,6 +24,7 @@
 - [Hopper Generators](#hopper-generators)
 - [Warps](#warps)
 - [Quality of Life](#quality-of-life)
+  - [Butcher](#butcher)
   - [Camera](#camera)
   - [Change Dimension](#change-dimension)
   - [Claim Projectiles](#claim-projectiles)
@@ -30,14 +32,15 @@
   - [Gamemode](#gamemode)
   - [Jump](#jump)
   - [Loop](#loop)
-  - [Remove Entity](#remove-entity)
-  - [Reset Test](#reset-test)
+  - [Re-Test](#re-test)
   - [Sit](#sit)
   - [TNT Fuse](#tnt-fuse)
-- [Debug](#debug)
-  - [Reset All](#reset-all)
 
 ---
+
+**Before Reading Onward:**
+
+Some commands are prefixed with `./` and some are prefixed with `/`. The `/` commands are vanilla commands that support autocomplete and can (usually) be run in command blocks. The `./` commands are Canopy-specific commands that can be run in chat. **Canopy** is currently in the process of transitioning all `./` commands to `/` commands, so some commands may still use `./`. 
 
 ## Help
 
@@ -72,8 +75,12 @@ These commands will help you gather information about the world around you.
 Displays information about the active **Canopy** installation.
 
 ### Data
-**Usage: `./data [id]`**  
-Displays information about the block or entity you are looking at. This includes the its name, location, dimension, properties, states, components, component data, tags, and other info. Specifying an entity ID will display information about that entity.
+**Usage: `./data [entity]`**  
+Displays information about blocks or entities. If the entity argument is specified, it will display information about that entity. Otherwise, information about the block or entity you are looking at will be displayed. This includes the its name, location, dimension, properties, states, components, component data, tags, and other info.
+
+### Debug Entity
+**Usage: `/debugentity <target> <add|remove> <property>`**  
+Overlays debug information (id, position, speed, age, etc.) on selected entities.
 
 ### Distance
 Calculates the cartesian, flat cartesian, and manhattan distances between two points.
@@ -91,27 +98,27 @@ Saves a location to calculate distance to later. The coordinates can be omitted 
 Calculates the distance in blocks between the saved location and the specified coordinates. The coordinates can be omitted to use your player's position. Alias: **`./d to [x y z]`**
 
 ### Entity Density
-**Usage: `./entitydensity [dimension] <grid size>`**  
+**Usage: `/entitydensity [dimension] <grid size>`**  
 Displays the entity count for each dimension and identifies dense areas of entities in the specified dimension. The dimension argument can be omitted to use your current dimension. Valid dimension names include `overworld`, `nether`, `end`, `the_end`, `o`, `n`, and, `e`. Recommended grid sizes: 100-512 or more.
 
 ### Health
-**Usage: `./health`**  
+**Usage: `/health`**  
 Profiles the server's tick speed for five seconds, displaying the average ticks per second (TPS) and the milliseconds per tick (MSPT). Also shows the lowest and highest values of each over that time. Additionally, this command also displays the entity count for each dimension.
 
 ### Log
-**Usage: `./log <tnt|projectiles|falling_blocks> [precision]`**  
+**Usage: `/log <tnt|projectiles|falling_blocks> [precision]`**  
 Logs the location of the specified entity type in chat. The precision argument is optional and sets the number of decimal places to truncate the entity location at. There is a maximum of 15 and the default is 3.
 
 ### Peek
-**Usage: `./peek [search term]`**  
+**Usage: `/peek [search term]`**  
 Show the inventory of the block or entity you're looking at up to 64 chunks away. Using the "search term" argument will highlight any items that include your search term in your InfoDisplay.
 
 ### Position
-**Usage: `./pos [player]`**  
-Displays your current position, or the position of another player. Shows your dimension and relative nether/overworld position as well.
+**Usage: `/pos [player]`**  
+Displays your current position, or the position of another player. Shows dimension and relative nether/overworld position as well.
 
 ### Track Events
-**Usage: `./trackevent <event> [beforeEvent|afterEvent]`**  
+**Usage: `/trackevent <event> [beforeEvent|afterEvent]`**  
 Toggles tracking for the specified event. Each time the event occurs, the tracker will increment. You can view the trackers' count in realtime in the InfoDisplay by enabling the `eventTrackers` InfoDisplay rule. If you need to find the names of some events, use these links: [beforeEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldbeforeevents?view=minecraft-bedrock-experimental), [afterEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldafterevents?view=minecraft-bedrock-experimental). If the last argument is not specified, afterEvent is assumed.
 
 ### Simulation Map
@@ -217,61 +224,55 @@ Lists all available warps in chat.
 
 ## Quality of Life
 
+### Butcher
+**Usage: `/butcher [entity]`**  
+Instantly removes entities without dropping their items. If the entity argument is unspecified, the entity you are looking at is assumed. Requires OP.
+
 ### Camera
 
 Allows you to switch to a survival-friendly spectator mode, or set up a tripod to view your work on-demand.
 
-**Usage: `./camera spectate`**  
-Toggles a survival-friendly freecam. It switches you to spectator mode with night vision and conduit power. When you are finished, just run the command again to return to your original position. Alias: **`./cs`**
+**Usage: `/cam spectate`**  
+Toggles a survival-friendly freecam. It switches you to spectator mode with night vision and conduit power. When you are finished, just run the command again to return to your original position. Alias: **`/cs`**
 
-**Usage: `./camera place`**  
-Places down a camera for you to view later on. Alias: **`./cp`**
+**Usage: `/cam place`**  
+Places down a camera for you to view later on.
 
-**Usage: `./camera view [load]`**  
-Toggles viewing your placed camera. Your player will still be able to move around and interact as normal while viewing your placed camera. If `load` is specified at the end of the command, the chunk where your camera is placed will be loaded for a few seconds. This helps to get the camera to move long distances, but requires an available tickingarea. Alias: **`./cv`**
+**Usage: `/cam view`**  
+Toggles viewing your placed camera. Your player will still be able to move around and interact as normal while viewing your placed camera.
 
 ### Change Dimension
-**Usage: `./dtp <dimension> [x y z]`**  
-Teleports you to the specified dimension. If you include coordinates, you will be teleported to those coordinates in the specified dimension, otherwise you will keep your current coordinates in the new dimension. Coordinates are converted like a nether portal when changing between the nether and the overworld. Requires OP.
+**Usage: `/dtp <dimension> [x y z] [victim]`**  
+Teleports entities to the specified dimension. If you include coordinates, you will be teleported to those coordinates in the specified dimension, otherwise coordinates will keep your current coordinates in the new dimension. Coordinates are converted like a nether portal when changing between the nether and the overworld. When the victim argument is empty, the command sender is assumed. Requires OP.
 
 ### Claim Projectiles
-**Usage: `./claimprojectiles [radius|player] [radius]`**  
+**Usage: `/claimprojectiles [radius|player] [radius]`**  
 Makes you (or another specified player) the owner of all projectile within a certain block radius. If no radius is specified, the default is 25 blocks.
 
 ### Cleanup
-**Usage: `./cleanup [distance]`**  
-Removes all items and xp orbs within 50 blocks, or at a specified distance. Requires OP. Alias: **`./k`**
+**Usage: `/cleanup [distance]`**  
+Removes all items and xp orbs within 50 blocks, or at a specified distance. Requires OP. Alias: **`/k`**
 
 ### Gamemode
-**Usage: `./c`, `./s`, `./a`, and `./sp`**  
+**Usage: `/c`, `/s`, `/a`, and `/sp`**  
 Can be used to quickly switch between creative (`c`), survival (`s`), adventure (`a`), and spectator (`sp`) mode. Requires OP.
 
 ### Jump
-**Usage: `./jump`**  
-Teleports you to the block you are currently looking at with a maximum range of 64 chunks. Jumping is disabled in Survival mode unless the `commandJumpSurvival` rule is enabled. Alias: **`./j`**
+**Usage: `/jump`**  
+Teleports you to the block you are currently looking at with a maximum range of 64 chunks. Jumping is disabled in Survival mode unless the `commandJumpSurvival` rule is enabled. Alias: **`/j`**
 
 ### Loop
-**Usage: `./loop <amount> "<command to run>"`**  
-Runs the specified command a certain number of times in a single tick. Note that the command must be encased in quotes. Can also be run in command blocks using `/scriptevent canopy:loop <amount> <"command to run">`. Requires OP.
+**Usage: `/loop <amount> "<command to run>"`**  
+Runs the specified command a certain number of times in a single tick. Note that the command must be encased in quotes. Requires OP.
 
-### Remove Entity
-**Usage: `./removeentity [id]`**  
-Instantly removes the entity you're looking at. If you specify an entity ID, it will remove that entity instead. Requires OP.
-
-### Reset Test
-**Usage: `./resettest`**  
+### Re-Test
+**Usage: `/retest`**  
 Resets spawn tracking, hopper counters, and hopper generators. This is great if you want to restart a test for a machine or farm!
 
 ### Sit
-**Usage: `./sit`**  
+**Usage: `/sit`**  
 Allows players to sit down anywhere.
 
 ### TNT Fuse
 **Usage: `./tntfuse <ticks|reset>`**  
 Sets the fuse time for primed TNT in ticks. Use the `reset` argument to reset the fuse time to the default of 80 ticks. The maximum fuse time is 72000 ticks. Requires OP.
-
-## Debug
-
-### Reset All
-**Usage: `./resetall`**  
-Resets all Canopy rules and data. This command is useful when something is not working correctly, especially after updating the pack. Requires OP.
