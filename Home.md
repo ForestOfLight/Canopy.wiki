@@ -8,7 +8,7 @@ Whether you're optimizing farm rates, digging into game mechanics, or building u
 ## What's in the wiki?
 
 This wiki contains all the information you need to get started with **Canopy**.
-It includes installation instructions, usage for commands, features, and more.
+It includes installation instructions, usage for commands, rules, and more.
 
 ## Need help?
 Join the [**Canopy** Discord Server](https://discord.gg/9KGche8fxm) for help.

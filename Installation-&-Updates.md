@@ -6,16 +6,10 @@
 
 After downloading the `.mcaddon` from the [Releases](https://www.github.com/ForestOfLight/Canopy/releases) page, follow the instructions below to install the pack. The `.mcaddon` file contains both the behavior and resource packs.
 
-### Automatic Installation:
+## Simple Installation:
 
 1. Open the `.mcaddon` file. This should automatically open Minecraft and install the pack.
 2. You should now see the pack in your behavior and resource packs list.
-
-### Manual Installation:
-
-1. Change the `.mcaddon` file to a zip file and extract it.
-1. Place the `Canopy [BP]` folder in your `com.mojang > behavior_packs` folder.
-1. Place the `Canopy [RP]` folder in your `com.mojang > resource_packs` folder.
 
 ### To add the pack to a world:
 
@@ -24,6 +18,12 @@ After downloading the `.mcaddon` from the [Releases](https://www.github.com/Fore
 1. Enable the "Beta APIs" experiment toggle.
 
 Once your world is set up, you should see a welcome message in the chat. Many commands can be accessed with a preceding `./`, and others with a preceding `/`. Try `./help` to make sure it works!
+
+## Manual Installation:
+
+1. Change the `.mcaddon` file to a zip file and extract it.
+1. Place the `Canopy [BP]` folder in your `com.mojang > behavior_packs` folder.
+1. Place the `Canopy [RP]` folder in your `com.mojang > resource_packs` folder.
 
 ### To manually add the pack to a world:
 
@@ -45,6 +45,9 @@ Once your world is set up, you should see a welcome message in the chat. Many co
 5. Place the `Canopy [RP]` folder in your `world_folder > resource_packs` folder.
 1. Open the `Canopy [RP] > manifest.json` and copy the uuid and version from the "header" section.
 1. Open the `world_folder > world_resource_packs.json` and paste the uuid and version into the "pack_id" and "version" fields.
+
+## Adding Canopy to Servers
+Make sure you add `"@minecraft/debug-utilities"` to your server's `config/default/permissions.json`. This is not possible on Realms, and is why Canopy has a separate Realms version.
 
 # Updating
 

@@ -6,9 +6,10 @@
 - [coords](#coords)
 - [cardinalFacing](#cardinalfacing)
 - [facing](#facing)
-- [speed](#speed)
 - [chunkCoords](#chunkcoords)
 - [slimeChunk](#slimechunk)
+- [velocity](#velocity)
+- [speed](#speed)
 - [tps](#tps)
 - [entities](#entities)
 - [light](#light)
@@ -38,26 +39,29 @@ Shows which direction the player is facing using cardinal directions N, S, E, W 
 ## facing
 Shows your facing direction in yaw and pitch using degrees.
 
-## speed
-Shows the player's current speed in blocks per second. This is calculated using the player's velocity vector.
-
 ## chunkCoords
 Shows the coordinates of the chunk you are in and your relative position within that chunk.
 
 ## slimeChunk
-Shows whether the chunk you are standing in is a slime chunk (only displays when true). This adds 5 mspt *per player* that has it enabled, so only enable it if you need it.
+Shows whether the chunk you are standing in is a slime chunk (only displays when true).
+
+## velocity
+Shows your current x, y, and z velocities in meters per tick.
+
+## speed
+Shows the player's current speed in blocks per second. This is calculated using the player's velocity vector.
 
 ## tps
 Shows the server's current ticks per second (TPS).
 
 ## entities
-Shows the number of entities in front of your player. This is roughly your screen size, but not exactly.
+Shows the number of entities in front of your player. This is roughly your screen size, but not exactly. If there are many entities in the world, having this enabled may cause lag.
 
 ## light
-Shows the light level of the block where your foot is.
+Shows the general light level and sky light level of the block where your foot is.
 
 ## biome
-Shows the biome you are currently in.
+Shows the biome of the block where your foot is.
 
 ## worldDay
 Shows the count of Minecraft days since the world began.

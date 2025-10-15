@@ -9,6 +9,7 @@
 - [autoItemPickup](#autoitempickup)
 - [carefulBreak](#carefulbreak)
 - [cauldronConcreteConversion](#cauldronconcreteconversion)
+- [chunkBorders](#chunkborders)
 - [commandCamera](#commandcamera)
 - [commandClaimProjectiles](#commandclaimprojectiles)
 - [commandJumpSurvival](#commandjumpsurvival)
@@ -23,6 +24,7 @@
 - [dupeTnt](#dupetnt)
 - [durabilityNotifier](#durabilitynotifier)
 - [durabilitySwap](#durabilityswap)
+- [echoShardsEnableShriekers](#echoshardsenableshriekers)
 - [entityInstantDeath](#entityinstantdeath)
 - [explosionChainReactionOnly](#explosionchainreactiononly)
 - [explosionNoBlockDamage](#explosionnoblockdamage)
@@ -39,6 +41,7 @@
 - [refillHand](#refillhand)
 - [renewableElytra](#renewableelytra)
 - [renewableSponge](#renewablesponge)
+- [spawnEggSpawnWithMinecart](#spawneggspawnwithminecart)
 - [tntPrimeMaxMomentum](#tntprimemaxmomentum)
 - [tntPrimeNoMomentum](#tntprimenomomentum)
 - [universalChunkLoading](#universalchunkloading)
@@ -62,6 +65,9 @@ Enables/disables the automatic pick of items that drop when you break a block wh
 
 ## cauldronConcreteConversion
 Concrete powder items inside water cauldrons will convert to concrete after 7 seconds.
+
+## chunkBorders
+Enables chunk border visualization when an arrow is in the inventory slot below your offhand slot. Not available in realms version.
 
 ## commandCamera
 Determines whether the `/cam` command can be used or not.
@@ -105,6 +111,9 @@ Enables a little sound and tooltip when your tool has three hits left before bre
 
 ## durabilitySwap
 When your tool hits 0 durability left, it will be swapped elsewhere in your inventory. The priority of swap locations goes empty slots, then items that don't take durability damage, then items that have more than 0 durability.
+
+## echoShardsEnableShriekers
+Using an echo shard on a sculk shrieker allows it to summon wardens.
 
 ## entityInstantDeath
 Enables/disables the 20 gametick entity death animation and removes the entity immediately. Also causes entities not to drop xp.
@@ -153,6 +162,9 @@ Adds a 1% chance to drop elytra from phantoms that die from a shulker bullet.
 
 ## renewableSponge
 When enabled, guardians hurt by lightning will transform into elder guardians.
+
+## spawnEggSpawnWithMinecart
+When using a spawn egg on a rail, the spawned entity will be placed in a minecart on the rail.
 
 ## tntPrimeMaxMomentum
 When enabled, this rule will give all tnt the maximum priming momentum in a random direction. Good for testing tnt-based contraptions in a more controlled environment.

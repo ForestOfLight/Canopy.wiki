@@ -17,7 +17,9 @@
   - [Peek](#peek)
   - [Position](#position)
   - [Track Events](#track-events)
+  - [Biome Edges](#biome-edges)
   - [Simulation Map](#simulation-map)
+  - [Hardcoded Spawn Spots](#hardcoded-spawn-spots)
 - [Tick](#tick)
 - [Spawn Tracking](#spawn-tracking)
 - [Hopper Counters](#hopper-counters)
@@ -46,6 +48,8 @@ Some commands are prefixed with `./` and some are prefixed with `/`. The `/` com
 
 **Usage: `./help [page|searchTerm]`**  
 Displays every command's usage and a short description. Default page names include "InfoDisplay", "Rules", and several numbered pages of commands. There is also a page for any loaded extensions. Specifying a search term will display any command or rule that includes that term.
+
+This only includes `./` commands. To see a list of `/` commands, use the vanilla `/help` command.
 
 ## Global Rule Setting
 
@@ -79,8 +83,8 @@ Displays information about the active **Canopy** installation.
 Displays information about blocks or entities. If the entity argument is specified, it will display information about that entity. Otherwise, information about the block or entity you are looking at will be displayed. This includes the its name, location, dimension, properties, states, components, component data, tags, and other info.
 
 ### Debug Entity
-**Usage: `/debugentity <target> <add|remove> <property>`**  
-Overlays debug information (id, position, speed, age, etc.) on selected entities.
+**Usage: `/debugentity <targets> <add|remove> <property>`**  
+Overlays debug information (id, position, speed, age, etc.) on selected entities. Not available in realms version.
 
 ### Distance
 Calculates the cartesian, flat cartesian, and manhattan distances between two points.
@@ -121,9 +125,23 @@ Displays your current position, or the position of another player. Shows dimensi
 **Usage: `/trackevent <event> [beforeEvent|afterEvent]`**  
 Toggles tracking for the specified event. Each time the event occurs, the tracker will increment. You can view the trackers' count in realtime in the InfoDisplay by enabling the `eventTrackers` InfoDisplay rule. If you need to find the names of some events, use these links: [beforeEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldbeforeevents?view=minecraft-bedrock-experimental), [afterEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldafterevents?view=minecraft-bedrock-experimental). If the last argument is not specified, afterEvent is assumed.
 
+### Biome Edges
+**Usage: `/biomeedges add <x1 y1 z1 x2 y2 z2>`**  
+Creates a visual representation of biome edges in the specified region.
+
+**Usage: `/biomeedges removelast`**  
+Removes the last created biome edge visualization.
+
+**Usage: `/biomeedges clear`**  
+Removes all biome edge visualizations.
+
 ### Simulation Map
 **Usage: `./simmap [distance] [dimension x z] [display <distance / dimension x z / here>]`**  
 Displays a map showing the simulation status of chunks in an area. Ticking chunks are displayed in green and non-ticking chunks are displayed in red. The dimension and x/z coordinates configure the center of the map. The distance argument sets the size of the area to display (in chunks away from the center). The display argument allows you to configure these settings for the simulation map in your InfoDisplay. Using "display here" will reset your display settings to follow your player.
+
+### Hardcoded Spawn Spots
+**Usage: `./hss <find/stop>`**  
+Displays nearby hardcoded spawn spots (HSS). This uses the mob spawning algorithm, so it may take a few minutes to identify all of them. For speed, spawns are mocked while the search is running, so no mobs will spawn while finding HSSes.
 
 ## Tick
 **Usage: `./tick [mspt]`**  
