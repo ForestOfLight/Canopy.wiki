@@ -28,21 +28,20 @@
 - [Quality of Life](#quality-of-life)
   - [Butcher](#butcher)
   - [Camera](#camera)
-  - [Change Dimension](#change-dimension)
   - [Claim Projectiles](#claim-projectiles)
   - [Cleanup](#cleanup)
+  - [Dimensional Teleport](#dimensional-teleport)
   - [Gamemode](#gamemode)
   - [Jump](#jump)
   - [Loop](#loop)
   - [Re-Test](#re-test)
   - [Sit](#sit)
-  - [TNT Fuse](#tnt-fuse)
 
 ---
 
 **Before Reading Onward:**
 
-Some commands are prefixed with `./` and some are prefixed with `/`. The `/` commands are vanilla commands that support autocomplete and can (usually) be run in command blocks. The `./` commands are Canopy-specific commands that can be run in chat. **Canopy** is currently in the process of transitioning all `./` commands to `/` commands, so some commands may still use `./`. 
+Some commands are prefixed with `./` and some are prefixed with `/`. The `/` commands are vanilla commands that support autocomplete and can (usually) be run in command blocks. The `./` commands are **Canopy**-specific commands that can be run in chat. **Canopy** is currently in the process of transitioning all `./` commands to `/` commands, so some commands may still use `./`. 
 
 ## Help
 
@@ -58,8 +57,8 @@ Manages which global rules are enabled. These are global rules that affect all p
 **Usage: `./canopy menu`**  
 Displays a menu with toggles for every rule. Flip the switches for the ones you want a hit the submit button at the bottom to save your changes.
 
-**Usage: `./canopy <rule> <true|false>`**  
-Enables/disables a Global Rule. You can also use list syntax to change multiple rules at once (ex. `./canopy [ruleOne,ruleTwo] true`).
+**Usage: `./canopy <rule> <true|false|integer|float>`**  
+Sets the value of a Global Rule. You can also use list syntax to change multiple rules at once (ex. `./canopy [ruleOne,ruleTwo] true`).
 
 ## InfoDisplay Rule Setting
 
@@ -79,12 +78,16 @@ These commands will help you gather information about the world around you.
 Displays information about the active **Canopy** installation.
 
 ### Data
-**Usage: `./data [entity]`**  
+**Usage: `/data [entity]`**  
 Displays information about blocks or entities. If the entity argument is specified, it will display information about that entity. Otherwise, information about the block or entity you are looking at will be displayed. This includes the its name, location, dimension, properties, states, components, component data, tags, and other info.
 
 ### Debug Entity
 **Usage: `/debugentity <targets> <add|remove> <property>`**  
-Overlays debug information (id, position, speed, age, etc.) on selected entities. Not available in realms version.
+Overlays debug information on selected entities. Not available in realms version.
+
+Numerical properties: `age`, `breath`, `container`, `effects`, `equipment`, `exhaustion`, `flyspeed`, `friction`, `growup`, `headlocation`, `health`, `hunger`, `id`, `isclimbing`, `isfalling`, `isillagercaptain`, `isinwater`, `isonground`, `issleeping`, `issneaking`, `issprinting`, `isswimming`, `isvalid`, `item`, `lavamovement`, `leash`, `location`, `nametag`, `onfire`, `projectile`, `pushthrough`, `ride`, `riding`, `rotation`, `saturation`, `scale`, `skinid`, `speed`, `tame`, `target`, `tnt`, `typeid`, `families`, `variant`, `velocity`, `viewdirection`
+
+Visual properties: `attackbox`, `collisionbox`, `hitbox`, `eyelevel`, `viewdirectionvector`
 
 ### Distance
 Calculates the cartesian, flat cartesian, and manhattan distances between two points.
@@ -140,8 +143,10 @@ Removes all biome edge visualizations.
 Displays a map showing the simulation status of chunks in an area. Ticking chunks are displayed in green and non-ticking chunks are displayed in red. The dimension and x/z coordinates configure the center of the map. The distance argument sets the size of the area to display (in chunks away from the center). The display argument allows you to configure these settings for the simulation map in your InfoDisplay. Using "display here" will reset your display settings to follow your player.
 
 ### Hardcoded Spawn Spots
-**Usage: `./hss <find/stop>`**  
-Displays nearby hardcoded spawn spots (HSS). This uses the mob spawning algorithm, so it may take a few minutes to identify all of them. For speed, spawns are mocked while the search is running, so no mobs will spawn while finding HSSes.
+**Usage: `/hss <calculate|fortress|stop>`**  
+Displays nearby hardcoded spawn spots (HSS). Stand inside a structure and run `/hss calculate` to find HSSes in the area. Use `/hss stop` to clear the HSS visualization.
+
+Fortress mode uses the mob spawning algorithm, so it may take a few minutes to identify all of them. For speed, spawns are mocked while the search is running, so no mobs will spawn while finding HSSes.
 
 ## Tick
 **Usage: `./tick [mspt]`**  
@@ -259,10 +264,6 @@ Places down a camera for you to view later on.
 **Usage: `/cam view`**  
 Toggles viewing your placed camera. Your player will still be able to move around and interact as normal while viewing your placed camera.
 
-### Change Dimension
-**Usage: `/dtp <dimension> [x y z] [victim]`**  
-Teleports entities to the specified dimension. If you include coordinates, you will be teleported to those coordinates in the specified dimension, otherwise coordinates will keep your current coordinates in the new dimension. Coordinates are converted like a nether portal when changing between the nether and the overworld. When the victim argument is empty, the command sender is assumed. Requires OP.
-
 ### Claim Projectiles
 **Usage: `/claimprojectiles [radius|player] [radius]`**  
 Makes you (or another specified player) the owner of all projectile within a certain block radius. If no radius is specified, the default is 25 blocks.
@@ -270,6 +271,10 @@ Makes you (or another specified player) the owner of all projectile within a cer
 ### Cleanup
 **Usage: `/cleanup [distance]`**  
 Removes all items and xp orbs within 50 blocks, or at a specified distance. Requires OP. Alias: **`/k`**
+
+### Dimensional Teleport
+**Usage: `/dtp <dimension> [x y z] [victim]`**  
+Teleports entities to the specified dimension. If you include coordinates, the victim will be teleported to those coordinates in the specified dimension, otherwise coordinates will keep your current coordinates in the new dimension. Coordinates are converted like a nether portal when changing between the nether and the overworld. When the victim argument is empty, the command sender is assumed. Requires OP.
 
 ### Gamemode
 **Usage: `/c`, `/s`, `/a`, and `/sp`**  
@@ -281,7 +286,7 @@ Teleports you to the block you are currently looking at with a maximum range of 
 
 ### Loop
 **Usage: `/loop <amount> "<command to run>"`**  
-Runs the specified command a certain number of times in a single tick. Note that the command must be encased in quotes. Requires OP.
+Runs the specified command a certain number of times in a single tick. Note that the looped command must be encased in quotes. Requires OP.
 
 ### Re-Test
 **Usage: `/retest`**  
@@ -289,8 +294,4 @@ Resets spawn tracking, hopper counters, and hopper generators. This is great if 
 
 ### Sit
 **Usage: `/sit`**  
-Allows players to sit down anywhere.
-
-### TNT Fuse
-**Usage: `./tntfuse <ticks|reset>`**  
-Sets the fuse time for primed TNT in ticks. Use the `reset` argument to reset the fuse time to the default of 80 ticks. The maximum fuse time is 72000 ticks. Requires OP.
+Makes your player sit down.
