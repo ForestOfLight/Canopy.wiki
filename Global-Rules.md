@@ -17,6 +17,7 @@
 - [commandWarp](#commandwarp)
 - [commandWarpSurvival](#commandwarpsurvival)
 - [creativeInstantTame](#creativeinstanttame)
+- [creativeHotbarSwitching](#creativehotbarswitching)
 - [creativeNetherWaterPlacement](#creativenetherwaterplacement)
 - [creativeOneHitKill](#creativeonehitkill)
 - [creativeNoTileDrops](#creativenotiledrops)
@@ -31,7 +32,6 @@
 - [flippinArrows](#flippinarrows)
 - [hopperCounters](#hoppercounters)
 - [hopperGenerators](#hoppergenerators)
-- [hotbarSwitching](#hotbarswitching)
 - [instaminableDeepslate](#instaminabledeepslate)
 - [instaminableEndstone](#instaminableendstone)
 - [pistonBedrockBreaking](#pistonbedrockbreaking)
@@ -118,7 +118,7 @@ Determines whether the `/jump` command can be used while in Survival mode.
 - Suggested options: `false`, `true`
 
 ## commandPosOthers
-Determines whether the `/pos` command can be used on players other than yourself or not.
+Determines whether non-operators can use `/pos` command can be used on players other than themselves.
 
 - Type: `boolean`
 - Default value: `false`
@@ -140,6 +140,13 @@ Determines whether the `./warp` command can be used while in Survival mode.
 
 ## creativeInstantTame
 Enables/disables the ability to tame animals instantly by feeding or mounting them in creative mode.
+
+- Type: `boolean`
+- Default value: `false`
+- Suggested options: `false`, `true`
+
+## creativeHotbarSwitching
+This rule allows you to quickly switch between multiple hotbars. With an arrow in the top right of your inventory, sneak and change hotbar slots to switch out your hotbar for a different one. This essentially lets you scroll through your different hotbars. For Creative mode use only.
 
 - Type: `boolean`
 - Default value: `false`
@@ -241,13 +248,6 @@ Enables/disables the counter command and the counting of items. Disabling hopper
 
 ## hopperGenerators
 Enables/disables the generator command and the generation of items. Disabling hopperGenerators will also reset them.
-
-- Type: `boolean`
-- Default value: `false`
-- Suggested options: `false`, `true`
-
-## hotbarSwitching
-This rule allows you to quickly switch between multiple hotbars. With an arrow in the top right of your inventory, sneak and change hotbar slots to switch out your hotbar for a different one. This essentially lets you scroll through your different hotbars. Cannot be used while in survival.
 
 - Type: `boolean`
 - Default value: `false`

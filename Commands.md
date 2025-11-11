@@ -85,7 +85,7 @@ Displays information about blocks or entities. If the entity argument is specifi
 **Usage: `/debugentity <targets> <add|remove> <property>`**  
 Overlays debug information on selected entities. Not available in realms version.
 
-Numerical properties: `age`, `breath`, `container`, `effects`, `equipment`, `exhaustion`, `flyspeed`, `friction`, `growup`, `headlocation`, `health`, `hunger`, `id`, `isclimbing`, `isfalling`, `isillagercaptain`, `isinwater`, `isonground`, `issleeping`, `issneaking`, `issprinting`, `isswimming`, `isvalid`, `item`, `lavamovement`, `leash`, `location`, `nametag`, `onfire`, `projectile`, `pushthrough`, `ride`, `riding`, `rotation`, `saturation`, `scale`, `skinid`, `speed`, `tame`, `target`, `tnt`, `typeid`, `families`, `variant`, `velocity`, `viewdirection`
+Numerical properties: `age`, `breath`, `container`, `effects`, `equipment`, `exhaustion`, `flyspeed`, `friction`, `growup`, `headlocation`, `health`, `hunger`, `id`, `isclimbing`, `isfalling`, `isillagercaptain`, `isinwater`, `isonground`, `issleeping`, `issneaking`, `issprinting`, `isswimming`, `isvalid`, `item`, `lavamovement`, `leash`, `location`, `nametag`, `onfire`, `projectile`, `pushthrough`, `ride`, `riding`, `rotation`, `saturation`, `scale`, `skinid`, `speed`, `tame`, `target`, `tnt`, `typeid`, `families`, `variant`, `velocity`, `viewdirection`, `wantsjockey`
 
 Visual properties: `attackbox`, `collisionbox`, `hitbox`, `eyelevel`, `viewdirectionvector`
 
