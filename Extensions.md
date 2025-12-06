@@ -5,9 +5,9 @@
 **Table of Contents:**
 - [What are Extensions?](#what-are-extensions)
 - [Popular Extensions](#popular-extensions)
-  - [Understudy by ForestOfLight](#understudy-by-forestoflight)
-  - [Construct by ForestOfLight](#construct-by-forestoflight)
-  - [Statistic Display by ForestOfLight](#statistic-display-by-forestoflight)
+  - [Understudy](#understudy)
+  - [Construct](#construct)
+  - [Statistic Display](#statistic-display)
 
 ---
 
@@ -21,11 +21,11 @@ If you would like to learn more about creating your own extension, check out the
 
 Here's a list of some popular extensions for **Canopy**:
 
-## [Understudy by ForestOfLight](https://github.com/ForestOfLight/Understudy)  
+## [Understudy](https://github.com/ForestOfLight/Understudy)  
 ![Understudy Banner](./extensionAssets/understudy_banner.png)  
 Understudy adds simulated players to Minecraft Bedrock Edition that act almost exactly like real players. Using commands, you can spawn in, control, and interact with these players. This extension is perfect for afking farms, testing redstone contraptions, and more.
 
-## [Construct by ForestOfLight](https://github.com/ForestOfLight/Construct)
+## [Construct](https://github.com/ForestOfLight/Construct)
 ![Construct Banner](./extensionAssets/construct_banner.jpg)  
 Give yourself the tools to ease the survival building process with Construct, an addon designed to help you transfer your builds from creative to survival. Construct offers these convenient features and several more:
 
@@ -37,7 +37,7 @@ Give yourself the tools to ease the survival building process with Construct, an
 - Structure Importing: Import structures from other worlds quickly and easily.
 
 
-## [Statistic Display by ForestOfLight](https://github.com/ForestOfLight/Statistic-Display)
+## [Statistic Display](https://github.com/ForestOfLight/Statistic-Display)
 ![Statistic Display Banner](./extensionAssets/stat_banner.png)  
 This extension easily displays statistics on the scoreboard. Some of the statistics that can be displayed include:
 - **Player Deaths**
