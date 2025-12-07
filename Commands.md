@@ -21,9 +21,10 @@
   - [Simulation Map](#simulation-map)
   - [Hardcoded Spawn Spots](#hardcoded-spawn-spots)
 - [Tick](#tick)
-- [Spawn Tracking](#spawn-tracking)
 - [Hopper Counters](#hopper-counters)
 - [Hopper Generators](#hopper-generators)
+- [Spawn Tracking](#spawn-tracking)
+- [Lifetime Tracking](#lifetime-tracking)
 - [Warps](#warps)
 - [Quality of Life](#quality-of-life)
   - [Butcher](#butcher)
@@ -166,31 +167,6 @@ Resets the world's tick speed to normal.
 **Usage: `./tick sleep [milliseconds]`**  
 Pauses the game for the specified number of milliseconds. Can be run through a command block using `/scriptevent canopy:tick sleep [milliseconds]`.
 
-## Spawn Tracking
-
-This command allows you to track mob spawning in your worlds and farms. It can be used to track all entities or specific mobs, and can even be used to track mob spawning rates in a specific area.
-
-**Usage: `./spawn entities`**  
-Displays a list of all entities in the world and their locations.
-
-**Usage: `./spawn tracking start [x1 y1 z1] [x2 y2 z2]`**  
-Starts spawn tracking. Specify coordinates to track a specific area.
-
-**Usage: `./spawn tracking <mobname> [x1 y1 z1] [x2 y2 z2]`**  
-Starts spawn tracking for a specific mob. Specify coordinates to track a specific area. Run this command again with a new mob name to track multiple mobs types at once.
-
-**Usage: `./spawn tracking`**  
-Displays statistics about mob spawning since spawn tracking started. Mob categories are based on population control.
-
-**Usage: `./spawn tracking stop`**  
-Displays statistics about mob spawning since spawn tracking started and then stops spawn tracking.
-
-**Usage: `./spawn mocking <true|false>`**  
-Allows the spawning algorithm to continue running while no mobs spawn. Useful for getting an upper bound on your farm's rates while tracking spawns. Requires OP.
-
-**Usage: `./spawn recent [mobname]`**  
-Displays a list of all mob spawns from the last 30 seconds. Specify a mob name to see only that mob's spawns.
-
 ## Hopper Counters
 
 Hopper Counters are a great way to count items and test farm rates. There are 16 channels, each named after a Minecraft wool color (red, cyan, light_blue, etc.). To get set up with a hopper counter, just place a hopper that faces into a wool block. When you place down your first hopper counter, a timer which is used to calculate item rates starts. Note: A hopper counter will only be created when you place it down, not when the two blocks are connected in other ways (pistons, structure blocks, cloning, etc.). This can easily be accounted for by just breaking and replacing the wool or hopper after cloning or, as in the case with a piston, moving a hopper above the hopper connected to the wool block.
@@ -231,6 +207,44 @@ Displays information about the item counts using real-world time instead of Mine
 
 **Usage: `./generator [color|all] reset`**  
 Resets the count of all channels to zero and restarts the timer. Alias: **`./gt [color|all] reset`**. This command can also be triggered with the vanilla command `/scriptevent canopy:generator [color|all] reset` (ie. in a command block).
+
+## Spawn Tracking
+
+This command allows you to track mob spawning in your worlds and farms. It can be used to track all entities or specific mobs, and can even be used to track mob spawning rates in a specific area.
+
+**Usage: `./spawn entities`**  
+Displays a list of all entities in the world and their locations.
+
+**Usage: `./spawn tracking start [x1 y1 z1] [x2 y2 z2]`**  
+Starts spawn tracking. Specify coordinates to track a specific area.
+
+**Usage: `./spawn tracking <mobname> [x1 y1 z1] [x2 y2 z2]`**  
+Starts spawn tracking for a specific mob. Specify coordinates to track a specific area. Run this command again with a new mob name to track multiple mobs types at once.
+
+**Usage: `./spawn tracking`**  
+Displays statistics about mob spawning since spawn tracking started. Mob categories are based on population control.
+
+**Usage: `./spawn tracking stop`**  
+Displays statistics about mob spawning since spawn tracking started and then stops spawn tracking.
+
+**Usage: `./spawn mocking <true|false>`**  
+Allows the spawning algorithm to continue running while no mobs spawn. Useful for getting an upper bound on your farm's rates while tracking spawns. Requires OP.
+
+**Usage: `./spawn recent [mobname]`**  
+Displays a list of all mob spawns from the last 30 seconds. Specify a mob name to see only that mob's spawns.
+
+## Lifetime Tracking
+
+This command allows you to track the lifetime and spawning / removal reasons of entities and items in your world. It is particularly useful for debugging and optimizing mob farms.
+
+**Usage: `/lifetimetracking <start|stop|restart>`**  
+Starts, stops, or restarts lifetime tracking.
+
+**Usage: `/lifetimequery <entityType> [queryType: lifetime|spawning|removal|useRealtime] [useRealtime: true|false]`**  
+Queries lifetime tracking data for the specified entity type. You can choose to see lifetime, spawning, removal statistics, or a summary of all three. Adding the `useRealtime` argument will calculate rates based on real-world time instead of tick-based time.
+
+**Usage: `/lifetimequeryitem <itemType> [queryType: lifetime|spawning|removal] [useRealtime: true|false]`**  
+The same as `/lifetimequery`, but for items instead of entities.
 
 ## Warps
 
