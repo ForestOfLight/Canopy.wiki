@@ -37,6 +37,7 @@
   - [Loop](#loop)
   - [Re-Test](#re-test)
   - [Sit](#sit)
+  - [Velocity](#velocity)
 
 ---
 
@@ -309,3 +310,7 @@ Resets spawn tracking, hopper counters, and hopper generators. This is great if 
 ### Sit
 **Usage: `/sit`**  
 Makes your player sit down.
+
+### Velocity
+**Usage: `/velocity <entity> <query|add|set> [x y z]`**  
+Queries or modifies the velocity of the specified entity. Requires OP.
