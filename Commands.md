@@ -42,7 +42,12 @@
 
 **Before Reading Onward:**
 
-Some commands are prefixed with `./` and some are prefixed with `/`. The `/` commands are vanilla commands that support autocomplete and can (usually) be run in command blocks. The `./` commands are **Canopy**-specific commands that can be run in chat. **Canopy** is currently in the process of transitioning all `./` commands to `/` commands, so some commands may still use `./`. 
+Some commands are prefixed with `./` and some are prefixed with `/`. 
+
+- `/` commands are vanilla commands that support autocomplete and can (usually) be run in command blocks. 
+- `./` commands are **Canopy**-specific commands that can be run in chat. 
+
+**Canopy** is currently in the process of transitioning all `./` commands to `/` commands, so some commands may still use `./`. 
 
 ## Help
 
