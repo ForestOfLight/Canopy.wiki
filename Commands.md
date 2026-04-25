@@ -63,8 +63,6 @@ Manages which InfoDisplay rules are enabled for you. These are per-player rules 
 
 {{info}}
 
-{{i}}
-
 ## Game Information
 These commands will help you gather information about the world around you.
 
@@ -80,16 +78,10 @@ See [Global Rule Setting](#global-rule-setting) for version info.
 
 {{debugentity}}
 
-Numerical properties: `age`, `breath`, `container`, `effects`, `equipment`, `exhaustion`, `flyspeed`, `friction`, `growup`, `headlocation`, `health`, `hunger`, `id`, `isclimbing`, `isfalling`, `isillagercaptain`, `isinwater`, `isonground`, `issleeping`, `issneaking`, `issprinting`, `isswimming`, `isvalid`, `item`, `lavamovement`, `leash`, `location`, `nametag`, `onfire`, `projectile`, `pushthrough`, `ride`, `riding`, `rotation`, `saturation`, `scale`, `skinid`, `speed`, `tame`, `target`, `tnt`, `typeid`, `families`, `variant`, `velocity`, `viewdirection`, `wantsjockey`
-
-Visual properties: `attackbox`, `collisionbox`, `hitbox`, `eyelevel`, `viewdirectionvector`
-
 ### Distance
 Calculates the cartesian, flat cartesian, and manhattan distances between two points.
 
 {{distance}}
-
-{{d}}
 
 ### Entity Density
 
@@ -120,6 +112,7 @@ Calculates the cartesian, flat cartesian, and manhattan distances between two po
 {{biomeedges}}
 
 ### Simulation Map
+Displays a map showing the simulation status of chunks in an area. Ticking chunks are displayed in green and non-ticking chunks are displayed in red. The dimension and x/z coordinates configure the center of the map. The distance argument sets the size of the area to display (in chunks away from the center).
 
 {{simmap}}
 
@@ -144,8 +137,6 @@ Hopper Counters are a great way to count items and test farm rates. There are 16
 
 {{counter}}
 
-{{ct}}
-
 **In the InfoDisplay**  
 Hopper Counters can be viewed in the InfoDisplay in real-time. By enabling the `hopperCounterCounts` rule in the InfoDisplay, all active hopper counter channels will show up in your InfoDisplay. Additionally, you can change whether each channel is set to display how many items its receiving per hour, minute, or second instead of the normal count using the command below.
 
@@ -154,8 +145,6 @@ Hopper Counters can be viewed in the InfoDisplay in real-time. By enabling the `
 Hopper Generators are a great way to generate items and test farm rates. There are 16 channels, each named after a Minecraft wool color (red, cyan, light_blue, etc.). To get set up with a hopper generator, just place a wool block above a hopper and then place an item in the hopper. When you place down your first hopper generator, a timer which is used to calculate item rates starts. Note: A hopper generator will only be created when you place it down, not when the two blocks are connected in other ways (pistons, structure blocks, cloning, etc.). This can easily be accounted for by just breaking and replacing the wool or hopper after cloning or, as in the case with a piston, moving a hopper below the hopper connected to the wool block.
 
 {{generator}}
-
-{{gt}}
 
 ## Spawn Tracking
 
@@ -178,8 +167,6 @@ This command allows you to track the lifetime and spawning / removal reasons of 
 Warps are simple teleport locations that can be set by any player. They are global, so any player can teleport to a warp once it has been created. These commands are particularly useful in a CMP (Creative MultiPlayer) setting. Warps cannot be added, removed, or teleported to while in survival mode unless the `commandWarpSurvival` rule is enabled.
 
 {{warp}}
-
-{{w}}
 
 {{warps}}
 
