@@ -7,7 +7,6 @@
 - [Global Rule Setting](#global-rule-setting)
 - [InfoDisplay Rule Setting](#infodisplay-rule-setting)
 - [Game Information](#game-information)
-  - [Version Info](#version-info)
   - [Data](#data)
   - [Debug Entity](#debug-entity)
   - [Distance](#distance)
@@ -49,8 +48,6 @@ Some commands are prefixed with `./` and some are prefixed with `/`. The `/` com
 
 {{help}}
 
-This only includes `./` commands. To see a list of `/` commands, use the vanilla `/help` command.
-
 ## Global Rule Setting
 
 Manages which global rules are enabled. These are global rules that affect all players and can be toggled by opped players.
@@ -65,10 +62,6 @@ Manages which InfoDisplay rules are enabled for you. These are per-player rules 
 
 ## Game Information
 These commands will help you gather information about the world around you.
-
-### Version Info
-
-See [Global Rule Setting](#global-rule-setting) for version info.
 
 ### Data
 
@@ -120,8 +113,6 @@ Displays a map showing the simulation status of chunks in an area. Ticking chunk
 
 {{hss}}
 
-Fortress mode uses the mob spawning algorithm, so it may take a few minutes to identify all of them. For speed, spawns are mocked while the search is running, so no mobs will spawn while finding HSSes.
-
 ## Tick
 
 {{tick}}
@@ -138,7 +129,7 @@ Hopper Counters are a great way to count items and test farm rates. There are 16
 {{counter}}
 
 **In the InfoDisplay**  
-Hopper Counters can be viewed in the InfoDisplay in real-time. By enabling the `hopperCounterCounts` rule in the InfoDisplay, all active hopper counter channels will show up in your InfoDisplay. Additionally, you can change whether each channel is set to display how many items its receiving per hour, minute, or second instead of the normal count using the command below.
+Hopper Counters can be viewed in the InfoDisplay in real-time. By enabling the `hopperCounterCounts` rule in the InfoDisplay, all active hopper counter channels will show up in your InfoDisplay.
 
 ## Hopper Generators
 
