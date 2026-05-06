@@ -10,22 +10,25 @@
 - [carefulBreak](#carefulbreak)
 - [cauldronConcreteConversion](#cauldronconcreteconversion)
 - [chunkBorders](#chunkborders)
+- [collisionBoxes](#collisionboxes)
 - [commandCamera](#commandcamera)
 - [commandClaimProjectiles](#commandclaimprojectiles)
 - [commandJumpSurvival](#commandjumpsurvival)
 - [commandPosOthers](#commandposothers)
 - [commandWarp](#commandwarp)
 - [commandWarpSurvival](#commandwarpsurvival)
-- [creativeInstantTame](#creativeinstanttame)
 - [creativeHotbarSwitching](#creativehotbarswitching)
+- [creativeInstantTame](#creativeinstanttame)
 - [creativeNetherWaterPlacement](#creativenetherwaterplacement)
-- [creativeOneHitKill](#creativeonehitkill)
 - [creativeNoTileDrops](#creativenotiledrops)
+- [creativeOneHitKill](#creativeonehitkill)
 - [dupeTnt](#dupetnt)
 - [durabilityNotifier](#durabilitynotifier)
 - [durabilitySwap](#durabilityswap)
 - [echoShardsEnableShriekers](#echoshardsenableshriekers)
+- [enderPearlChunkLoading](#enderpearlchunkloading)
 - [entityInstantDeath](#entityinstantdeath)
+- [entitySeparation](#entityseparation)
 - [explosionChainReactionOnly](#explosionchainreactiononly)
 - [explosionNoBlockDamage](#explosionnoblockdamage)
 - [explosionOff](#explosionoff)
@@ -34,16 +37,20 @@
 - [hopperGenerators](#hoppergenerators)
 - [instaminableDeepslate](#instaminabledeepslate)
 - [instaminableEndstone](#instaminableendstone)
+- [minecartChunkLoading](#minecartchunkloading)
+- [noWelcomeMessage](#nowelcomemessage)
 - [pistonBedrockBreaking](#pistonbedrockbreaking)
 - [playerSit](#playersit)
+- [potionBoostedBreeding](#potionboostedbreeding)
 - [quickFillContainer](#quickfillcontainer)
 - [refillHand](#refillhand)
+- [renderEndGatewayExits](#renderendgatewayexits)
 - [renewableElytraDropChance](#renewableelytradropchance)
 - [renewableSponge](#renewablesponge)
+- [serverSideCollisionBoxes](#serversidecollisionboxes)
 - [spawnEggSpawnWithMinecart](#spawneggspawnwithminecart)
 - [tntFuse](#tntfuse)
 - [tntPrimeMomentum](#tntprimemomentum)
-- [universalChunkLoading](#universalchunkloading)
 
 ---
 
@@ -55,7 +62,7 @@ Removes the vanilla restriction on placing bubble column items. A soul sand or m
 - Suggested options: `false`, `true`
 
 ## allowPeekInventory
-Enables/disables all peek inventory functionalities. This rule must be enabled to enable `peekInventory` in your InfoDisplay. This rule enables the `/peek` command and the ability to interact with containers while holding a spyglass to peek inside them.
+Enables all peek inventory functionality. This rule must be enabled to use `peekInventory` in your InfoDisplay. It also enables the `/peek` command and the ability to peek inside containers by holding a spyglass.
 
 - Type: `boolean`
 - Default value: `false`
@@ -76,7 +83,7 @@ Enables/disables the automatic pickup of items that drop when you break a block.
 - Suggested options: `false`, `true`
 
 ## carefulBreak
-Enables/disables the automatic pick of items that drop when you break a block while sneaking.
+Automatically picks up items when breaking blocks and sneaking.
 
 - Type: `boolean`
 - Default value: `false`
@@ -90,21 +97,28 @@ Concrete powder items inside water cauldrons will convert to concrete after 7 se
 - Suggested options: `false`, `true`
 
 ## chunkBorders
-Enables chunk border visualization when an arrow is in the inventory slot below your offhand slot. Not available in realms version.
+Enables chunk border visualization when an arrow is in the inventory slot below your offhand slot. Not available in the realms version.
+
+- Type: `boolean`
+- Default value: `false`
+- Suggested options: `false`, `true`
+
+## collisionBoxes
+Enables entity collision box visualization when an arrow is in inventory slot 14 (the slot to the right of the top middle slot in your inventory).
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
 ## commandCamera
-Determines whether the `/cam` command can be used or not.
+Determines whether the `/cam` command can be used.
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
 ## commandClaimProjectiles
-Determines whether the `/claimprojectiles` command can be used or not.
+Determines whether the `/claimprojectiles` command can be used.
 
 - Type: `boolean`
 - Default value: `false`
@@ -118,14 +132,14 @@ Determines whether the `/jump` command can be used while in Survival mode.
 - Suggested options: `false`, `true`
 
 ## commandPosOthers
-Determines whether non-operators can use `/pos` command can be used on players other than themselves.
+Determines whether non-operators can use `/pos` on players other than themselves.
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
 ## commandWarp
-Determines whether the `./warp` command can be used or not.
+Determines whether the `./warp` and `./warps` commands can be used.
 
 - Type: `boolean`
 - Default value: `false`
@@ -138,15 +152,15 @@ Determines whether the `./warp` command can be used while in Survival mode.
 - Default value: `false`
 - Suggested options: `false`, `true`
 
-## creativeInstantTame
-Enables/disables the ability to tame animals instantly by feeding or mounting them in creative mode.
+## creativeHotbarSwitching
+Allows you to quickly switch between multiple hotbars. With an arrow in the top right of your inventory, sneak and change hotbar slots to cycle through your saved hotbars. For Creative mode use only.
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
-## creativeHotbarSwitching
-This rule allows you to quickly switch between multiple hotbars. With an arrow in the top right of your inventory, sneak and change hotbar slots to switch out your hotbar for a different one. This essentially lets you scroll through your different hotbars. For Creative mode use only.
+## creativeInstantTame
+Enables/disables the ability to tame animals instantly by feeding or mounting them in creative mode.
 
 - Type: `boolean`
 - Default value: `false`
@@ -159,39 +173,40 @@ Allows players in creative mode to place water in the Nether.
 - Default value: `false`
 - Suggested options: `false`, `true`
 
-## creativeOneHitKill
-Allows players in creative to kill entities in one hit. If the player is sneaking, all entities in a small radius will be killed. Does not kill items, xp orbs, or players.
+## creativeNoTileDrops
+Enables/disables items dropping from blocks when breaking them in creative mode. Unlike the vanilla gamerule, this also suppresses drops from containers and only applies when you break them — not when they break in the world.
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
-## creativeNoTileDrops
-Enables/disables items dropping from blocks when breaking them in creative mode. Why use this instead of the vanilla gamerule? Because it also removes items that drop from containers and only when you break them, not when they break in the world.
+## creativeOneHitKill
+Allows players in creative to kill entities in one hit. If the player is sneaking, all entities in a small radius will be killed. Does not affect items, xp orbs, or players.
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
 ## dupeTnt
-Enables/disables tnt duping. To dupe a block of tnt, it must be moved by a piston, adjacent to a note block, then ignited. 
+Enables/disables TNT duping. To dupe a block of TNT, it must be moved by a piston while adjacent to a note block, then ignited.
+
+The TNT will drop with normal priming momentum in the block below where it was ignited. Note that using this rule alongside `tntPrimeMomentum` will cause a 1-gametick slowdown before the TNT drops.
+
+![Dupe TNT Example](./exampleAssets/dupeTnt.png)
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
-The tnt will drop with the normal priming momentum (unless changed by another rule) in the block below where it was ignited. To get a sense for it, try a setup similar to the image below. Also note that using this rule alongside `tntPrimeMomentum` will cause a 1-gametick slowdown before the tnt drops.
-![Dupe TNT Example](./exampleAssets/dupeTnt.png)
-
 ## durabilityNotifier
-Enables a little sound and tooltip when your tool has three hits left before breaking. Additionally, a tooltip will show when your tool has 20 durability left.
+Enables a sound and tooltip when your tool has three hits left before breaking. An additional tooltip appears when your tool has 20 durability remaining.
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
 ## durabilitySwap
-When your tool hits 0 durability left, it will be swapped elsewhere in your inventory. The priority of swap locations goes empty slots, then items that don't take durability damage, then items that have more than 0 durability.
+When your tool hits 0 durability, it is automatically swapped out of your hand. Swap priority: empty slots first, then items that don't take durability damage, then items with durability remaining.
 
 - Type: `boolean`
 - Default value: `false`
@@ -204,22 +219,36 @@ Using an echo shard on a sculk shrieker allows it to summon wardens.
 - Default value: `false`
 - Suggested options: `false`, `true`
 
+## enderPearlChunkLoading
+Allows ender pearls to tick the chunks around them in a square radius. Set to `-1` to disable.
+
+- Type: `integer`
+- Default value: `-1`
+- Suggested options: `-1`, `2`, `3`, `4`
+
 ## entityInstantDeath
-Enables/disables the 20 gametick entity death animation and removes the entity immediately. Also causes entities not to drop xp.
+Removes the 20-gametick entity death animation, removing the entity immediately. Also causes entities not to drop XP.
+
+- Type: `boolean`
+- Default value: `false`
+- Suggested options: `false`, `true`
+
+## entitySeparation
+When stacked entities trigger a pressure plate, one entity will be pushed in the direction a neighboring dropper is facing.
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
 ## explosionChainReactionOnly
-When enabled, explosions only affect tnt blocks, resulting in chain reactions but no other block damage. Cannot be enabled at the same time as `explosionNoBlockDamage` or `explosionOff`.
+When enabled, explosions only affect TNT blocks, resulting in chain reactions but no other block damage. Cannot be enabled at the same time as `explosionNoBlockDamage` or `explosionOff`.
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
 ## explosionNoBlockDamage
-Enables/disables explosion block damage. Explosions will still damage entities but will not break blocks when this is enabled. This rule is useful for testing tnt-based contraptions in a more controlled environment. Cannot be enabled at the same time as `explosionChainReactionOnly` or `explosionOff`.
+Enables/disables explosion block damage. Explosions will still damage entities but will not break blocks. Useful for testing TNT-based contraptions in a controlled environment. Cannot be enabled at the same time as `explosionChainReactionOnly` or `explosionOff`.
 
 - Type: `boolean`
 - Default value: `false`
@@ -233,21 +262,21 @@ Enables/disables all explosions.
 - Suggested options: `false`, `true`
 
 ## flippinArrows
-Using an arrow on a block will flip, rotate, or open it. Additionally, keeping the arrow in your offhand while placing blocks will place them down in the opposite direction they would normally face.
+Using an arrow on a block will flip, rotate, or open it. Keeping the arrow in your offhand while placing blocks will place them in the opposite direction they would normally face.
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
 ## hopperCounters
-Enables/disables the counter command and the counting of items. Disabling hopperCounters will also reset them.
+Enables/disables the counter command and hopper counter functionality. Disabling this rule also resets all counters.
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
 ## hopperGenerators
-Enables/disables the generator command and the generation of items. Disabling hopperGenerators will also reset them.
+Enables/disables the generator command and hopper generator functionality. Disabling this rule also resets all generators.
 
 - Type: `boolean`
 - Default value: `false`
@@ -267,50 +296,85 @@ Makes endstone and its variants instaminable when using an efficiency 5 netherit
 - Default value: `false`
 - Suggested options: `false`, `true`
 
+## minecartChunkLoading
+Allows minecarts to tick the chunks around them in a square radius for 10 seconds after they are spawned. The minecart must remain present for the full duration. Set to `-1` to disable.
+
+- Type: `integer`
+- Default value: `-1`
+- Suggested options: `-1`, `2`, `3`, `4`
+
+## noWelcomeMessage
+Disables the §lCanopy§r§8 welcome message.
+
+- Type: `boolean`
+- Default value: `false`
+- Suggested options: `false`, `true`
+
 ## pistonBedrockBreaking
-Enables/disables the ability to break bedrock with pistons. To break bedrock, place a piston facing away from the bedrock block, and then power the piston. The piston will extend into the bedrock and, when retracted, will break the bedrock block. The piston will also drop as an item.
+Enables/disables the ability to break bedrock with pistons. To break bedrock, place a piston facing away from the bedrock block and power it. The piston will extend into the bedrock and break it when retracted. The piston also drops as an item.
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
 ## playerSit
-Allows players to sit down anywhere after 3 quick sneaks. Determines whether the `/sit` command can be used or not.
+Allows players to sit down anywhere after 3 quick sneaks. Also determines whether the `/sit` command can be used.
+
+- Type: `boolean`
+- Default value: `false`
+- Suggested options: `false`, `true`
+
+## potionBoostedBreeding
+Reintroduces the behavior that allows speed potions to affect breeding attributes in animals.
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
 ## quickFillContainer
-With an arrow in the top left of your inventory, using an item on a container will move all matching items from your inventory into the container. The item flow is reversed if the player is sneaking.
+With an arrow in the top left of your inventory (slot 9), using an item on a container moves all matching items from your inventory into the container. Hold sneak to reverse the flow.
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
 ## refillHand
-Replenishes your hand with items from your inventory when you run out. Place an arrow in slot 10 (top left, then one slot to the right) to use.
+Replenishes your hand from your inventory when you run out of the item you are holding. Place an arrow in slot 10 (the slot to the right of the top left) to activate.
+
+- Type: `boolean`
+- Default value: `false`
+- Suggested options: `false`, `true`
+
+## renderEndGatewayExits
+Renders the exit locations of end gateways after passing through them. The green outline represents the area around the exit that is checked for a valid End Stone block to move to if the exit becomes invalid. If there is no valid End Stone in the area, the exit will generate a small platform of End Stone below it to ensure it remains valid. tl;dr - if you remove all the End Stone in the box and place just one inside the box, the exit will move to that location.
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
 ## renewableElytraDropChance
-Gives phantoms a chance to drop elytra when killed by a shulker bullet.
+Gives phantoms a chance to drop elytra when killed by a shulker bullet. Set to `0` to disable.
 
 - Type: `float`
 - Default value: `0`
 - Suggested options: `0`, `0.01`, `0.2`, `1`
 
 ## renewableSponge
-When enabled, guardians hurt by lightning will transform into elder guardians.
+When enabled, guardians struck by lightning will transform into elder guardians.
+
+- Type: `boolean`
+- Default value: `false`
+- Suggested options: `false`, `true`
+
+## serverSideCollisionBoxes
+Renders entity collision boxes based on their server-side position rather than their client-side position. Useful for debugging desyncs.
 
 - Type: `boolean`
 - Default value: `false`
 - Suggested options: `false`, `true`
 
 ## spawnEggSpawnWithMinecart
-When using a spawn egg on a rail, the spawned entity will be placed in a minecart on the rail.
+When using a spawn egg on a rail, the spawned entity will be placed inside a minecart on that rail.
 
 - Type: `boolean`
 - Default value: `false`
@@ -324,15 +388,8 @@ Sets the TNT fuse time (in ticks) for all TNT.
 - Suggested options: `1`, `10`, `80`, `200`, `72000`
 
 ## tntPrimeMomentum
-When enabled, this rule will give all TNT the given priming momentum in a random direction. Good for testing TNT-based contraptions in a more controlled environment.
+When enabled, gives all TNT a fixed priming momentum in a random direction. Set to `-1` to disable. Useful for testing TNT-based contraptions in a controlled environment.
 
 - Type: `float`
 - Default value: `-1`
 - Suggested options: `-1`, `0`, `0.0196`
-
-## universalChunkLoading
-Enables/disables minecarts simulating a 5x5 chunk area around them for ten seconds after they are spawned. If the minecart is removed before the ten seconds are up, the simulation area will be removed with it.
-
-- Type: `boolean`
-- Default value: `false`
-- Suggested options: `false`, `true`
