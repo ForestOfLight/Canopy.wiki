@@ -185,17 +185,17 @@ Clears all HSS visualizations.
 
 ## Tick
 
-**Usage: `./tick <mspt>`**  
-Slows down the server tick speed to the specified mspt. Requires OP.
+**Usage: `/tick mspt [value: value]`**  
+Slows the tick loop to the given milliseconds-per-tick value. Must be 50 or greater.
 
-**Usage: `./tick step [steps]`**  
-Allows the server to run at normal speed for the specified amount of steps. Requires OP.
+**Usage: `/tick step [value: value]`**  
+Advances N ticks while the tick loop is slowed. Defaults to 1 step if omitted.
 
-**Usage: `./tick reset`**  
-Resets the server tick speed to normal. Requires OP.
+**Usage: `/tick reset`**  
+Restores tick speed to normal (50 MSPT).
 
-**Usage: `./tick sleep [milliseconds]`**  
-Pauses the server for the specified amount of milliseconds. Requires OP.
+**Usage: `/tick sleep [value: value]`**  
+Busy-waits for the given number of milliseconds, blocking the tick thread.
 
 > [!NOTE]
 > This command cannot make the game run faster. It can only slow it down.

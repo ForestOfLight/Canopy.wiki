@@ -18,7 +18,9 @@
 - [liquidStates](#liquidstates)
 - [liquidTarget](#liquidtarget)
 - [moonPhase](#moonphase)
+- [noFog](#nofog)
 - [peekInventory](#peekinventory)
+- [ping](#ping)
 - [renderSignalStrength](#rendersignalstrength)
 - [sessionTime](#sessiontime)
 - [signalStrength](#signalstrength)
@@ -140,8 +142,22 @@ Shows the current phase of the moon.
 - Default value: `false`
 - Suggested options: `false`, `true`
 
+## noFog
+Disables the fog effect for the player. Water and lava are unaffected.
+
+- Type: `boolean`
+- Default value: `false`
+- Suggested options: `false`, `true`
+
 ## peekInventory
 Shows the inventory of the block or entity you are targeting in your InfoDisplay. Requires the `allowPeekInventory` global rule to be enabled.
+
+- Type: `boolean`
+- Default value: `false`
+- Suggested options: `false`, `true`
+
+## ping
+Shows your current network latency to the server.
 
 - Type: `boolean`
 - Default value: `false`
