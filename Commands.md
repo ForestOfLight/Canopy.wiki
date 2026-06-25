@@ -158,9 +158,41 @@ This command allows you to track the lifetime and spawning / removal reasons of 
 
 {{lifetimequeryitem}}
 
+## Simulated Players
+
+Simulated players are an extension of real players. They can be used to replace real players in many scenarios. They are often used to afk farms, load areas, and more. The set of commands below allows you to precisely control simulated players in your word.
+
+{{playerjoin}}
+
+{{playerleave}}
+
+{{playerrejoin}}
+
+{{playertp}}
+
+{{playerlook}}
+
+{{playermove}}
+
+{{playeraction}}
+
+{{playerselect}}
+
+{{playersprint}}
+
+{{playersneak}}
+
+{{playerstop}}
+
+{{playerswapheld}}
+
+{{playerinventory}}
+
+{{playerprefix}}
+
 ## Warps
 
-Warps are simple teleport locations that can be set by any player. They are global, so any player can teleport to a warp once it has been created. These commands are particularly useful in a CMP (Creative MultiPlayer) setting. Warps cannot be added, removed, or teleported to while in survival mode unless the `commandWarpSurvival` rule is enabled.
+Warps are simple teleport locations that can be set by any player. They are global, so any player can teleport to a warp once it has been created. These commands are particularly useful in a CMP (Creative Multi-Player) setting. Warps cannot be added, removed, or teleported to while in survival mode unless the `commandWarpSurvival` rule is enabled.
 
 {{warp}}
 
