@@ -20,6 +20,7 @@
   - [Simulation Map](#simulation-map)
   - [Hardcoded Spawn Spots](#hardcoded-spawn-spots)
 - [Tick](#tick)
+- [Simulated Player Control](#simulated-player-control)
 - [Hopper Counters](#hopper-counters)
 - [Hopper Generators](#hopper-generators)
 - [Spawn Tracking](#spawn-tracking)
@@ -127,6 +128,38 @@ Displays a map showing the simulation status of chunks in an area. Ticking chunk
 > 
 > If you exceed 10,000 mspt, Minecraft will close the world. You can disable this limit on BDS by setting `script-watchdog-enable-shutdown=false` & `script-watchdog-hang-exception=false` in your server.properties file (though it can be unsafe to do so).
 
+## Simulated Player Control
+
+Simulated players are an extension of real players. They can be used to replace real players in many scenarios. They are often used to afk farms, load areas, and more. The set of commands below allow you to precisely control simulated players in your world.
+
+{{playerjoin}}
+
+{{playerleave}}
+
+{{playerrejoin}}
+
+{{playertp}}
+
+{{playerlook}}
+
+{{playermove}}
+
+{{playeraction}}
+
+{{playerselect}}
+
+{{playersprint}}
+
+{{playersneak}}
+
+{{playerstop}}
+
+{{playerswapheld}}
+
+{{playerinventory}}
+
+{{playerprefix}}
+
 ## Hopper Counters
 
 Hopper Counters are a great way to count items and test farm rates. There are 16 channels, each named after a Minecraft wool color (red, cyan, light_blue, etc.). To get set up with a hopper counter, just place a hopper that faces into a wool block. When you place down your first hopper counter, a timer which is used to calculate item rates starts. Note: A hopper counter will only be created when you place it down, not when the two blocks are connected in other ways (pistons, structure blocks, cloning, etc.). This can easily be accounted for by just breaking and replacing the wool or hopper after cloning or, as in the case with a piston, moving a hopper above the hopper connected to the wool block.
@@ -157,38 +190,6 @@ This command allows you to track the lifetime and spawning / removal reasons of 
 {{lifetimequery}}
 
 {{lifetimequeryitem}}
-
-## Simulated Players
-
-Simulated players are an extension of real players. They can be used to replace real players in many scenarios. They are often used to afk farms, load areas, and more. The set of commands below allows you to precisely control simulated players in your word.
-
-{{playerjoin}}
-
-{{playerleave}}
-
-{{playerrejoin}}
-
-{{playertp}}
-
-{{playerlook}}
-
-{{playermove}}
-
-{{playeraction}}
-
-{{playerselect}}
-
-{{playersprint}}
-
-{{playersneak}}
-
-{{playerstop}}
-
-{{playerswapheld}}
-
-{{playerinventory}}
-
-{{playerprefix}}
 
 ## Warps
 
