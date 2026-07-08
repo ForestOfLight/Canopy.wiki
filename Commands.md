@@ -9,6 +9,7 @@
 - [Game Information](#game-information)
   - [Data](#data)
   - [Debug Entity](#debug-entity)
+  - [Analyze Area](#analyze-area)
   - [Distance](#distance)
   - [Entity Density](#entity-density)
   - [Health](#health)
@@ -76,6 +77,10 @@ These commands will help you gather information about the world around you.
 ### Debug Entity
 
 {{debugentity}}
+
+### Analyze Area
+
+{{analyzearea}}
 
 ### Distance
 Calculates the cartesian, flat cartesian, and manhattan distances between two points.
