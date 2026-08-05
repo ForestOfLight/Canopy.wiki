@@ -62,50 +62,62 @@ This only includes `./` commands. To see a list of `/` commands, use the vanilla
 
 Manages which global rules are enabled. These are global rules that affect all players and can be toggled by opped players.
 
-**Usage: `./canopy menu`**  
-Displays a menu with toggles for every rule. Flip the switches for the ones you want a hit the submit button at the bottom to save your changes. Requires OP.
+Enable, disable, or set the value of a rule, open the rules menu, or display the Canopy version.
 
-**Usage: `./canopy <rule> [true/false/integer/float]`**  
-Modifies the value of a single rule. Requires OP.
+**Usage: `/canopy <rule: CanopyRule> [value: String]`**  
+Enable, disable, or set a rule's value. Omit the value to query the current setting. Numeric values must be wrapped in quotes (e.g. `"16"`), as the vanilla command parser will not accept an unquoted number for this argument.
 
-**Usage: `./canopy <[rule1,rule2,...]> [true/false/integer/float]`**  
-Modifies the value of multiple rules. Requires OP.
+**Usage: `/canopy menu`**  
+Opens a form with a toggle or field for every rule.
 
-**Usage: `./canopy version`**  
-Displays the current version of Canopy and all loaded extensions. Requires OP.
+**Usage: `/canopy version`**  
+Displays the Canopy version and all loaded extensions.
 
 ## InfoDisplay Rule Setting
 
 Manages which InfoDisplay rules are enabled for you. These are per-player rules and do not affect other players.
 
-**Usage: `./info menu`**  
-Displays a menu with toggles for every InfoDisplay rule. Flip the switches for the ones you want a hit the submit button at the bottom to save your changes.
+Toggle InfoDisplay rules for yourself, or open the InfoDisplay menu.
 
-**Usage: `./info <rule> [true/false]`**  
-Toggle a single InfoDisplay rule.
+**Usage: `/info <rule: InfoDisplayRule> [value: Boolean]`**  
+Enable or disable an InfoDisplay rule for yourself. Omit the value to query the current setting.
 
-**Usage: `./info <[rule1,rule2,...]> [true/false]`**  
-Toggle multiple InfoDisplay rules.
-
-**Usage: `./info all [true/false]`**  
-Toggle all InfoDisplay rules.
+**Usage: `/info menu`**  
+Opens a form with a toggle for every InfoDisplay rule.
 
 ## Game Information
 These commands will help you gather information about the world around you.
 
 ### Data
 
-**Usage: `/data [entity: entity]`**  
+**Usage: `/data [entity: EntitySelector]`**  
 Displays information about blocks or entities. If the entity argument is specified, it will display information about that entity. Otherwise, information about the block or entity you are looking at will be displayed. This includes the its name, location, dimension, properties, states, components, component data, tags, and other info.
 
 ### Debug Entity
 
-**Usage: `/debugentity <entity: entity> <debugAction: canopy:debugAction> <debugableProperty: canopy:debugableProperty>`**  
-Overlays debug information on selected entities. Not available in realms version.
+**Usage: `/debugentity <entities: EntitySelector> <debugAction: add/remove> <debugableProperty: age/breath/container/effects/equipment/exhaustion/flyspeed/friction/growup/headlocation/health/horse/hunger/id/isclimbing/isfalling/isillagercaptain/isinwater/isonground/issleeping/issneaking/issprinting/isswimming/isvalid/item/lavamovement/leash/location/movement/nametag/onfire/projectile/pushthrough/ride/riding/rotation/saturation/scale/skinid/speed/tame/target/tnt/typeid/underwatermovement/families/variant/velocity/viewdirection/wantsjockey/attackbox/collisionbox/hitbox/eyelevel/viewdirectionvector>`**  
+Overlays debug information on selected entities.
 
 ### Analyze Area
 
-{{analyzearea}}
+Analyze a region of blocks with a JavaScript expression (parsed by jsep). The expression is evaluated for each block in the region, and if it returns a truthy value, the block is considered a match. The expression has access all properties and methods that can be accessed in restricted-execution mode from a [block](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/block?view=minecraft-bedrock-experimental) object. The `block` source keyword can be included or not.
+
+Example expressions:
+- Stone block: `typeId == 'minecraft:stone'`
+- Immovable block: `getComponent('minecraft:movable').movementType == 'Immovable'`
+- Liquid source block: `permutation.getState('liquid_depth') == 0`
+
+**Usage: `/analyzearea `**  
+Open the area analyses menu.
+
+**Usage: `/analyzearea <from: Location> <to: Location>`**  
+Open the saved analysis for those coordinates, or a prefilled create form.
+
+**Usage: `/analyzearea <from: Location> <to: Location> remove`**  
+Remove the saved analysis for those coordinates.
+
+**Usage: `/analyzearea <from: Location> <to: Location> <expression: String>`**  
+Create and run an analysis.
 
 ### Distance
 Calculates the cartesian, flat cartesian, and manhattan distances between two points.
@@ -124,8 +136,8 @@ Calculates the distance in blocks between the saved location and the specified c
 
 ### Entity Density
 
-**Usage: `/entitydensity <gridSize: gridSize> [dimension: canopy:dimension]`**  
-Displays the entity count for each dimension and identifies dense areas of entities in the specified dimension. The dimension argument can be omitted to use your current dimension. Valid dimension names include `overworld`, `nether`, `end`, `the_end`, `o`, `n`, and, `e`. Recommended grid sizes: 100-512 or more.
+**Usage: `/entitydensity <gridSize: Integer> [dimension: o/overworld/n/nether/e/end/the_end]`**  
+Displays the entity count for each dimension and identifies dense areas of entities in the specified dimension. The dimension argument can be omitted to use your current dimension. Recommended grid sizes: 100-512 or more.
 
 ### Health
 
@@ -134,27 +146,29 @@ Profiles the server's tick speed for five seconds, displaying the average ticks 
 
 ### Log
 
-**Usage: `/log <logtype: canopy:logtype> [precision: precision]`**  
+**Usage: `/log <logtype: projectiles/falling_blocks/tnt> [precision: Integer]`**  
 Logs the location of the specified entity type in chat. The precision argument is optional and sets the number of decimal places to truncate the entity location at. There is a maximum of 15 and the default is 3.
 
 ### Peek
 
-**Usage: `/peek [itemQuery: itemQuery]`**  
+**Usage: `/peek [itemQuery: String]`**  
 Show the inventory of the block or entity you're looking at up to 64 chunks away. Using the "search term" argument will highlight any items that include your search term in your InfoDisplay.
 
 ### Position
 
-**Usage: `/pos [player: player]`**  
+**Usage: `/pos [player: PlayerSelector]`**  
 Displays your current position, or the position of another player. Shows dimension and relative nether/overworld position as well.
 
 ### Track Events
 
-**Usage: `/trackevent <eventName: canopy:eventName> [eventType: canopy:eventType]`**  
+**Usage: `/trackevent <eventName: chatSend/playerPlaceBlock/playerBreakBlock/entityRemove/playerLeave/explosion/playerInteractWithBlock/playerInteractWithEntity/worldLoad/entitySpawn/entityDie/entityHitEntity/entityHurt/entityLoad/entityTamed/effectAdd/playerInventoryItemChange/pistonActivate/playerDimensionChange/playerGameModeChange/playerJoin/pressurePlatePush/projectileHitEntity/gameRuleChange> [eventType: beforeEvent/afterEvent]`**  
 Toggles tracking for the specified event. Each time the event occurs, the tracker will increment. You can view the trackers' count in realtime in the InfoDisplay by enabling the `eventTrackers` InfoDisplay rule. If you need to find the names of some events, use these links: [beforeEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldbeforeevents?view=minecraft-bedrock-experimental), [afterEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldafterevents?view=minecraft-bedrock-experimental). If the last argument is not specified, afterEvent is assumed.
 
 ### Biome Edges
 
-**Usage: `/biomeedges add [from: from] [to: to]`**  
+Finds and displays biome edges in a region.
+
+**Usage: `/biomeedges add [from: Location] [to: Location]`**  
 Creates a visual representation of biome edges in the specified region.
 
 **Usage: `/biomeedges removelast`**  
@@ -180,6 +194,8 @@ Sets the location for the simulation map in your InfoDisplay to follow your curr
 
 ### Hardcoded Spawn Spots
 
+Finds and displays hardcoded spawn spots in the world.
+
 **Usage: `/hss calculate`**  
 Finds hardcoded spawn spots (HSSes) near your current position. Stand inside a structure and run this command. Does not work on fortresses.
 
@@ -191,16 +207,18 @@ Clears all HSS visualizations.
 
 ## Tick
 
-**Usage: `/tick mspt [value: value]`**  
+Controls the server tick speed.
+
+**Usage: `/tick mspt [value: Integer]`**  
 Slows the tick loop to the given milliseconds-per-tick value. Must be 50 or greater.
 
-**Usage: `/tick step [value: value]`**  
+**Usage: `/tick step [value: Integer]`**  
 Advances N ticks while the tick loop is slowed. Defaults to 1 step if omitted.
 
 **Usage: `/tick reset`**  
 Restores tick speed to normal (50 MSPT).
 
-**Usage: `/tick sleep [value: value]`**  
+**Usage: `/tick sleep [value: Integer]`**  
 Busy-waits for the given number of milliseconds, blocking the tick thread.
 
 > [!NOTE]
@@ -212,33 +230,81 @@ Busy-waits for the given number of milliseconds, blocking the tick thread.
 
 Simulated players are an extension of real players. They can be used to replace real players in many scenarios. They are often used to afk farms, load areas, and more. The set of commands below allow you to precisely control simulated players in your world.
 
-{{playerjoin}}
+**Usage: `/playerjoin <playername: String>`**  
+Make a new simplayer join at your location.
 
-{{playerleave}}
+**Usage: `/playerleave <playername: String>`**  
+Make a simplayer leave the game.
 
-{{playerrejoin}}
+**Usage: `/playerrejoin <playername: String>`**  
+Make a simplayer rejoin at its last location.
 
-{{playertp}}
+**Usage: `/playertp <playername: String>`**  
+Make a simplayer teleport to you.
 
-{{playerlook}}
+**Usage: `/playerlook <playername: String> [simplayerLookOption: up/down/north/south/east/west/block/entity/me/at/rotation/stop] [x: Float] [y: Float] [z: Float]`**  
+Make the simulated player with the given name look at the specified target.
 
-{{playermove}}
+Look Options:  
+- `up`, `down`, `north`, `south`, `east`, `west` will make the simulated player look in different cardinal directions.
+- `block` and `entity` will make the simulated player look at the block or entity you are looking at.
+- `me` will make the simulated player look at you.
+- `at <x y z>` will make the simulated player look at the specified coordinates. This does not support relative coordinates.
+- `rotation <x y>` will make the simulated player look in the specified rotation.
+- `stop` will make the simulated player stop looking at anything.
 
-{{playeraction}}
+**Usage: `/playermove <playername: String> [simplayerMoveOption: forward/backward/left/right/block/entity/me/to/stop] [location: Location]`**  
+Make the simulated player with the given name move in the specified direction or (navigate) to the specified location. This command uses Minecraft's normal pathfinding system, so the simulated player won't be able to navigate very far very far at once.
 
-{{playerselect}}
+Move Options:  
+- `forward`, `backward`, `left`, `right` will make the simulated player move continuously relative to the direction they are facing.
+- `block` and `entity` will make the simulated player move towards the block or entity you are looking at.
+- `me` will make the simulated player move towards you.
+- `to <location: x y z>` will make the simulated player move towards the specified coordinates.
+- `stop` will make the simulated player stop moving.
 
-{{playersprint}}
+**Usage: `/playeraction <playername: String> <simplayerAction: attack/interact/use/build/break/drop/dropstack/dropall/jump/stop> [simplayerTimingOption: once/continuous/interval/after/stop] [ticks: Integer]`**  
+Make the simulated player with the given name perform the specified action.
 
-{{playersneak}}
+Actions:  
+- `attack` will make the simulated player attack the block or entity they are looking at.
+- `interact` will make the simulated player interact with the block or entity they are looking at.
+- `use` will make the simulated player use the item they are holding.
+- `build` will make the simulated player place a block from their inventory at the location they are looking at.
+- `break` will make the simulated player break the block they are looking at.
+- `drop` will make the simulated player drop one item from their hand.
+- `dropstack` will make the simulated player drop the entire stack of items from their hand.
+- `dropall` will make the simulated player drop their entire inventory.
+- `jump` will make the simulated player jump.
 
-{{playerstop}}
+Timing Options:  
+If no timing option is specified, the simulated player will perform the action once.
+- `once` will make the simulated player perform the action once.
+- `after` will make the simulated player perform the action after a delay specified by the last argument.
+- `continuous` will make the simulated player perform the action continuously.
+- `interval` will make the simulated player perform the action at regular intervals specified by the last argument.
+- `stop` will make the simulated player stop performing the action.
 
-{{playerswapheld}}
+**Usage: `/playerselect <playername: String> <slotNumber: Integer>`**  
+Make a simplayer select a hotbar slot.
 
-{{playerinventory}}
+**Usage: `/playersprint <playername: String> <shouldSprint: Boolean>`**  
+Make a simplayer start or stop sprinting.
 
-{{playerprefix}}
+**Usage: `/playersneak <playername: String> <shouldSneak: Boolean>`**  
+Make a simplayer start or stop sneaking.
+
+**Usage: `/playerstop <playername: String>`**  
+Make a simplayer stop doing all actions.
+
+**Usage: `/playerswapheld <playername: String>`**  
+Swap the held item of a simplayer with your held item.
+
+**Usage: `/playerinventory <playername: String>`**  
+Print the inventory of a simplayer.
+
+**Usage: `/playerprefix <prefix: String>`**  
+Set a prefix for simplayer nametags. Use '-none' to clear.
 
 ## Hopper Counters
 
@@ -313,13 +379,13 @@ Allows the spawning algorithm to continue running while no mobs spawn. Useful fo
 
 This command allows you to track the lifetime and spawning / removal reasons of entities and items in your world. It is particularly useful for debugging and optimizing mob farms.
 
-**Usage: `/lifetimetracking [lifetimeTrackingActions: canopy:lifetimeTrackingActions]`**  
+**Usage: `/lifetimetracking [lifetimeTrackingActions: start/stop/restart]`**  
 Start and stop tracking entity lifetime and spawn/removal reasons.
 
-**Usage: `/lifetimequery [entityType: entityType] [lifetimeQueryActions: canopy:lifetimeQueryActions] [useRealTime: useRealTime]`**  
+**Usage: `/lifetimequery [entityType: EntityType] [lifetimeQueryActions: lifetime/spawning/removal/realtime] [useRealTime: Boolean]`**  
 Queries lifetime tracking data for the specified entity type. You can choose to see lifetime, spawning, removal statistics, or a summary of all three. Adding the `useRealtime` argument will calculate rates based on real-world time instead of tick-based time.
 
-**Usage: `/lifetimequeryitem [itemType: itemType] [lifetimeQueryActions: canopy:lifetimeQueryActions] [useRealTime: useRealTime]`**  
+**Usage: `/lifetimequeryitem <itemType: ItemType> [lifetimeQueryActions: lifetime/spawning/removal/realtime] [useRealTime: Boolean]`**  
 Queries lifetime tracking data for the specified item entity type. You can choose to see lifetime, spawning, removal statistics, or a summary of all three. Adding the `useRealtime` argument will calculate rates based on real-world time instead of tick-based time.
 
 ## Warps
@@ -339,12 +405,14 @@ List all available warps.
 
 ### Butcher
 
-**Usage: `/butcher [entity: entity]`**  
+**Usage: `/butcher [entity: EntitySelector]`**  
 Instantly removes entities without dropping their items. If the entity argument is unspecified, the entity you are looking at is assumed.
 
 ### Camera
 
 Allows you to switch to a survival-friendly spectator mode, or set up a tripod to view your work on-demand.
+
+Place a camera, toggle viewing your placed camera, or toggle a survival-friendly spectator mode.
 
 **Usage: `/cam place`**  
 Places down a camera for you to view later on.
@@ -355,22 +423,22 @@ Toggles viewing your placed camera. Your player will still be able to move aroun
 **Usage: `/cam spectate`**  
 Toggles a survival-friendly freecam. It switches you to spectator mode with night vision and conduit power. When you are finished, just run the command again to return to your original position. Alias: **`/cs`**
 
-**Usage: `/cs`**  
-Alias for `/cam spectate`.
+**Usage: `/cs [player: PlayerSelector]`**  
+Alias for `/cam spectate`. Use the player argument to spectate another player (requires OP).
 
 ### Claim Projectiles
 
-**Usage: `/claimprojectiles [radius: radius] [player: player]`**  
+**Usage: `/claimprojectiles [radius: Integer] [player: PlayerSelector]`**  
 Makes you (or another specified player) the owner of all projectile within a certain block radius. If no radius is specified, the default is 25 blocks.
 
 ### Cleanup
 
-**Usage: `/cleanup [radius: radius]`**  
+**Usage: `/cleanup [radius: Integer]`**  
 Removes all items and xp orbs within 50 blocks, or at a specified distance. Alias: **`/k`**
 
 ### Dimensional Teleport
 
-**Usage: `/dtp <dimension: canopy:dimension> [destination: destination] [victim: victim]`**  
+**Usage: `/dtp <dimension: o/overworld/n/nether/e/end/the_end> [destination: Location] [victim: EntitySelector]`**  
 Teleports entities to the specified dimension. If you include coordinates, the victim will be teleported to those coordinates in the specified dimension, otherwise coordinates will keep your current coordinates in the new dimension. Coordinates are converted like a nether portal when changing between the nether and the overworld. When the victim argument is empty, the command sender is assumed.
 
 ### Gamemode
@@ -394,7 +462,7 @@ Teleports you to the block you are currently looking at with a maximum range of 
 
 ### Loop
 
-**Usage: `/loop <times: times> <command: command>`**  
+**Usage: `/loop <times: Integer> <command: String>`**  
 Runs the specified command a certain number of times in a single tick. Note that the looped command must be encased in quotes.
 
 ### Re-Test
@@ -409,5 +477,12 @@ Makes your player sit down.
 
 ### Velocity
 
-**Usage: `/velocity <victim: victim> <velocityAction: canopy:velocityAction> [x: x] [y: y] [z: z]`**  
+**Usage: `/velocity <victim: EntitySelector> <velocityAction: query/add/set> [x: Float] [y: Float] [z: Float]`**  
 Affect the velocity of entities.
+
+
+## Unlisted Commands
+
+### playerglide
+**Usage: `/playerglide <playername: String> <shouldGlide: Boolean>`**  
+Make a simplayer start or stop gliding with an Elytra.

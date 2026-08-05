@@ -48,6 +48,8 @@
 - [renewableElytraDropChance](#renewableelytradropchance)
 - [renewableSponge](#renewablesponge)
 - [serverSideCollisionBoxes](#serversidecollisionboxes)
+- [simplayerRejoining](#simplayerrejoining)
+- [simplayerSaving](#simplayersaving)
 - [spawnEggSpawnWithMinecart](#spawneggspawnwithminecart)
 - [tntFuse](#tntfuse)
 - [tntPrimeMomentum](#tntprimemomentum)
@@ -174,7 +176,7 @@ Allows players in creative mode to place water in the Nether.
 - Suggested options: `false`, `true`
 
 ## creativeNoTileDrops
-Enables/disables items dropping from blocks when breaking them in creative mode. Unlike the vanilla gamerule, this also suppresses drops from containers and only applies when you break them — not when they break in the world.
+Removes items dropping from blocks and entities when removing them in creative mode. Unlike the vanilla gamerule, this also suppresses drops from containers and only applies when *you* break them - not when they break in the world.
 
 - Type: `boolean`
 - Default value: `false`
@@ -371,6 +373,20 @@ Renders entity collision boxes based on their server-side position rather than t
 
 - Type: `boolean`
 - Default value: `false`
+- Suggested options: `false`, `true`
+
+## simplayerRejoining
+Makes online simplayers rejoin when the world reloads.
+
+- Type: `boolean`
+- Default value: `false`
+- Suggested options: `false`, `true`
+
+## simplayerSaving
+Enables saving playerdata for simplayers. Weakens performance but allows simplayers to keep their inventory and location when they leave and rejoin.
+
+- Type: `boolean`
+- Default value: `true`
 - Suggested options: `false`, `true`
 
 ## spawnEggSpawnWithMinecart

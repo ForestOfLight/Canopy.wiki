@@ -4,6 +4,7 @@
 
 **Table of Contents:**
 - [biome](#biome)
+- [blockBreakSpeed](#blockbreakspeed)
 - [blockStates](#blockstates)
 - [cardinalFacing](#cardinalfacing)
 - [chunkCoords](#chunkcoords)
@@ -14,6 +15,7 @@
 - [facing](#facing)
 - [heldItemDurability](#helditemdurability)
 - [hopperCounterCounts](#hoppercountercounts)
+- [horse](#horse)
 - [light](#light)
 - [liquidStates](#liquidstates)
 - [liquidTarget](#liquidtarget)
@@ -21,6 +23,7 @@
 - [noFog](#nofog)
 - [peekInventory](#peekinventory)
 - [ping](#ping)
+- [renderLightLevel](#renderlightlevel)
 - [renderSignalStrength](#rendersignalstrength)
 - [sessionTime](#sessiontime)
 - [signalStrength](#signalstrength)
@@ -39,6 +42,13 @@
 
 ## biome
 Shows the biome at your current location.
+
+- Type: `boolean`
+- Default value: `false`
+- Suggested options: `false`, `true`
+
+## blockBreakSpeed
+Shows your average blocks broken per second over the last 100 ticks (5 seconds).
 
 - Type: `boolean`
 - Default value: `false`
@@ -114,6 +124,13 @@ Shows all active hopper counter channels in real-time, displayed in their respec
 - Default value: `false`
 - Suggested options: `false`, `true`
 
+## horse
+Shows the speed and max health of the horse you are riding.
+
+- Type: `boolean`
+- Default value: `false`
+- Suggested options: `false`, `true`
+
 ## light
 Shows the light level at your feet, including the sky light contribution.
 
@@ -158,6 +175,13 @@ Shows the inventory of the block or entity you are targeting in your InfoDisplay
 
 ## ping
 Shows your current network latency to the server.
+
+- Type: `boolean`
+- Default value: `false`
+- Suggested options: `false`, `true`
+
+## renderLightLevel
+Renders the light level of nearby blocks in the world. Only renders for blocks within 4 blocks from the player to avoid excessive rendering. Warning: This rule can be very laggy.
 
 - Type: `boolean`
 - Default value: `false`
