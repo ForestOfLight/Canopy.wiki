@@ -152,7 +152,7 @@ Logs the location of the specified entity type in chat. The precision argument i
 ### Peek
 
 **Usage: `/peek [itemQuery: String]`**  
-Show the inventory of the block or entity you're looking at up to 64 chunks away. Using the "search term" argument will highlight any items that include your search term in your InfoDisplay.
+Arms a peek for your next interaction. Interact with a block or entity that has a container up to 96 blocks away to open a mirrored container. Only your next interaction is armed, and after 10 seconds, interactions will be disarmed. Using the "search term" argument will highlight any items that include your search term in your InfoDisplay.
 
 ### Position
 
@@ -161,7 +161,7 @@ Displays your current position, or the position of another player. Shows dimensi
 
 ### Track Events
 
-**Usage: `/trackevent <eventName: chatSend/playerPlaceBlock/playerBreakBlock/entityRemove/playerLeave/explosion/playerInteractWithBlock/playerInteractWithEntity/worldLoad/entitySpawn/entityDie/entityHitEntity/entityHurt/entityLoad/entityTamed/effectAdd/playerInventoryItemChange/pistonActivate/playerDimensionChange/playerGameModeChange/playerJoin/pressurePlatePush/projectileHitEntity/gameRuleChange> [eventType: beforeEvent/afterEvent]`**  
+**Usage: `/trackevent <eventName: chatSend/playerPlaceBlock/playerBreakBlock/entityRemove/playerLeave/explosion/playerInteractWithBlock/playerInteractWithEntity/worldLoad/entitySpawn/entityContainerOpened/entityContainerClosed/entityDie/entityHitEntity/entityHurt/entityLoad/entityTamed/effectAdd/playerInventoryItemChange/pistonActivate/playerDimensionChange/playerGameModeChange/playerJoin/pressurePlatePush/projectileHitEntity/gameRuleChange> [eventType: beforeEvent/afterEvent]`**  
 Toggles tracking for the specified event. Each time the event occurs, the tracker will increment. You can view the trackers' count in realtime in the InfoDisplay by enabling the `eventTrackers` InfoDisplay rule. If you need to find the names of some events, use these links: [beforeEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldbeforeevents?view=minecraft-bedrock-experimental), [afterEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldafterevents?view=minecraft-bedrock-experimental). If the last argument is not specified, afterEvent is assumed.
 
 ### Biome Edges
@@ -263,7 +263,7 @@ Move Options:
 - `to <location: x y z>` will make the simulated player move towards the specified coordinates.
 - `stop` will make the simulated player stop moving.
 
-**Usage: `/playeraction <playername: String> <simplayerAction: attack/interact/use/build/break/drop/dropstack/dropall/jump/stop> [simplayerTimingOption: once/continuous/interval/after/stop] [ticks: Integer]`**  
+**Usage: `/playeraction <playername: String> <simplayerAction: attack/interact/use/build/break/drop/dropstack/dropall/jump> [simplayerTimingOption: once/continuous/interval/after/stop] [ticks: Integer]`**  
 Make the simulated player with the given name perform the specified action.
 
 Actions:  

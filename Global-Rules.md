@@ -64,7 +64,7 @@ Removes the vanilla restriction on placing bubble column items. A soul sand or m
 - Suggested options: `false`, `true`
 
 ## allowPeekInventory
-Enables all peek inventory functionality. This rule must be enabled to use `peekInventory` in your InfoDisplay. It also enables the `/peek` command and the ability to peek inside containers by holding a spyglass.
+Enables all peek inventory functionality. Also allows opening a mirrored container by interacting with a spyglass while in creative mode.
 
 - Type: `boolean`
 - Default value: `false`
