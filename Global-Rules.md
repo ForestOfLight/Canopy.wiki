@@ -32,6 +32,7 @@
 - [explosionChainReactionOnly](#explosionchainreactiononly)
 - [explosionNoBlockDamage](#explosionnoblockdamage)
 - [explosionOff](#explosionoff)
+- [fastMineGlass](#fastmineglass)
 - [flippinArrows](#flippinarrows)
 - [hopperCounters](#hoppercounters)
 - [hopperGenerators](#hoppergenerators)
@@ -78,7 +79,7 @@ Enables/disables armor stands dropping their items and respawning when broken by
 - Suggested options: `false`, `true`
 
 ## autoItemPickup
-Enables/disables the automatic pickup of items that drop when you break a block.
+Enables the automatic pickup of items that drop when you break a block.
 
 - Type: `boolean`
 - Default value: `false`
@@ -258,6 +259,13 @@ Enables/disables explosion block damage. Explosions will still damage entities b
 
 ## explosionOff
 Enables/disables all explosions.
+
+- Type: `boolean`
+- Default value: `false`
+- Suggested options: `false`, `true`
+
+## fastMineGlass
+Makes glass and its variants break quickly when using an efficiency 5 netherite pickaxe.
 
 - Type: `boolean`
 - Default value: `false`

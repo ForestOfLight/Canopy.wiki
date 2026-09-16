@@ -161,7 +161,7 @@ Displays your current position, or the position of another player. Shows dimensi
 
 ### Track Events
 
-**Usage: `/trackevent <eventName: chatSend/playerPlaceBlock/playerBreakBlock/entityRemove/playerLeave/explosion/playerInteractWithBlock/playerInteractWithEntity/worldLoad/entitySpawn/entityContainerOpened/entityContainerClosed/entityDie/entityHitEntity/entityHurt/entityLoad/entityTamed/effectAdd/playerInventoryItemChange/pistonActivate/playerDimensionChange/playerGameModeChange/playerJoin/pressurePlatePush/projectileHitEntity/gameRuleChange> [eventType: beforeEvent/afterEvent]`**  
+**Usage: `/trackevent <eventName: chatSend/playerPlaceBlock/playerBreakBlock/entityRemove/playerLeave/explosion/playerInteractWithBlock/playerInteractWithEntity/worldLoad/entitySpawn/entityContainerOpened/entityContainerClosed/entityDie/entityHitEntity/entityHurt/entityLoad/entityTamed/effectAdd/playerInventoryItemChange/pistonActivate/playerStartBreakingBlock/playerDimensionChange/playerGameModeChange/playerJoin/pressurePlatePush/projectileHitEntity/gameRuleChange> [eventType: beforeEvent/afterEvent]`**  
 Toggles tracking for the specified event. Each time the event occurs, the tracker will increment. You can view the trackers' count in realtime in the InfoDisplay by enabling the `eventTrackers` InfoDisplay rule. If you need to find the names of some events, use these links: [beforeEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldbeforeevents?view=minecraft-bedrock-experimental), [afterEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldafterevents?view=minecraft-bedrock-experimental). If the last argument is not specified, afterEvent is assumed.
 
 ### Biome Edges
