@@ -49,6 +49,7 @@
 - [renewableElytraDropChance](#renewableelytradropchance)
 - [renewableSponge](#renewablesponge)
 - [serverSideCollisionBoxes](#serversidecollisionboxes)
+- [simplayerActionInfo](#simplayeractioninfo)
 - [simplayerRejoining](#simplayerrejoining)
 - [simplayerSaving](#simplayersaving)
 - [spawnEggSpawnWithMinecart](#spawneggspawnwithminecart)
@@ -93,7 +94,7 @@ Automatically picks up items when breaking blocks and sneaking.
 - Suggested options: `false`, `true`
 
 ## cauldronConcreteConversion
-Concrete powder items inside water cauldrons will convert to concrete after 7 seconds.
+Singular concrete powder items inside water cauldrons will instantly convert to concrete items.
 
 - Type: `boolean`
 - Default value: `false`
@@ -342,7 +343,7 @@ Reintroduces the behavior that allows speed potions to affect breeding attribute
 - Suggested options: `false`, `true`
 
 ## quickFillContainer
-With an arrow in the top left of your inventory (slot 9), using an item on a container moves all matching items from your inventory into the container. Hold sneak to reverse the flow.
+With an arrow in the top left of your inventory (slot 9), interact with a container while holding an item to move matching items into it; sneak to reverse, or sneak + interact with an empty hand to remove all. Use /quickfillmode to customize item movement.
 
 - Type: `boolean`
 - Default value: `false`
@@ -381,6 +382,13 @@ Renders entity collision boxes based on their server-side position rather than t
 
 - Type: `boolean`
 - Default value: `false`
+- Suggested options: `false`, `true`
+
+## simplayerActionInfo
+Displays any active repeating actions a simplayer has under its nametag.
+
+- Type: `boolean`
+- Default value: `true`
 - Suggested options: `false`, `true`
 
 ## simplayerRejoining

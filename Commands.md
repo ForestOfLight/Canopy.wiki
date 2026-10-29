@@ -65,22 +65,22 @@ Manages which global rules are enabled. These are global rules that affect all p
 Enable, disable, or set the value of a rule, open the rules menu, or display the Canopy version.
 
 **Usage: `/canopy <rule: CanopyRule> [value: String]`**  
-Enable, disable, or set a rule's value. Omit the value to query the current setting. Numeric values must be wrapped in quotes (e.g. `"16"`), as the vanilla command parser will not accept an unquoted number for this argument.
+Enable, disable, or set a rule's value. Omit the value to query the current setting. Numeric values must be wrapped in quotes (e.g. `"16"`), as the vanilla command parser will not accept an unquoted number for this argument. Requires OP.
 
 **Usage: `/canopy menu`**  
-Opens a form with a toggle or field for every rule.
+Opens a form with a toggle or field for every rule. Requires OP.
 
 **Usage: `/canopy version`**  
-Displays the Canopy version and all loaded extensions.
+Displays the Canopy version and all loaded extensions. Requires OP.
 
 ## InfoDisplay Rule Setting
 
 Manages which InfoDisplay rules are enabled for you. These are per-player rules and do not affect other players.
 
-Toggle InfoDisplay rules for yourself, or open the InfoDisplay menu.
+Lists, queries, or toggles InfoDisplay rules for yourself, or opens the InfoDisplay menu.
 
 **Usage: `/info <rule: InfoDisplayRule> [value: Boolean]`**  
-Enable or disable an InfoDisplay rule for yourself. Omit the value to query the current setting.
+Display the current state and description of an InfoDisplay rule, or provide a value to enable or disable it.
 
 **Usage: `/info menu`**  
 Opens a form with a toggle for every InfoDisplay rule.
@@ -96,7 +96,7 @@ Displays information about blocks or entities. If the entity argument is specifi
 ### Debug Entity
 
 **Usage: `/debugentity <entities: EntitySelector> <debugAction: add/remove> <debugableProperty: age/breath/container/effects/equipment/exhaustion/flyspeed/friction/growup/headlocation/health/horse/hunger/id/isclimbing/isfalling/isillagercaptain/isinwater/isonground/issleeping/issneaking/issprinting/isswimming/isvalid/item/lavamovement/leash/location/movement/nametag/onfire/projectile/pushthrough/ride/riding/rotation/saturation/scale/skinid/speed/tame/target/tnt/typeid/underwatermovement/families/variant/velocity/viewdirection/wantsjockey/attackbox/collisionbox/hitbox/eyelevel/viewdirectionvector>`**  
-Overlays debug information on selected entities.
+Overlays debug information on selected entities. Requires OP.
 
 ### Analyze Area
 
@@ -105,19 +105,22 @@ Analyze a region of blocks with a JavaScript expression (parsed by jsep). The ex
 Example expressions:
 - Stone block: `typeId == 'minecraft:stone'`
 - Immovable block: `getComponent('minecraft:movable').movementType == 'Immovable'`
-- Liquid source block: `permutation.getState('liquid_depth') == 0`
+- Liquid source block: `permutation.getState('liquid_depth') == 0`- Unlocked hopper: `typeId == 'minecraft:hopper' && getRedstonePower() == 0`
 
 **Usage: `/analyzearea `**  
-Open the area analyses menu.
+Open the area analyses menu. Requires OP.
 
-**Usage: `/analyzearea <from: Location> <to: Location>`**  
-Open the saved analysis for those coordinates, or a prefilled create form.
+**Usage: `/analyzearea create [name: String]`**  
+Open the create form, prefilled with the name if one is given. Requires OP.
 
-**Usage: `/analyzearea <from: Location> <to: Location> remove`**  
-Remove the saved analysis for those coordinates.
+**Usage: `/analyzearea create <name: String> <from: Location> <to: Location>`**  
+Open the saved analysis for those coordinates, or a create form prefilled with that name and those coordinates. Requires OP.
 
-**Usage: `/analyzearea <from: Location> <to: Location> <expression: String>`**  
-Create and run an analysis.
+**Usage: `/analyzearea create <name: String> <from: Location> <to: Location> <expression: String>`**  
+Create and run an analysis with that name. Names must be unique. Requires OP.
+
+**Usage: `/analyzearea remove <name: String>`**  
+Remove the saved analysis with that name. Requires OP.
 
 ### Distance
 Calculates the cartesian, flat cartesian, and manhattan distances between two points.
@@ -136,7 +139,7 @@ Calculates the distance in blocks between the saved location and the specified c
 
 ### Entity Density
 
-**Usage: `/entitydensity <gridSize: Integer> [dimension: o/overworld/n/nether/e/end/the_end]`**  
+**Usage: `/entitydensity <gridSize: Integer> [dimension: enum]`**  
 Displays the entity count for each dimension and identifies dense areas of entities in the specified dimension. The dimension argument can be omitted to use your current dimension. Recommended grid sizes: 100-512 or more.
 
 ### Health
@@ -161,7 +164,7 @@ Displays your current position, or the position of another player. Shows dimensi
 
 ### Track Events
 
-**Usage: `/trackevent <eventName: chatSend/playerPlaceBlock/playerBreakBlock/entityRemove/playerLeave/explosion/playerInteractWithBlock/playerInteractWithEntity/worldLoad/entitySpawn/entityContainerOpened/entityContainerClosed/entityDie/entityHitEntity/entityHurt/entityLoad/entityTamed/effectAdd/playerInventoryItemChange/pistonActivate/playerStartBreakingBlock/playerDimensionChange/playerGameModeChange/playerJoin/pressurePlatePush/projectileHitEntity/gameRuleChange> [eventType: beforeEvent/afterEvent]`**  
+**Usage: `/trackevent <eventName: chatSend/playerPlaceBlock/playerBreakBlock/entityRemove/playerLeave/explosion/playerInteractWithBlock/playerInteractWithEntity/playerItemAttackEntity/entityHurt/worldLoad/entitySpawn/entityContainerOpened/entityContainerClosed/entityDie/entityHitEntity/entityLoad/entityTamed/effectAdd/playerInventoryItemChange/pistonActivate/playerStartBreakingBlock/playerDimensionChange/playerGameModeChange/playerJoin/pressurePlatePush/projectileHitEntity/gameRuleChange> [eventType: beforeEvent/afterEvent]`**  
 Toggles tracking for the specified event. Each time the event occurs, the tracker will increment. You can view the trackers' count in realtime in the InfoDisplay by enabling the `eventTrackers` InfoDisplay rule. If you need to find the names of some events, use these links: [beforeEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldbeforeevents?view=minecraft-bedrock-experimental), [afterEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldafterevents?view=minecraft-bedrock-experimental). If the last argument is not specified, afterEvent is assumed.
 
 ### Biome Edges
@@ -169,13 +172,13 @@ Toggles tracking for the specified event. Each time the event occurs, the tracke
 Finds and displays biome edges in a region.
 
 **Usage: `/biomeedges add [from: Location] [to: Location]`**  
-Creates a visual representation of biome edges in the specified region.
+Creates a visual representation of biome edges in the specified region. Requires OP.
 
 **Usage: `/biomeedges removelast`**  
-Removes the most recently created biome edge visualization.
+Removes the most recently created biome edge visualization. Requires OP.
 
 **Usage: `/biomeedges clear`**  
-Removes all biome edge visualizations.
+Removes all biome edge visualizations. Requires OP.
 
 ### Simulation Map
 Displays a map showing the simulation status of chunks in an area. Ticking chunks are displayed in green and non-ticking chunks are displayed in red. The dimension and x/z coordinates configure the center of the map. The distance argument sets the size of the area to display (in chunks away from the center).
@@ -197,29 +200,29 @@ Sets the location for the simulation map in your InfoDisplay to follow your curr
 Finds and displays hardcoded spawn spots in the world.
 
 **Usage: `/hss calculate`**  
-Finds hardcoded spawn spots (HSSes) near your current position. Stand inside a structure and run this command. Does not work on fortresses.
+Finds hardcoded spawn spots (HSSes) near your current position. Stand inside a structure and run this command. Does not work on fortresses. Requires OP.
 
 **Usage: `/hss fortress`**  
-Finds HSSes using the mob spawning algorithm. May take a few minutes. Spawns are mocked during the search so no mobs will spawn.
+Finds HSSes using the mob spawning algorithm. May take a few minutes. Spawns are mocked during the search so no mobs will spawn. Requires OP.
 
 **Usage: `/hss stop`**  
-Clears all HSS visualizations.
+Clears all HSS visualizations. Requires OP.
 
 ## Tick
 
 Controls the server tick speed.
 
 **Usage: `/tick mspt [value: Integer]`**  
-Slows the tick loop to the given milliseconds-per-tick value. Must be 50 or greater.
+Slows the tick loop to the given milliseconds-per-tick value. Must be 50 or greater. Requires OP.
 
 **Usage: `/tick step [value: Integer]`**  
-Advances N ticks while the tick loop is slowed. Defaults to 1 step if omitted.
+Advances N ticks while the tick loop is slowed. Defaults to 1 step if omitted. Requires OP.
 
 **Usage: `/tick reset`**  
-Restores tick speed to normal (50 MSPT).
+Restores tick speed to normal (50 MSPT). Requires OP.
 
 **Usage: `/tick sleep [value: Integer]`**  
-Busy-waits for the given number of milliseconds, blocking the tick thread.
+Busy-waits for the given number of milliseconds, blocking the tick thread. Requires OP.
 
 > [!NOTE]
 > This command cannot make the game run faster. It can only slow it down.
@@ -380,13 +383,13 @@ Allows the spawning algorithm to continue running while no mobs spawn. Useful fo
 This command allows you to track the lifetime and spawning / removal reasons of entities and items in your world. It is particularly useful for debugging and optimizing mob farms.
 
 **Usage: `/lifetimetracking [lifetimeTrackingActions: start/stop/restart]`**  
-Start and stop tracking entity lifetime and spawn/removal reasons.
+Start and stop tracking entity lifetime and spawn/removal reasons. Requires OP.
 
 **Usage: `/lifetimequery [entityType: EntityType] [lifetimeQueryActions: lifetime/spawning/removal/realtime] [useRealTime: Boolean]`**  
-Queries lifetime tracking data for the specified entity type. You can choose to see lifetime, spawning, removal statistics, or a summary of all three. Adding the `useRealtime` argument will calculate rates based on real-world time instead of tick-based time.
+Queries lifetime tracking data for the specified entity type. You can choose to see lifetime, spawning, removal statistics, or a summary of all three. Adding the `useRealtime` argument will calculate rates based on real-world time instead of tick-based time. Requires OP.
 
 **Usage: `/lifetimequeryitem <itemType: ItemType> [lifetimeQueryActions: lifetime/spawning/removal/realtime] [useRealTime: Boolean]`**  
-Queries lifetime tracking data for the specified item entity type. You can choose to see lifetime, spawning, removal statistics, or a summary of all three. Adding the `useRealtime` argument will calculate rates based on real-world time instead of tick-based time.
+Queries lifetime tracking data for the specified item entity type. You can choose to see lifetime, spawning, removal statistics, or a summary of all three. Adding the `useRealtime` argument will calculate rates based on real-world time instead of tick-based time. Requires OP.
 
 ## Warps
 
@@ -406,7 +409,7 @@ List all available warps.
 ### Butcher
 
 **Usage: `/butcher [entity: EntitySelector]`**  
-Instantly removes entities without dropping their items. If the entity argument is unspecified, the entity you are looking at is assumed.
+Instantly removes entities without dropping their items. If the entity argument is unspecified, the entity you are looking at is assumed. Requires OP.
 
 ### Camera
 
@@ -434,36 +437,36 @@ Makes you (or another specified player) the owner of all projectile within a cer
 ### Cleanup
 
 **Usage: `/cleanup [radius: Integer]`**  
-Removes all items and xp orbs within 50 blocks, or at a specified distance. Alias: **`/k`**
+Removes all items and xp orbs within 50 blocks, or at a specified distance. Alias: **`/k`** Requires OP.
 
 ### Dimensional Teleport
 
-**Usage: `/dtp <dimension: o/overworld/n/nether/e/end/the_end> [destination: Location] [victim: EntitySelector]`**  
-Teleports entities to the specified dimension. If you include coordinates, the victim will be teleported to those coordinates in the specified dimension, otherwise coordinates will keep your current coordinates in the new dimension. Coordinates are converted like a nether portal when changing between the nether and the overworld. When the victim argument is empty, the command sender is assumed.
+**Usage: `/dtp <dimension: enum> [destination: Location] [victim: EntitySelector]`**  
+Teleports entities to the specified dimension. If you include coordinates, the victim will be teleported to those coordinates in the specified dimension, otherwise coordinates will keep your current coordinates in the new dimension. Coordinates are converted like a nether portal when changing between the nether and the overworld. When the victim argument is empty, the command sender is assumed. Requires OP.
 
 ### Gamemode
 
 **Usage: `/c`**  
-Set your gamemode to creative.
+Set your gamemode to creative. Requires OP.
 
 **Usage: `/s`**  
-Set your gamemode to survival.
+Set your gamemode to survival. Requires OP.
 
 **Usage: `/a`**  
-Set your gamemode to adventure.
+Set your gamemode to adventure. Requires OP.
 
 **Usage: `/sp`**  
-Set your gamemode to spectator.
+Set your gamemode to spectator. Requires OP.
 
 ### Jump
 
 **Usage: `/jump`**  
-Teleports you to the block you are currently looking at with a maximum range of 64 chunks. Alias: **`/j`**
+Teleports you to the block you are currently looking at with a maximum range of 64 chunks. Alias: **`/j`** Requires OP.
 
 ### Loop
 
 **Usage: `/loop <times: Integer> <command: String>`**  
-Runs the specified command a certain number of times in a single tick. Note that the looped command must be encased in quotes.
+Runs the specified command a certain number of times in a single tick. Note that the looped command must be encased in quotes. Requires OP.
 
 ### Re-Test
 
@@ -478,10 +481,25 @@ Makes your player sit down.
 ### Velocity
 
 **Usage: `/velocity <victim: EntitySelector> <velocityAction: query/add/set> [x: Float] [y: Float] [z: Float]`**  
-Affect the velocity of entities.
+Affect the velocity of entities. Requires OP.
 
 
 ## Unlisted Commands
+
+### quickfillmode
+Changes your current Quick Fill mode.
+
+**Usage: `/quickfillmode bulk`**  
+Sets the active mode to Bulk. Bulk mode moves all items that match the item in your hand.
+
+**Usage: `/quickfillmode clipboard`**  
+Sets the active mode to Clipboard. Clipboard mode allows you to copy a container's contents to your clipboard and move items that match your clipboard. Clipboards also support wildcards items (decided with the UI at copy time), which will be replaced by the item in your hand when you paste the clipboard.
+
+**Usage: `/quickfillmode logicalBulk`**  
+Sets the active mode to Logical Bulk. Logical Bulk mode moves all items that match the dominant item in a container.
+
+**Usage: `/quickfillmode merge`**  
+Sets the active mode to Merge. Merge mode moves all items that match any item already in the container.
 
 ### playerglide
 **Usage: `/playerglide <playername: String> <shouldGlide: Boolean>`**  
