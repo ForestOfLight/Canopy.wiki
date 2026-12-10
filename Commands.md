@@ -36,6 +36,7 @@
   - [Gamemode](#gamemode)
   - [Jump](#jump)
   - [Loop](#loop)
+  - [Quick Fill Mode](#quick-fill-mode)
   - [Re-Test](#re-test)
   - [Sit](#sit)
   - [Velocity](#velocity)
@@ -247,6 +248,10 @@ Allows you to switch to a survival-friendly spectator mode, or set up a tripod t
 ### Loop
 
 {{loop}}
+
+### Quick Fill Mode
+
+{{quickfillmode}}
 
 ### Re-Test
 
