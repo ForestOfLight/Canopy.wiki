@@ -66,7 +66,7 @@ Removes the vanilla restriction on placing bubble column items. A soul sand or m
 - Suggested options: `false`, `true`
 
 ## allowPeekInventory
-Enables all peek inventory functionality. Also allows opening a mirrored container by interacting with a spyglass while in creative mode.
+Enables all peek inventory functionality. Also allows opening a mirrored container by using a spyglass on a block or entity with an inventory while in creative mode.
 
 - Type: `boolean`
 - Default value: `false`
@@ -343,7 +343,7 @@ Reintroduces the behavior that allows speed potions to affect breeding attribute
 - Suggested options: `false`, `true`
 
 ## quickFillContainer
-With an arrow in the top left of your inventory (slot 9), interact with a container while holding an item to move matching items into it; sneak to reverse, or sneak + interact with an empty hand to remove all. Use /quickfillmode to customize item movement.
+With an arrow in the top left of your inventory (slot 9), interact with a container while holding an item to move matching items into it; sneak to reverse, or sneak + interact with an empty hand to remove everything. Use /quickfillmode to customize item movement.
 
 - Type: `boolean`
 - Default value: `false`

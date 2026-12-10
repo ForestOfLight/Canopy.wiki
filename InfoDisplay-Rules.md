@@ -167,7 +167,7 @@ Disables the fog effect for the player. Water and lava are unaffected.
 - Suggested options: `false`, `true`
 
 ## peekInventory
-Shows the inventory of the block or entity you are targeting in your InfoDisplay. Requires the `allowPeekInventory` global rule to be enabled.
+Shows the inventory of the block or entity you are targeting in your InfoDisplay. Use `/peekdisplay` to highlight items that match a search term. Requires the `allowPeekInventory` global rule to be enabled.
 
 - Type: `boolean`
 - Default value: `false`
@@ -209,7 +209,7 @@ Shows the redstone signal strength of the block you are targeting.
 - Suggested options: `false`, `true`
 
 ## simulationMap
-Shows a map of loaded chunks around you or a configured location. Ticking chunks are green; non-ticking chunks are red. Configure with the `./simmap` command. **Warning:** This rule is performance-intensive.
+Shows a map of loaded chunks around you or a configured location. Ticking chunks are green; non-ticking chunks are red. Configure it with the `/simmap` form. **Warning:** This rule is performance-intensive.
 
 - Type: `boolean`
 - Default value: `false`

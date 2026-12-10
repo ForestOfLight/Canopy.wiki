@@ -36,6 +36,7 @@
   - [Gamemode](#gamemode)
   - [Jump](#jump)
   - [Loop](#loop)
+  - [Quick Fill Mode](#quick-fill-mode)
   - [Re-Test](#re-test)
   - [Sit](#sit)
   - [Velocity](#velocity)
@@ -154,8 +155,8 @@ Logs the location of the specified entity type in chat. The precision argument i
 
 ### Peek
 
-**Usage: `/peek [itemQuery: String]`**  
-Arms a peek for your next interaction. Interact with a block or entity that has a container up to 96 blocks away to open a mirrored container. Only your next interaction is armed, and after 10 seconds, interactions will be disarmed. Using the "search term" argument will highlight any items that include your search term in your InfoDisplay.
+**Usage: `/peek [target: EntitySelector]`**  
+Opens a mirrored container for the block or entity you are looking at, up to 96 blocks away, or for the entity you select. Changes you make are written back to the real container. Requires creative mode.
 
 ### Position
 
@@ -164,7 +165,7 @@ Displays your current position, or the position of another player. Shows dimensi
 
 ### Track Events
 
-**Usage: `/trackevent <eventName: chatSend/playerPlaceBlock/playerBreakBlock/entityRemove/playerLeave/explosion/playerInteractWithBlock/playerInteractWithEntity/playerItemAttackEntity/entityHurt/worldLoad/entitySpawn/entityContainerOpened/entityContainerClosed/entityDie/entityHitEntity/entityLoad/entityTamed/effectAdd/playerInventoryItemChange/pistonActivate/playerStartBreakingBlock/playerDimensionChange/playerGameModeChange/playerJoin/pressurePlatePush/projectileHitEntity/gameRuleChange> [eventType: beforeEvent/afterEvent]`**  
+**Usage: `/trackevent <eventName: chatSend/playerPlaceBlock/playerBreakBlock/entityRemove/playerLeave/explosion/playerInteractWithBlock/playerInteractWithEntity/playerItemAttackEntity/entityHurt/itemUse/worldLoad/entitySpawn/entityContainerOpened/entityContainerClosed/entityDie/entityHitEntity/entityLoad/entityTamed/effectAdd/playerInventoryItemChange/pistonActivate/playerStartBreakingBlock/playerDimensionChange/playerGameModeChange/playerJoin/pressurePlatePush/projectileHitEntity/gameRuleChange/virtualContainerClose/virtualContainerItemChange> [eventType: beforeEvent/afterEvent]`**  
 Toggles tracking for the specified event. Each time the event occurs, the tracker will increment. You can view the trackers' count in realtime in the InfoDisplay by enabling the `eventTrackers` InfoDisplay rule. If you need to find the names of some events, use these links: [beforeEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldbeforeevents?view=minecraft-bedrock-experimental), [afterEvents](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/worldafterevents?view=minecraft-bedrock-experimental). If the last argument is not specified, afterEvent is assumed.
 
 ### Biome Edges
@@ -183,17 +184,8 @@ Removes all biome edge visualizations. Requires OP.
 ### Simulation Map
 Displays a map showing the simulation status of chunks in an area. Ticking chunks are displayed in green and non-ticking chunks are displayed in red. The dimension and x/z coordinates configure the center of the map. The distance argument sets the size of the area to display (in chunks away from the center).
 
-**Usage: `./simmap <distance>`**  
-Displays the map with a radius of chunks equal to the specified distance.
-
-**Usage: `./simmap [distance] <dimension x z>`**  
-Display the map around the specified location.
-
-**Usage: `./simmap display <distance / dimension x z>`**  
-Sets the distance or location for the simulation map in your InfoDisplay.
-
-**Usage: `./simmap display here`**  
-Sets the location for the simulation map in your InfoDisplay to follow your current location.
+**Usage: `/simmap`**  
+Opens a form to set up a map of loaded chunks: its radius, and whether it follows you or stays on a fixed dimension and x/z. The form shows a live preview of the map. From there, send the map to your simulationMap InfoDisplay (enabling it if needed) or print it to chat.
 
 ### Hardcoded Spawn Spots
 
@@ -468,6 +460,22 @@ Teleports you to the block you are currently looking at with a maximum range of 
 **Usage: `/loop <times: Integer> <command: String>`**  
 Runs the specified command a certain number of times in a single tick. Note that the looped command must be encased in quotes. Requires OP.
 
+### Quick Fill Mode
+
+Changes your current Quick Fill mode.
+
+**Usage: `/quickfillmode bulk`**  
+Sets the active mode to Bulk. Bulk mode moves all items that match the item in your hand.
+
+**Usage: `/quickfillmode clipboard`**  
+Sets the active mode to Clipboard. Clipboard mode allows you to copy a container's contents to your clipboard by hitting the container and move items that match your clipboard by interacting with a container. Clipboards also support wildcards items (decided with the UI at copy time), which will be replaced with the itemtype in your hand when you paste the clipboard.
+
+**Usage: `/quickfillmode logicalBulk`**  
+Sets the active mode to Logical Bulk. Logical Bulk mode moves all items that match the dominant item in a container.
+
+**Usage: `/quickfillmode merge`**  
+Sets the active mode to Merge. Merge mode moves all items that match any item already in the container.
+
 ### Re-Test
 
 **Usage: `/retest`**  
@@ -486,20 +494,9 @@ Affect the velocity of entities. Requires OP.
 
 ## Unlisted Commands
 
-### quickfillmode
-Changes your current Quick Fill mode.
-
-**Usage: `/quickfillmode bulk`**  
-Sets the active mode to Bulk. Bulk mode moves all items that match the item in your hand.
-
-**Usage: `/quickfillmode clipboard`**  
-Sets the active mode to Clipboard. Clipboard mode allows you to copy a container's contents to your clipboard and move items that match your clipboard. Clipboards also support wildcards items (decided with the UI at copy time), which will be replaced by the item in your hand when you paste the clipboard.
-
-**Usage: `/quickfillmode logicalBulk`**  
-Sets the active mode to Logical Bulk. Logical Bulk mode moves all items that match the dominant item in a container.
-
-**Usage: `/quickfillmode merge`**  
-Sets the active mode to Merge. Merge mode moves all items that match any item already in the container.
+### peekdisplay
+**Usage: `/peekdisplay [searchTerm: String]`**  
+Sets the search term your peekInventory InfoDisplay highlights. Run it without a search term to clear it.
 
 ### playerglide
 **Usage: `/playerglide <playername: String> <shouldGlide: Boolean>`**  
